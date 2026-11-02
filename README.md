@@ -1,50 +1,31 @@
-# Course name
+# Agentic AI foundations
 
 [![Dataminded Academy](https://raw.githubusercontent.com/datamindedacademy/branding/main/assets/badge.svg)](https://github.com/datamindedacademy)
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/datamindedacademy/REPO-NAME)
 
-> **TODO:** replace `REPO-NAME` in the Codespaces badge above with this repository's
-> name. The link does not work until you do.
+AI Academy module: see through the hype, what agentic systems are and how they work.
 
-One paragraph on what this course covers and who it is for.
+Slides use [Slidev](https://sli.dev) with the local Dataminded theme in `theme/`.
 
-## Getting started in GitHub Codespaces
+## Files
 
-Click the badge above, or **Code → Codespaces → Create codespace on main** on the
-repository page. The devcontainer builds Python 3.14 and `uv`, then runs `uv sync`.
-The first build takes a few minutes.
+- `meta.md`: the one-liner and learning goals
+- `outline.md`: the working doc, one `##` per slide with narrative and sources
+- `slides.md`: the Slidev deck generated from the outline
+- `public/`: images and avatars used by the deck
+- `images/`: source images the deck assets were cut from
+- `.claude/skills/academy-slides/`: Claude Code skill for the outline-to-slides workflow
 
-## Getting started locally
-
-You need [uv](https://docs.astral.sh/uv/getting-started/installation/). Then:
+## Working on the slides
 
 ```bash
-uv sync
+npm install
+npm run dev     # hot reload, press "p" for presenter mode
+npm run pdf     # export ai-foundations.pdf
+npm run pptx    # export to PowerPoint
 ```
 
-Run anything through `uv run`.
-
-## The exercises
-
-| Folder | Topic |
-| ------ | ----- |
-| [`1-first-topic`](1-first-topic/) | What they practice here |
-
-## Reference
-
-- Links to the docs participants will need.
+The outline is the source of truth: change `outline.md` first, then ask Claude Code to update the slides from the outline. Never edit `slides.md` on its own.
 
 ## License
 
 [MIT](LICENSE).
-
----
-
-## Using this template
-
-1. **Use this template** on GitHub, or `gh repo create datamindedacademy/<name> --template datamindedacademy/academy-template --public`.
-2. Replace `REPO-NAME` in the Codespaces badge above with the new repository name.
-3. Set the title, the intro paragraph and the exercise table.
-4. Set the copyright year and holder in `LICENSE` if they differ.
-5. Rename the project in `pyproject.toml` and `.devcontainer/devcontainer.json`.
-6. Delete this section.

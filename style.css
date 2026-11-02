@@ -1,0 +1,2 @@
+/* Foundations: titles are one line, so give the content a bit more air below them */
+.slidev-layout.dm-default h1 { margin-bottom: 1.7rem; white-space: nowrap; }
