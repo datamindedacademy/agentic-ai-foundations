@@ -13,24 +13,123 @@ outline: 1
 See through the hype: what agentic systems are and how they work
 
 ---
-tag: Dataminded examples
+tag: Introduction
 outline: 2
 ---
 
-# Example 1: application to be defined
+# Four agreements make this session work for everyone
 
-<div class="mt-10 p-8 rounded-xl text-center" style="background: var(--dm-gray)">
-<strong>Placeholder: content to be defined</strong>
+<div class="grid grid-cols-2 gap-5 mt-6">
+<Card v-click title="Ask anytime" icon="i-ph-chat-circle-text-bold">
+
+A question in the room usually helps three other people.
+
+</Card>
+<Card v-click title="Share your experience" icon="i-ph-users-three-bold">
+
+Most of us already use these tools. That is where the best discussions come from.
+
+</Card>
+<Card v-click title="Stay present" icon="i-ph-laptop-bold">
+
+Use the time for the exercises and the discussion.
+
+</Card>
+<Card v-click title="What is shared here stays here" icon="i-ph-lock-key-bold">
+
+Examples from client work stay inside this room.
+
+</Card>
 </div>
 
 <!--
-Placeholder for the first example of an agent at Dataminded. We focus on the application: what the agent does, for whom and what it delivers.
-TODO: Choose the example and fill in the slide.
+Before we start, four agreements. Ask questions at any moment, because a question in the room usually helps three other people. Share your own experience: most of you already use these tools, and that is where the best discussions come from. Stay present, so we can use the time for the exercises. Keep the examples from client work in this room.
+VERIFY: These four agreements are a first guess by Claude. Check them and replace them with the ones you want to use.
 -->
 
 ---
 tag: Dataminded examples
 outline: 3
+source: 'imec Atlas case study, Dataminded (internal deck): requirements, architecture and feedback slides'
+---
+
+# Most of Atlas is engineering and user feedback
+
+<div v-click="1" class="req">
+<div class="pill"><span class="i-ph-magnifying-glass-bold ico"></span><div><b>Users</b> easily find relevant information</div></div>
+<div class="pill"><span class="i-ph-lock-key-bold ico"></span><div><b>imec</b> keeps information as closed as necessary, as open as possible</div></div>
+</div>
+
+<div v-click="2" class="diag">
+<svg viewBox="0 0 940 150" class="w-full">
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" style="fill: none; stroke: #080635; stroke-width: 1.6"/></marker>
+</defs>
+<circle cx="26" cy="46" r="15" style="fill: #fff; stroke: #080635; stroke-width: 2"/>
+<path d="M4,92 C4,56 48,56 48,92" style="fill: none; stroke: #080635; stroke-width: 2"/>
+<text x="26" y="118" text-anchor="middle" class="t sm">Researcher</text>
+<path d="M60,52 L84,52" style="fill: none; stroke: #080635; stroke-width: 1.6" marker-end="url(#ah)"/>
+<rect x="88" y="32" width="92" height="40" rx="9" class="eng"/><text x="134" y="56" text-anchor="middle" class="t">Teams chat</text>
+<path d="M184,52 L208,52" style="fill: none; stroke: #080635; stroke-width: 1.6" marker-end="url(#ah)"/>
+<rect x="212" y="32" width="92" height="40" rx="9" class="eng"/><text x="258" y="49" text-anchor="middle" class="t">Gateway</text><text x="258" y="63" text-anchor="middle" class="t sm">+ firewall</text>
+<path d="M308,52 L332,52" style="fill: none; stroke: #080635; stroke-width: 1.6" marker-end="url(#ah)"/>
+<rect x="336" y="22" width="120" height="60" rx="12" style="fill: #543EDC; stroke: #543EDC; stroke-width: 2"/><text x="396" y="49" text-anchor="middle" style="font-size: 15px; font-weight: 700; fill: #fff; font-family: DM Sans, sans-serif">Agent</text><text x="396" y="66" text-anchor="middle" style="font-size: 10px; fill: #fff; font-family: DM Sans, sans-serif">LLM, skills, instructions</text>
+<path d="M460,52 L484,52" style="fill: none; stroke: #080635; stroke-width: 1.6" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<rect x="488" y="32" width="104" height="40" rx="9" class="eng"/><text x="540" y="56" text-anchor="middle" class="t">Retrieval tools</text>
+<path d="M540,76 L540,96" style="fill: none; stroke: #080635; stroke-width: 1.6" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<rect x="488" y="100" width="104" height="40" rx="9" class="eng"/><text x="540" y="117" text-anchor="middle" class="t">Document</text><text x="540" y="131" text-anchor="middle" class="t sm">access check</text>
+<path d="M596,52 L620,52" style="fill: none; stroke: #080635; stroke-width: 1.6" marker-end="url(#ah)"/>
+<rect x="624" y="32" width="104" height="40" rx="9" class="eng"/><text x="676" y="56" text-anchor="middle" class="t">Search indexes</text>
+<path d="M776,52 L732,52" style="fill: none; stroke: #080635; stroke-width: 1.6" marker-end="url(#ah)"/>
+<rect x="780" y="32" width="156" height="40" rx="9" class="eng"/><text x="858" y="49" text-anchor="middle" class="t">Ingested data</text><text x="858" y="63" text-anchor="middle" class="t sm">slides, publications, HR</text>
+<rect x="640" y="104" width="12" height="12" rx="3" style="fill: #543EDC"/><text x="658" y="114" class="t sm">The agent</text>
+<rect x="740" y="104" width="12" height="12" rx="3" style="fill: #fff; stroke: #080635; stroke-width: 1.6"/><text x="758" y="114" class="t sm">Engineering around it</text>
+</svg>
+</div>
+
+<div class="grid mt-7" style="grid-template-columns: 1fr 1.9fr; gap: 1rem">
+<div v-click="3" class="big">
+<div class="num">80%</div>
+<div class="lbl">of the work is engineering: scalable, secure, connected to data, observable</div>
+</div>
+<div v-click="3" class="loop">
+<div class="step"><div class="when">January session</div><div class="quote">“This is worse than it was in the PoC”</div></div>
+<span class="i-ph-arrow-right-bold arr"></span>
+<div class="step"><div class="when"><span class="i-ph-arrows-clockwise-bold"></span> Improve</div><div class="quote">Add HR data, better retrieval and agent</div></div>
+<span class="i-ph-arrow-right-bold arr"></span>
+<div class="step"><div class="when">March session</div><div class="quote">“I’m pleasantly surprised”</div></div>
+</div>
+</div>
+
+<style>
+.req { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 0.8rem; }
+.pill { display: flex; align-items: center; gap: 0.7rem; background: var(--dm-card); border: 1px solid var(--dm-card-border); border-radius: 12px; padding: 0.5rem 0.9rem; font-size: 0.72rem; line-height: 1.3; color: var(--dm-navy); }
+.pill .ico { flex: none; width: 2rem; height: 2rem; padding: 0.4rem; box-sizing: border-box; border-radius: 999px; background: var(--dm-purple); color: #fff; }
+.diag { margin-top: 1.3rem; }
+.diag .t { font-size: 11px; font-weight: 700; fill: #080635; font-family: DM Sans, sans-serif; }
+.diag .t.sm { font-size: 9.5px; font-weight: 400; fill: #4b4b6b; }
+.diag .eng { fill: #fff; stroke: #080635; stroke-width: 1.8; }
+.big { background: var(--dm-navy); color: #fff; border-radius: 12px; padding: 0.6rem 0.9rem; display: flex; align-items: center; gap: 0.8rem; }
+.big .num { font-size: 2.4rem; font-weight: 800; line-height: 1; color: #fff; }
+.big .lbl { font-size: 0.62rem; line-height: 1.35; }
+.loop { display: flex; align-items: stretch; gap: 0.4rem; background: var(--dm-card); border: 1px solid var(--dm-card-border); border-radius: 12px; padding: 0.5rem 0.7rem; }
+.loop .step { flex: 1; font-size: 0.62rem; line-height: 1.3; color: var(--dm-navy); }
+.loop .when { font-weight: 700; color: var(--dm-purple); margin-bottom: 0.15rem; }
+.loop .quote { color: var(--dm-navy); }
+.loop .arr { align-self: center; color: var(--dm-purple); font-size: 1.1rem; }
+</style>
+
+<!--
+Atlas is an AI assistant we built for imec, to replace their earlier tool Guru. It has to do two things that pull in opposite directions. Users want to find relevant information easily. imec wants information to stay as closed as necessary and as open as possible.
+The solution looks simple on paper. A researcher asks a question in Microsoft Teams. The request passes a gateway with a firewall and reaches the agent. The agent calls retrieval tools, which first check whether the user may see a document and then search indexes that are filled from PTW slides, publications and HR data.
+The agent is the purple box, one box in the picture. Everything around it is engineering: making the system scalable, secure, connected to the data platform, observable and reachable from Microsoft clients. The team's own summary: GenAI is 80% engineering.
+The second half of the work is users. Two test sessions shaped the product. In January the first session ended with "This is worse than it was in the PoC". We added HR data and improved retrieval and the agent. In March a user said "I'm pleasantly surprised". A plan for testing and a structured way to collect feedback matter as much as the model.
+VERIFY: that we may show the client name imec and the architecture in a training. The diagram is simplified from the full architecture slide.
+-->
+
+---
+tag: Dataminded examples
+outline: 4
 source: 'Dataminded Slack and Knowledge Hub (internal): External Content page'
 ---
 
@@ -74,7 +173,7 @@ VERIFY: how the agent runs (schedule, tools, who reviews) and which types and ta
 
 ---
 tag: Dataminded examples
-outline: 4
+outline: 5
 source: 'Dataminded AI Academy repository: <code>outline.md</code>, <code>.claude/skills/academy-slides</code>. Logos: <a href="https://sli.dev">Slidev</a>, <a href="https://simpleicons.org">Simple Icons</a>'
 ---
 
@@ -127,7 +226,7 @@ The mosaic shows 36 of the slides.
 
 ---
 tag: Agenda
-outline: 5
+outline: 6
 ---
 
 # Today we go from chess computers to agents at work
@@ -140,7 +239,7 @@ outline: 5
 
 ---
 layout: section
-outline: 6
+outline: 7
 ---
 
 # A short history of AI
@@ -149,7 +248,7 @@ From chess computers to ChatGPT
 
 ---
 tag: History
-outline: 7
+outline: 8
 source: '<a href="https://en.wikipedia.org/wiki/History_of_artificial_intelligence">History of AI</a>, <a href="https://en.wikipedia.org/wiki/AI_winter">AI winter</a> (Wikipedia). Images: ELIZA conversation (public domain), Deep Blue (James the photographer, CC BY 2.0)'
 ---
 
@@ -202,7 +301,7 @@ D. Turing's question as an opener: "I propose to consider the question, 'Can mac
 
 ---
 tag: History
-outline: 8
+outline: 9
 source: '<a href="https://www.kaggle.com/c/titanic">Kaggle: Titanic</a>. Diagrams after Aurélien Géron, Hands-On Machine Learning, figures 1-1 and 1-2'
 ---
 
@@ -252,7 +351,7 @@ The schematics are redrawn after Géron, Hands-On Machine Learning, figures 1-1 
 
 ---
 tag: History
-outline: 9
+outline: 10
 source: 'Schema after <a href="https://www.slideshare.net/slideshow/machine-learning-introduction-to-convolutional-neural-networks/80181738">Machine learning: introduction to convolutional neural networks</a>. Images: cat (Alvesgaspar, CC BY-SA 3.0), dog (CC BY-SA 3.0), Wikimedia Commons'
 ---
 
@@ -287,7 +386,7 @@ It learns all of this from thousands of labelled photos. Nobody tells it what an
 
 ---
 tag: History
-outline: 10
+outline: 11
 ---
 
 # The AI boom
@@ -336,7 +435,7 @@ TODO: VERIFY the IDC figures: some IDC editions give 1.2 ZB for 2010 and 59 ZB f
 
 ---
 tag: History
-outline: 11
+outline: 12
 source: '<a href="https://en.wikipedia.org/wiki/Attention_Is_All_You_Need">Attention Is All You Need</a> (Wikipedia). <a href="https://arxiv.org/abs/1706.03762">Vaswani et al. (2017)</a>. RNN schema after <a href="https://www.researchgate.net/figure/Architecture-of-the-RNN-based-text-classification-models_fig1_359067185">ResearchGate</a>'
 ---
 
@@ -374,7 +473,7 @@ Full architecture diagram: https://commons.wikimedia.org/wiki/File:The-Transform
 
 ---
 tag: History
-outline: 12
+outline: 13
 ---
 
 # The new kid on the block
@@ -419,7 +518,7 @@ The breakthrough was as much the interface as the model: a chat window made AI a
 
 ---
 tag: History
-outline: 13
+outline: 14
 ---
 
 # AI gets embraced
@@ -453,7 +552,7 @@ VERIFY: the Claude welcome screen is a Wikimedia screenshot from November 2024 (
 
 ---
 tag: History
-outline: 14
+outline: 15
 source: '<a href="https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/">METR: Measuring AI Ability to Complete Long Tasks</a> (2025)'
 ---
 
@@ -473,7 +572,7 @@ VERIFY: the Claude Opus 4.5 figure, and check whether METR has published a newer
 
 ---
 tag: History
-outline: 15
+outline: 16
 source: 'Photo: <a href="https://www.aceonline.org/resource/resmgr/ace360/2022/inversions-03.jpg">ACE, American Coaster Enthusiasts</a>'
 ---
 
@@ -491,7 +590,7 @@ VERIFY: the photo licence before sharing the deck outside Dataminded.
 
 ---
 tag: History
-outline: 16
+outline: 17
 source: 'Icon: <a href="https://www.flaticon.com/free-icon/8086346">Flaticon</a>'
 ---
 
@@ -524,7 +623,7 @@ VERIFY: the Flaticon licence requires attribution to the author.
 
 ---
 layout: section
-outline: 17
+outline: 18
 ---
 
 # AI systems dissected
@@ -533,7 +632,7 @@ From token generator to agent
 
 ---
 layout: section
-outline: 18
+outline: 19
 ---
 
 # Large language models
@@ -542,7 +641,7 @@ Part 1: the model itself
 
 ---
 tag: The LLM
-outline: 19
+outline: 20
 ---
 
 # LLM architecture
@@ -801,7 +900,7 @@ The token IDs are real (OpenAI's o200k tokenizer). The vector values and the pro
 
 ---
 tag: The LLM
-outline: 20
+outline: 21
 ---
 
 # Training LLMs
@@ -829,7 +928,7 @@ The rest of the session shows how agents work around these limits: RAG and tools
 
 ---
 tag: The LLM
-outline: 21
+outline: 22
 ---
 
 # Calling an LLM
@@ -904,13 +1003,13 @@ Walk through the request:
 - stop: text that ends the generation as soon as it appears, for example a newline.
 - n: generate several answers for the same input, for example three slogans to choose from.
 - stream: send the tokens as soon as they are generated, so the user sees the answer appear.
-The response holds the generated text, a finish_reason (stop when the model ended by itself, length when it hit max_completion_tokens) and the usage: how many tokens went in and came out. That usage is the bill (slide 28).
+The response holds the generated text, a finish_reason (stop when the model ended by itself, length when it hit max_completion_tokens) and the usage: how many tokens went in and came out. That usage is the bill (slide 29).
 VERIFY: reasoning models do not accept every parameter: temperature is often fixed. The reasoning_effort values come from the OpenAI Python SDK (types/shared/reasoning_effort.py), October 2026. Check the Anthropic and Google names.
 -->
 
 ---
 tag: The LLM
-outline: 22
+outline: 23
 source: 'Miller (1956), Cowan (2001). Du et al., Context Length Alone Hurts LLM Performance Despite Perfect Retrieval (<a href="https://arxiv.org/abs/2510.05381">arXiv:2510.05381</a>). <a href="https://docs.google.com/presentation/d/16OnOb5z-AYa88YFkt09z9he3psj45-l61xJ3wVDB-AA/edit?slide=id.g3db9eacba3a_0_628#slide=id.g3db9eacba3a_0_628">PXL deck, slide 40</a>'
 ---
 
@@ -931,7 +1030,7 @@ VERIFY: Du et al. paper year. The chart says 2024, the arXiv number points to Oc
 
 ---
 tag: The LLM
-outline: 23
+outline: 24
 ---
 
 # Reasoning
@@ -971,14 +1070,14 @@ outline: 23
 A classic test: a bat and a ball cost $1.10 together, and the bat costs $1 more than the ball. How much is the ball? The intuitive answer is 10 cents, and it is wrong: then the bat would cost $1.10 and the total $1.20. The right answer is 5 cents. Many people, and a model that answers straight away, give the fast wrong answer.
 Under the hood a reasoning model is still the same token generator. The difference: before the answer, it generates a long chain of thought. It writes out the steps, tries an approach, checks it, notices a mistake and corrects itself. Only then does it write the answer. These thinking tokens are usually hidden from the user or shown as a summary.
 How it learned this: after pre-training, the model is trained with reinforcement learning on problems with a checkable answer, such as maths and code. Every time the final answer is right, the way of thinking that led to it is rewarded. The model learns by itself to break problems down, to check and to backtrack. OpenAI showed this with o1 (September 2024); DeepSeek published the method openly with R1 (January 2025).
-More thinking gives better answers on hard problems: performance grows with the amount of compute spent at answer time, not only during training. That is what reasoning_effort controls (slide 21).
+More thinking gives better answers on hard problems: performance grows with the amount of compute spent at answer time, not only during training. That is what reasoning_effort controls (slide 22).
 The price: thinking tokens are billed as output tokens and take time. A reasoning answer can take seconds to minutes and cost many times more than a direct answer.
 Use it for: maths and logic, code and debugging, planning, analysing long or conflicting documents, and agents that have to decide the next step. Skip it for: lookups, classification, extraction, translation, small talk and anything that has to be fast and cheap at high volume. On simple tasks more thinking does not help, and models can even overthink.
 -->
 
 ---
 tag: The LLM
-outline: 24
+outline: 25
 source: 'Indicative list prices October 2026, n/a: no reliable price found. Prices: <a href="https://benchlm.ai/anthropic/api-pricing">BenchLM</a>, <a href="https://thebriefscript.com/ai-api-price-index/">AI API price index</a>, to verify. Logos: <a href="https://github.com/lobehub/lobe-icons">Lobe Icons</a>'
 ---
 
@@ -1018,19 +1117,19 @@ source: 'Indicative list prices October 2026, n/a: no reliable price found. Pric
 </style>
 
 <!--
-Commercial (closed) models are only available as a service, through an API (slide 27 shows where). The labs do not disclose their size.
+Commercial (closed) models are only available as a service, through an API (slide 28 shows where). The labs do not disclose their size.
 Every lab sells its models in tiers. Anthropic, for example: Fable is the flagship, Opus the frontier reasoning model, Sonnet the balanced workhorse, Haiku the fast and cheap one. OpenAI and Google follow the same pattern. The column Best for shows what each tier is good at.
 Price is per million tokens, and output costs about five times more than input. Between Claude Haiku and Claude Opus the price differs by a factor of 40: the same task can cost 4 cents or 1.60 dollars.
 The context window is the maximum number of tokens per call. About a million tokens is now standard for the frontier, enough for several books or a large codebase.
 The frontier tier reasons best on hard problems but is slower and much more expensive. The fast tier is cheap, good for simple, high-volume tasks such as classification, extraction or routing. The balanced tier is the default for most work, including coding and agents.
-A common pattern: an agent uses a large model to plan and small models for the many simple steps. Picking the smallest tier that does the job well is the biggest cost lever (slide 28).
+A common pattern: an agent uses a large model to plan and small models for the many simple steps. Picking the smallest tier that does the job well is the biggest cost lever (slide 29).
 Prices change often and usually go down for the same capability. A test on the own use case is the only reliable comparison.
 VERIFY: every tier name, context window and price against the official model and pricing pages before each session. The prices and context windows come from third-party aggregators, and the context window per tier is mostly assumed from the family. Fill in the n/a prices (GPT-6 Astra, GPT-6 Luna, Gemini 4 Argon). The Haiku 5.5 price holds for prompts up to 100K tokens.
 -->
 
 ---
 tag: The LLM
-outline: 25
+outline: 26
 ---
 
 # Open models
@@ -1075,7 +1174,7 @@ VERIFY: every model name, parameter count, context window and licence against th
 
 ---
 tag: The LLM
-outline: 26
+outline: 27
 ---
 
 # Specialised models
@@ -1111,15 +1210,15 @@ Image generation: describe an image in text and the model creates it. Diffusion 
 Video generation: the same idea over time. Veo and Sora create short clips with sound from a text prompt or a start image.
 Speech to text and text to speech: transcribing meetings and calls, or reading text aloud in a natural voice. Whisper is open weight and runs locally.
 Realtime voice models listen and talk at the same time, without first converting to text, so a conversation feels natural.
-Embedding models turn text into a vector that captures its meaning, the same vectors as on slide 19. They do not generate anything, but they power search by meaning and RAG (later in this session).
-System 1 decision models: the newest category. Jev from TypeSafe AI (launched 15 September 2026, founded by former OpenAI researchers) never writes text. It returns a typed decision: a choice, a score or a probability. The name comes from Kahneman's System 1, fast and intuitive thinking, as opposed to the slow System 2 thinking of reasoning models (slide 23). It is meant for the many quick calls around an LLM: routing a request, moderating content, triaging a ticket. TypeSafe claims it is up to 193 times faster and 445 times cheaper than frontier LLMs, but those figures come from the vendor's own tests.
+Embedding models turn text into a vector that captures its meaning, the same vectors as on slide 20. They do not generate anything, but they power search by meaning and RAG (later in this session).
+System 1 decision models: the newest category. Jev from TypeSafe AI (launched 15 September 2026, founded by former OpenAI researchers) never writes text. It returns a typed decision: a choice, a score or a probability. The name comes from Kahneman's System 1, fast and intuitive thinking, as opposed to the slow System 2 thinking of reasoning models (slide 24). It is meant for the many quick calls around an LLM: routing a request, moderating content, triaging a ticket. TypeSafe claims it is up to 193 times faster and 445 times cheaper than frontier LLMs, but those figures come from the vendor's own tests.
 The frontier LLMs increasingly do several of these in one model (multimodal): Gemini reads video, GPT generates images. Specialised models are still often better or cheaper for one task.
 VERIFY: the model names, they change every few months. Jev's speed and cost claims are the vendor's own figures.
 -->
 
 ---
 tag: The LLM
-outline: 27
+outline: 28
 ---
 
 # Model inference
@@ -1159,13 +1258,13 @@ Data platforms such as Databricks and Snowflake also host models next to the dat
 Routers put hundreds of models behind one API key. OpenRouter is a hosted service; LiteLLM is an open-source proxy a company runs itself to centralise keys, budgets and logging. Useful to compare models and fall back when a provider is down.
 Open-weight models do not need own GPUs: inference providers such as Groq and Together AI host them and charge per token. Scaleway does the same on European infrastructure, and so do Fireworks, Hugging Face and OVHcloud.
 Or run them yourself: vLLM on own GPU servers, Ollama on a laptop. Full control, but also full responsibility for scaling and updates.
-Because most of these routes accept the same OpenAI-style request (slide 21), switching between them often means changing only the URL, the key and the model name.
+Because most of these routes accept the same OpenAI-style request (slide 22), switching between them often means changing only the URL, the key and the model name.
 VERIFY: which vendors each cloud platform offers, and the EU inference providers.
 -->
 
 ---
 tag: The LLM
-outline: 28
+outline: 29
 source: '<a href="https://www.axios.com/2026/03/12/ai-models-costs-ipo-pricing">Axios</a>, <a href="https://www.theregister.com/ai-and-ml/2026/10/06/anthropic-claude-subscription-plan-provides-more-value-than-openais-study-says/5301470">The Register / SemiAnalysis</a>, <a href="https://benchlm.ai/github-copilot/pricing">BenchLM</a>, to verify'
 ---
 
@@ -1210,7 +1309,7 @@ source: '<a href="https://www.axios.com/2026/03/12/ai-models-costs-ipo-pricing">
 
 <!--
 There is no single price for AI. How a company pays depends on how it uses it.
-Pay per token: the API. Every call is billed on what goes in and out (the usage field, slide 21). Input tokens are everything sent, including the full history on every call. Output tokens cost about five times more. Reasoning models also bill their hidden thinking tokens as output. Cached input, a repeated start of the prompt, costs about a tenth. Batch requests that can wait 24 hours get about half off.
+Pay per token: the API. Every call is billed on what goes in and out (the usage field, slide 22). Input tokens are everything sent, including the full history on every call. Output tokens cost about five times more. Reasoning models also bill their hidden thinking tokens as output. Cached input, a repeated start of the prompt, costs about a tenth. Batch requests that can wait 24 hours get about half off.
 Subscription per user: the chat apps. Claude Pro and ChatGPT Plus cost about $20 a month. Claude Max costs $100 or $200 for five or twenty times the Pro usage. The limits reset in a rolling five-hour window, with an extra weekly cap. Team and enterprise plans are priced per seat.
 Seat plus credits: most coding tools. GitHub Copilot costs $10 a month (Pro) or $19 per user (Business). Since June 2026 every seat includes monthly AI credits, consumed at the models' API rates, and extra usage is billed per credit. Before that, Copilot counted premium requests at $0.04 each above the allowance. Cursor's $20 Pro plan includes a $20 credit pool; picking expensive models drains it faster.
 Per outcome: some customer-service platforms charge only when the AI resolves a conversation (Intercom Fin, Zendesk). Still rare: only about 5% of AI products price this way.
@@ -1223,7 +1322,7 @@ VERIFY: all prices and plan details against the official pricing pages (claude.c
 
 ---
 tag: The LLM
-outline: 29
+outline: 30
 source: 'Icon: <a href="https://www.flaticon.com/free-icon/8086346">Flaticon</a>'
 ---
 
@@ -1258,7 +1357,7 @@ SLM (small language model): a model small enough to run on a laptop, phone or ed
 
 ---
 layout: section
-outline: 30
+outline: 31
 ---
 
 # Agents
@@ -1267,7 +1366,7 @@ Part 2: from model to agent
 
 ---
 tag: From LLM to agent
-outline: 31
+outline: 32
 ---
 
 # From LLM to chatbot
@@ -1296,17 +1395,17 @@ outline: 31
 </style>
 
 <!--
-The model has no memory. Every API call stands on its own (slide 21). A chatbot creates the illusion of a conversation by keeping the history itself and sending all of it with every new question.
+The model has no memory. Every API call stands on its own (slide 22). A chatbot creates the illusion of a conversation by keeping the history itself and sending all of it with every new question.
 Turn 1: Sofie asks what a data product is. The application sends one request with two messages: the system prompt with the instructions and her question. The response is one assistant message. The model can answer this from what it learned in pre-training.
 Turn 2: she asks "Give an example for a webshop." On its own that question means nothing: an example of what? So the application sends the system prompt, her first question, the first answer and the new question. Only the last message is new; the rest is resent.
-Watch the prompt tokens: 18 in the first call, 47 in the second. Every turn the list gets longer, so long conversations get slower and more expensive (input tokens, slide 28), and when the list no longer fits in the context window the chatbot starts to forget the start of the conversation.
-This works because the question only needs general knowledge. As soon as Sofie asks about her own company's data, such as last quarter's revenue, the model cannot know the answer. That needs tools (slide 33).
+Watch the prompt tokens: 18 in the first call, 47 in the second. Every turn the list gets longer, so long conversations get slower and more expensive (input tokens, slide 29), and when the list no longer fits in the context window the chatbot starts to forget the start of the conversation.
+This works because the question only needs general knowledge. As soon as Sofie asks about her own company's data, such as last quarter's revenue, the model cannot know the answer. That needs tools (slide 34).
 The token counts and the answers are illustrative.
 -->
 
 ---
 tag: From LLM to agent
-outline: 32
+outline: 33
 ---
 
 # Components of a chatbot
@@ -1371,7 +1470,7 @@ outline: 32
 </style>
 
 <!--
-Every AI application has the same three building blocks. The entry point is where the user asks the question: a chat window, a Slack bot, a button in a product or an API. The LLM is the model behind an API, and it is stateless (slide 21). In between sits the orchestration: the application code that receives the question, builds the message list, calls the model and passes the answer back.
+Every AI application has the same three building blocks. The entry point is where the user asks the question: a chat window, a Slack bot, a button in a product or an API. The LLM is the model behind an API, and it is stateless (slide 22). In between sits the orchestration: the application code that receives the question, builds the message list, calls the model and passes the answer back.
 The orchestration is also where the conversation lives. As on the previous slide, the context grows every turn: the system prompt, every question and every answer. After turn 3 the list already holds six messages, and all of them go to the LLM again with the next question.
 After every turn the orchestration stores that message list in memory, for example a database, with one record per session. That stored context is the memory of the conversation.
 Because of that, a session can be resumed later. When a user reopens an old chat in ChatGPT or Claude, the application loads the stored messages, adds the new question and sends everything to the model again. The model itself never remembered anything.
@@ -1382,7 +1481,7 @@ The next slides add the other building blocks of the schema: tools and internal 
 
 ---
 tag: From LLM to agent
-outline: 33
+outline: 34
 ---
 
 # Accessing the outside world
@@ -1415,7 +1514,7 @@ outline: 33
 </style>
 
 <!--
-Back to Sofie's question from the talk to your data module: net revenue per region last quarter. A bare LLM cannot know this (slide 31). With a tool it can.
+Back to Sofie's question from the talk to your data module: net revenue per region last quarter. A bare LLM cannot know this (slide 32). With a tool it can.
 Step 1: the harness sends her question as before, plus a list of tools the model may use. Here one tool: run_sql, with a name, a description and a JSON schema of its parameters. The model only sees this description, never the database itself.
 Step 2: the model does not answer. It returns a tool call: run the tool run_sql with this SQL query. The finish_reason tool_calls tells the harness that it has work to do. In the real API the arguments arrive as a JSON string.
 Step 3: the harness, not the model, runs the query on the sales database and sends a new request: the full history, the tool call and a new message with role tool that holds the result.
@@ -1426,7 +1525,7 @@ The numbers and the query are illustrative.
 
 ---
 tag: From LLM to agent
-outline: 34
+outline: 35
 ---
 
 # Harness and agent
@@ -1483,7 +1582,7 @@ outline: 34
 </style>
 
 <!--
-The same schema as slide 32, with one new building block on top: tools.
+The same schema as slide 33, with one new building block on top: tools.
 The orchestration now sends the model not only the context but also the list of available tools. The model answers with text or with a tool call. On a tool call, the orchestration runs the tool and sends the result back to the model, exactly as on the previous slide.
 Tools are part of the harness: the harness decides which tools exist, runs them and checks what is allowed.
 The orchestration together with its tools and memory is the harness: the code around the model. Harness plus LLM is the agent. On the slide the Harness box appears on the first click, the Agent box on the second.
@@ -1493,7 +1592,7 @@ That is what makes an agent agentic: it no longer only talks about the world, it
 
 ---
 tag: From LLM to agent
-outline: 35
+outline: 36
 ---
 
 # Agentic flow
@@ -1529,15 +1628,15 @@ outline: 35
 
 <!--
 Everything from the previous slides comes together in one sequence of requests and responses, shown with an example.
-The user asks: "How many orders did we have yesterday?" The server sends the LLM a request with the context and the list of tools (slide 34).
+The user asks: "How many orders did we have yesterday?" The server sends the LLM a request with the context and the list of tools (slide 35).
 The LLM responds with a tool call, run_sql, instead of an answer. The server runs the query, gets 1284 and adds the result to the context.
 The harness sends a second request with the whole context, including the result. This time the LLM responds in text and the harness passes the answer to the user. The loop repeats until the LLM answers in text; coding agents easily run dozens of passes in one turn.
-Every pass is a full LLM call with the whole context, so cost and time grow with every tool call. That is why harnesses limit the number of steps, summarise long contexts and ask for approval before risky tools. Around this loop sits the session: context is loaded from and stored in memory (slide 32).
+Every pass is a full LLM call with the whole context, so cost and time grow with every tool call. That is why harnesses limit the number of steps, summarise long contexts and ask for approval before risky tools. Around this loop sits the session: context is loaded from and stored in memory (slide 33).
 -->
 
 ---
 tag: From LLM to agent
-outline: 36
+outline: 37
 ---
 
 # Tool types
@@ -1584,7 +1683,7 @@ VERIFY: the list of companies with an official remote MCP server.
 
 ---
 tag: From LLM to agent
-outline: 37
+outline: 38
 ---
 
 # Model context protocol
@@ -1645,7 +1744,7 @@ TODO: the storyline is a first draft. VERIFY: the Databricks tool, resource and 
 
 ---
 tag: From LLM to agent
-outline: 38
+outline: 39
 ---
 
 # MCP flow
@@ -1684,8 +1783,8 @@ outline: 38
 </div>
 
 <!--
-Same request and response pattern as the agent loop (slide 35), now with an MCP server in it. The tool names and results are illustrative. Note the two Databricks blocks: the Databricks MCP server is the interface for agents, the SQL warehouse behind it is the platform that runs the query.
-Everything appears step by step. The user asks how many orders there were yesterday. The server (the harness part that talks to the LLM) sends the LLM a request with the context and the tools. These tools came from the MCP server: when the connection started, the MCP client asked tools/list and got a name, a description and an input schema for execute_sql, list_tables, ask_genie and more, the same tool definitions as on slide 34.
+Same request and response pattern as the agent loop (slide 36), now with an MCP server in it. The tool names and results are illustrative. Note the two Databricks blocks: the Databricks MCP server is the interface for agents, the SQL warehouse behind it is the platform that runs the query.
+Everything appears step by step. The user asks how many orders there were yesterday. The server (the harness part that talks to the LLM) sends the LLM a request with the context and the tools. These tools came from the MCP server: when the connection started, the MCP client asked tools/list and got a name, a description and an input schema for execute_sql, list_tables, ask_genie and more, the same tool definitions as on slide 35.
 The LLM responds with a tool call, execute_sql. The model never talks to Databricks: the server sends tools/call to the MCP server, which runs the query on the SQL warehouse and returns the rows as the result. The server adds the result to the context and calls the LLM again. This time the LLM responds in text and the server answers the user. If the LLM asks for another tool, the loop repeats.
 Then the groupings. The harness is the server together with the MCP server: the code around the model. The harness plus the LLM is the agent. The SQL warehouse sits outside: it is the system the agent works on.
 The messages between the MCP client and the MCP server are JSON-RPC 2.0, over HTTP for a remote server like Databricks' or over standard input and output for a local one.
@@ -1694,7 +1793,7 @@ TODO: VERIFY the Databricks tool names against the Databricks MCP docs.
 
 ---
 tag: From LLM to agent
-outline: 39
+outline: 40
 ---
 
 # Limitations of the agent
@@ -1737,14 +1836,14 @@ outline: 39
 </style>
 
 <!--
-Start from the picture: a user interacts with an agent to influence the external world. The user gives a goal and gets an answer. The agent acts on the world (an action: run a query, send an email) and observes the result, which is what tools do (slide 34). The user never touches the world directly.
-But the LLM inside the agent has limits. Limited attention: the fuller the context window, the worse the answers, even if the right information is in there (slide 22). Frozen: it only knows its training data, up to a cut-off date. Generic: it knows nothing about the company's own data.
+Start from the picture: a user interacts with an agent to influence the external world. The user gives a goal and gets an answer. The agent acts on the world (an action: run a query, send an email) and observes the result, which is what tools do (slide 35). The user never touches the world directly.
+But the LLM inside the agent has limits. Limited attention: the fuller the context window, the worse the answers, even if the right information is in there (slide 23). Frozen: it only knows its training data, up to a cut-off date. Generic: it knows nothing about the company's own data.
 So what goes into the context is decisive: not too little, or the agent guesses, and not too much, or its attention degrades. Managing that is context engineering, the next slide.
 -->
 
 ---
 tag: From LLM to agent
-outline: 40
+outline: 41
 ---
 
 # Context engineering
@@ -1782,7 +1881,7 @@ Four groups of context engineering options, after Lance Martin: write (notes, me
 
 ---
 tag: From LLM to agent
-outline: 41
+outline: 42
 ---
 
 # Skills
@@ -1825,7 +1924,7 @@ TODO: VERIFY the frontmatter fields (allowed-tools, user-invocable) and the toke
 
 ---
 tag: From LLM to agent
-outline: 42
+outline: 43
 ---
 
 # Chain, route, parallelise or let an agent decide
@@ -1877,7 +1976,7 @@ Not every AI system should be a free agent. Anthropic's distinction: workflows o
 Prompt chaining: a fixed sequence of calls, each working on the output of the previous one, with optional programmatic checks (gates) in between. Example: write an outline, check it against criteria, then write the document. Use it when the task splits cleanly into fixed steps; you trade some speed for accuracy because each call has an easier job.
 Routing: classify the input first, then send it to a specialised prompt, tool or model. Example: a support bot sends refund questions, technical questions and general questions down different paths, or sends easy questions to a small, cheap model and hard ones to a large model. Use it when the input falls into distinct categories that can be classified reliably, by an LLM or by a classic classifier.
 Parallelisation: run calls at the same time and combine the results in code. Two variants. Sectioning: split a task into independent parts, for example one call answers the user while another screens the question for unsafe content. Voting: run the same task several times for several opinions, for example several reviewers check code for vulnerabilities and any finding raises a flag. Use it when the parts are independent and speed matters, or when several perspectives raise confidence.
-Agent: the model chooses its own steps and tools in a loop (slide 35), checks the results from the environment at every step, and pauses for a human at checkpoints or when it is blocked. Example: a coding agent that resolves an issue across many files. Use it for open-ended problems where you cannot predict the number of steps or hard-code a path, and where you can trust the model in a sandboxed, well-guarded environment. The price: higher cost, higher latency and the risk that errors compound over many steps.
+Agent: the model chooses its own steps and tools in a loop (slide 36), checks the results from the environment at every step, and pauses for a human at checkpoints or when it is blocked. Example: a coding agent that resolves an issue across many files. Use it for open-ended problems where you cannot predict the number of steps or hard-code a path, and where you can trust the model in a sandboxed, well-guarded environment. The price: higher cost, higher latency and the risk that errors compound over many steps.
 Two more patterns, mentioned but not drawn. Evaluator and optimiser: one call generates, another reviews against clear criteria, and they loop until the result passes, for example in translation. Orchestrator and subagents: a lead agent splits the task dynamically and hands parts to subagents, each with its own clean context that returns only a summary. The difference with parallelisation is that the lead decides the parts at run time, based on the input. Claude Code uses subagents to explore a codebase or review code.
 Workflow or agent? Use a workflow when the task is well defined and you want predictability and consistency. Use an agent when you need flexibility and model-driven decisions. Many business processes are best served by a workflow with one or two agent steps inside it. Anthropic's advice: find the simplest solution possible and only increase complexity when it demonstrably improves the outcome. Frameworks help you start, but they can hide the prompts and responses, so understand what they do under the hood.
 The Anthropic Academy course (Claude with the Anthropic API) has lessons on parallelisation, chaining, routing, agents and tools, environment inspection and workflows versus agents; it needs a login and was not used as source text.
@@ -1885,7 +1984,7 @@ The Anthropic Academy course (Claude with the Anthropic API) has lessons on para
 
 ---
 tag: From LLM to agent
-outline: 43
+outline: 44
 ---
 
 # Harnesses differ in how much of the stack they provide
@@ -1961,18 +2060,82 @@ VERIFY: which level each product offers per capability (the cells are a first dr
 
 ---
 tag: From LLM to agent
-outline: 44
+outline: 45
+source: 'Dataminded deck "AI Roadshow 2026 (KBC)", slides 49 to 74 (internal); Anthropic, Demystifying evals for AI agents'
 ---
 
-# Logging
+# An agent improves through tests and user feedback
+
+<div class="gl">We test ourselves</div>
+<div class="grid grid-cols-3 gap-4">
+<div v-click="1" class="st">
+<div class="hd"><span class="nb">1</span>Test the sub steps</div>
+<div class="vis"><div class="ranks"><i>1</i><i class="hit">2</i><i>3</i><i>4</i><i>5</i></div><div class="sc">expected chunk at rank 2 = score 0.5</div></div>
+<div class="tx">Score retrieval alone, without the agent.</div>
+</div>
+<div v-click="2" class="st">
+<div class="hd"><span class="nb">2</span>Set up ground truth</div>
+<div class="vis"><div class="flow"><b>chunk #412</b><span class="i-ph-arrow-right-bold"></span><b>question</b></div><div class="sc">the chunk is the expected answer</div></div>
+<div class="tx">Generate questions from the sources.</div>
+</div>
+<div v-click="3" class="st">
+<div class="hd"><span class="nb">3</span>Do regression testing</div>
+<div class="vis"><table class="reg"><tr><th></th><th>v13</th><th>v14</th></tr><tr><td>Q1</td><td class="ok">✓</td><td class="ok">✓</td></tr><tr><td>Q2</td><td class="no">✗</td><td class="ok">✓</td></tr><tr><td>Q3</td><td class="ok">✓</td><td class="no">✗</td></tr></table><div class="sc">Q3 is a regression</div></div>
+<div class="tx">Pin agent and sources, re-run every question.</div>
+</div>
+</div>
+
+<div class="gl mt-5">We test with users</div>
+<div class="grid grid-cols-2 gap-4">
+<div v-click="4" class="st">
+<div class="hd"><span class="nb">4</span>Hold feedback sessions</div>
+<div class="tx2"><span class="i-ph-user-circle-bold ico"></span><div>Only the researcher who asked can tell if the answer is right.</div></div>
+</div>
+<div v-click="5" class="st">
+<div class="hd"><span class="nb">5</span>Collect feedback and improve</div>
+<div class="tx2"><span class="i-ph-arrows-clockwise-bold ico"></span><div>Unhappy answer, trace, fix, re-run the tests. Each verdict adds ground truth.</div></div>
+</div>
+</div>
+
+<div v-click="5" class="back"><span class="i-ph-arrow-u-down-left-bold ico"></span>Repeat: every verdict makes the next round of tests better<span class="i-ph-arrow-u-down-left-bold ico"></span></div>
+
+<style>
+.gl { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--dm-purple); margin: 0.5rem 0 0.3rem; }
+.st { background: var(--dm-card); border: 1px solid var(--dm-card-border); border-radius: 12px; padding: 0.55rem 0.8rem; color: var(--dm-navy); }
+.st .hd { display: flex; align-items: center; gap: 0.5rem; font-weight: 700; font-size: 0.78rem; }
+.st .nb { flex: none; width: 1.4rem; height: 1.4rem; border-radius: 999px; background: var(--dm-purple); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 0.7rem; }
+.st .vis { display: flex; flex-direction: column; align-items: center; gap: 0.25rem; height: 5.6rem; justify-content: center; }
+.st .tx { font-size: 0.62rem; color: var(--dm-muted); text-align: center; }
+.st .sc { font-size: 0.58rem; color: var(--dm-muted); }
+.ranks { display: flex; gap: 0.25rem; }
+.ranks i { font-style: normal; width: 1.5rem; height: 1.5rem; border: 1.5px solid var(--dm-navy); border-radius: 6px; background: #fff; display: flex; align-items: center; justify-content: center; font-size: 0.65rem; font-weight: 700; }
+.ranks i.hit { background: var(--dm-purple); border-color: var(--dm-purple); color: #fff; }
+.flow { display: flex; align-items: center; gap: 0.4rem; color: var(--dm-purple); }
+.flow b { color: var(--dm-navy); background: #fff; border: 1.5px solid var(--dm-navy); border-radius: 6px; padding: 0.15rem 0.5rem; font-size: 0.65rem; }
+.reg { border-collapse: collapse; font-size: 0.62rem; }
+.reg th, .reg td { padding: 0 0.6rem; text-align: center; border: 0; background: none; line-height: 1.2; color: var(--dm-navy); }
+.reg th { font-weight: 700; color: var(--dm-purple); }
+.back { display: flex; align-items: center; justify-content: center; gap: 0.5rem; margin-top: 0.9rem; font-size: 0.66rem; font-weight: 700; color: var(--dm-purple); }
+.back .ico { font-size: 1.1rem; }
+.reg .ok { color: #1a8f4a; font-weight: 700; }
+.reg .no { color: #d6336c; font-weight: 700; }
+.st .tx2 { display: flex; align-items: center; gap: 0.6rem; font-size: 0.66rem; line-height: 1.35; margin-top: 0.3rem; }
+.st .tx2 .ico { flex: none; font-size: 1.7rem; color: var(--dm-purple); }
+</style>
 
 <!--
-TODO: placeholder. Content on logging and tracing follows.
+An agent is never finished. Prompts, skills, tools and sources keep changing, so we keep measuring. You cannot improve what you cannot measure, and you cannot fix what you do not know is broken. The traces we log for every run, in a tool such as Phoenix, are the raw material for all five steps.
+Step 1, test the sub steps. A good end result is the product of many steps, so test them one by one. Start with retrieval, without the agent: give the search tool a question and check whether the right chunk comes back. If the expected chunk is at rank 2, the reciprocal rank is 0.5. Errors compound: 95% per step over 10 steps gives about 60% end-to-end success.
+Step 2, set up ground truth. Few real questions come with an answer. So we generate questions from the source chunks, in the style of the real questions, and the chunk a question came from is the expected answer. Later the verdicts of users add ground truth that we cannot write ourselves.
+Step 3, do regression testing. Pin the agent (a git commit: prompt, model, tools, skills) and the sources (a snapshot). Then re-run every logged question on both versions, several times, because the agent is non-deterministic. Something users were happy with that now fails is a regression, and nothing ships with one.
+Step 4, feedback sessions with users. A benchmark question has one expected chunk, but a researcher's question can span many papers. Only the researcher who asked can tell whether the answer is right. Plan the structure, the audience, the iteration and the timing before the first session, and expect that users do not always agree.
+Step 5, collect feedback and use it to improve. Every unhappy answer goes through the same loop: find the reason in the trace, build the fix, re-run the regression tests on the same snapshot. If something breaks, go back to the fix. Each verdict also joins the ground truth, so the next round of tests is better.
+VERIFY: All of this slide is new and comes from the roadshow deck. Check the story and the numbers (rank 2 gives 0.5, 95% per step over 10 steps gives 60%), and check whether the examples may be reused outside that engagement. The working name Logging no longer fits: the slide is about evaluation, tracing is only one input.
 -->
 
 ---
 tag: From LLM to agent
-outline: 45
+outline: 46
 source: 'Icon: <a href="https://www.flaticon.com/free-icon/8086346">Flaticon</a>'
 ---
 
@@ -2017,7 +2180,7 @@ A trace is the record of every LLM call and tool call in a turn, used to debug, 
 
 ---
 layout: section
-outline: 46
+outline: 47
 ---
 
 # Agentic capabilities
@@ -2026,7 +2189,7 @@ Where agents deliver value today
 
 ---
 tag: Agentic capabilities
-outline: 47
+outline: 48
 ---
 
 # 3 agentic use cases
@@ -2054,7 +2217,7 @@ Terms in the cards. A coding agent is an agent that reads, writes, runs and revi
 
 ---
 tag: Agentic software delivery
-outline: 48
+outline: 49
 ---
 
 # Coding agents
@@ -2133,7 +2296,7 @@ The bottleneck shifts from writing code to specifying what to build and reviewin
 
 ---
 tag: Agentic software delivery
-outline: 49
+outline: 50
 source: '<a href="https://martinfowler.com/articles/harness-engineering.html">Birgitta Böckeler: Harness engineering for coding agent users</a> (martinfowler.com). Meme: <a href="https://programmerhumor.io/ai-memes/how-to-be-a-vibe-coder-g2lw">programmerhumor.io</a>'
 ---
 
@@ -2173,7 +2336,7 @@ This links back to the earlier slides: AGENTS.md and skills are guides, and the 
 
 ---
 tag: Talk to your data
-outline: 50
+outline: 51
 ---
 
 # Talk to your data
@@ -2213,7 +2376,7 @@ The "Talk to your data" module of the AI Academy goes deep into this.
 
 ---
 tag: Talk to your data
-outline: 51
+outline: 52
 ---
 
 # Tables need text-to-SQL, documents need RAG
@@ -2267,7 +2430,7 @@ VERIFY: the Snowflake Intelligence product page now redirects to "Snowflake CoWo
 
 ---
 tag: Business processes
-outline: 52
+outline: 53
 ---
 
 # Dark factory
@@ -2304,7 +2467,7 @@ VERIFY: the 5% and the step names are illustrative, taken from the internal Fact
 
 ---
 tag: Agentic capabilities
-outline: 53
+outline: 54
 source: 'Icon: <a href="https://www.flaticon.com/free-icon/8086346">Flaticon</a>'
 ---
 
@@ -2349,7 +2512,7 @@ Human in the loop: a person checks or approves the decisions that have impact.
 
 ---
 layout: end
-outline: 54
+outline: 55
 ---
 
 # Thank you
