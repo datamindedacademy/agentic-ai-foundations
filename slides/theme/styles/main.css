@@ -31,7 +31,7 @@
   color: var(--dm-navy);
   line-height: 1.15;
 }
-.slidev-layout h1 { font-size: 2.1rem; margin-bottom: 1.4rem; }
+.slidev-layout h1 { font-size: 2.1rem; margin-bottom: 1.4rem; text-wrap: balance; }
 .slidev-layout h2 { font-size: 1.4rem; margin-bottom: 0.6rem; }
 .slidev-layout h3 {
   font-family: 'DM Sans', Arial, sans-serif;
