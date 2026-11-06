@@ -13,6 +13,7 @@ Never edit `slides.md` without changing the outline first.
 Fields per slide:
 
 - **Section**: the chapter the slide belongs to
+- **Timeline**: the key of the milestone on the timeline strip at the top of the slide (`turing` to `agents`, see `theme/components/DmTimeline.vue`). Goes to `timeline:` in the frontmatter. Omitted outside the timeline part.
 - **Type**: `Cover`, `Agenda`, `Section divider`, `End`. Omitted for content slides.
 - **Title**: the action title shown on the slide, a full sentence with the takeaway
 - **Narrative**: what the presenter says. Goes into the speaker notes.
@@ -49,23 +50,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 3. Example 1: Atlas
-
-- **Section**: Dataminded examples
-- **Title**: Most of Atlas is engineering and user feedback
-- **Narrative**:
-  - Atlas is an AI assistant we built for imec, to replace their earlier tool Guru. It has to do two things that pull in opposite directions. Users want to find relevant information easily. imec wants information to stay as closed as necessary and as open as possible.
-  - The solution looks simple on paper. A researcher asks a question in Microsoft Teams. The request passes a gateway with a firewall and reaches the agent. The agent calls retrieval tools, which first check whether the user may see a document and then search indexes that are filled from PTW slides, publications and HR data.
-  - The agent is the purple box, one box in the picture. Everything around it is engineering: making the system scalable, secure, connected to the data platform, observable and reachable from Microsoft clients. The team's own summary: GenAI is 80% engineering.
-  - The second half of the work is users. Two test sessions shaped the product. In January the first session ended with "This is worse than it was in the PoC". We added HR data and improved retrieval and the agent. In March a user said "I'm pleasantly surprised". A plan for testing and a structured way to collect feedback matter as much as the model.
-- **Visual**: Three blocks, each on its own click. 1. Two requirement pills side by side: "Users: easily find relevant information" and "imec: keep information as closed as necessary, as open as possible". 2. A diagram of the solution, left to right: researcher, Teams chat, gateway with firewall, the agent (purple, the only filled box), retrieval tools, search indexes, ingested data (PTW slides, publications, HR data), with a document access check under the retrieval tools. Legend: purple is the agent, outlined is engineering. 3. Two cards: a big "80%" with "of the work is engineering: scalable, secure, connected to data, observable", and a feedback loop with three steps: January session ("This is worse than it was in the PoC"), improve (add HR data, better retrieval and agent), March session ("I'm pleasantly surprised").
-- **Linked content**:
-  - imec Atlas case study, Dataminded Google Slides deck (internal): requirements slide, architecture slide, feedback slides
-- **TODO**: `[verify]` that we may show the client name imec and the architecture in a training. The diagram is simplified from the full architecture slide.
-
----
-
-## 4. Slack shares to Knowledge Hub
+## 3. Example 1: Slack shares to Knowledge Hub
 
 - **Section**: Dataminded examples
 - **Title**: An agent turns Slack shares into curated knowledge
@@ -78,6 +63,22 @@ This is a first version. Every slide below was drafted by Claude from the origin
 - **Linked content**:
   - Dataminded Knowledge Hub, External Content page (internal)
 - **TODO**: `[verify]` how the agent runs (schedule, tools, who reviews) and which types and tags it assigns. The screenshots show internal content and colleagues by name.
+
+---
+
+## 4. Example 2: Atlas
+
+- **Section**: Dataminded examples
+- **Title**: Most of Atlas is engineering and user feedback
+- **Narrative**:
+  - Atlas is an AI assistant we built for a research organisation, to replace their earlier tool Guru. It has to do two things that pull in opposite directions. Users want to find relevant information easily. the organisation wants information to stay as closed as necessary and as open as possible.
+  - The solution looks simple on paper. A researcher asks a question in Microsoft Teams. The request passes a gateway with a firewall and reaches the agent. The agent calls retrieval tools, which first check whether the user may see a document and then search indexes that are filled from PTW slides, publications and HR data.
+  - The agent is the purple box, one box in the picture. Everything around it is engineering: making the system scalable, secure, connected to the data platform, observable and reachable from Microsoft clients. The team's own summary: GenAI is 80% engineering.
+  - The second half of the work is users. Two test sessions shaped the product. In January the first session ended with "This is worse than it was in the PoC". We added HR data and improved retrieval and the agent. In March a user said "I'm pleasantly surprised". A plan for testing and a structured way to collect feedback matter as much as the model.
+- **Visual**: Three blocks, each on its own click. 1. Two requirement pills side by side: "Users: easily find relevant information" and "Organisation: keep information as closed as necessary, as open as possible". 2. A diagram of the solution, left to right: researcher, Teams chat, gateway with firewall, the agent (purple, the only filled box), retrieval tools, search indexes, ingested data (PTW slides, publications, HR data), with a document access check under the retrieval tools. Legend: purple is the agent, outlined is engineering. 3. Two cards: a big "80%" with "of the work is engineering: scalable, secure, connected to data, observable", and a feedback loop with three steps: January session ("This is worse than it was in the PoC"), improve (add HR data, better retrieval and agent), March session ("I'm pleasantly surprised").
+- **Linked content**:
+  - Atlas case study, Dataminded Google Slides deck (internal): requirements slide, architecture slide, feedback slides
+- **TODO**: `[verify]` that we may show the architecture in a training. The diagram is simplified from the full architecture slide.
 
 ---
 
@@ -101,53 +102,86 @@ This is a first version. Every slide below was drafted by Claude from the origin
 ## 6. Agenda
 
 - **Type**: Agenda
-- **Title**: Today we go from chess computers to agents at work
-- **Visual**: Three numbered cards stacked vertically, one per row:
-  1. A short history of AI: from hand-written rules to machine learning to large language models.
-  2. AI systems dissected: the LLM as a token generator, and what turns it into an agent.
-  3. Agentic capabilities: software delivery, talk to your data and business processes.
+- **Title**: One timeline takes us from the Turing test to agents
+- **Visual**: Two numbered cards stacked vertically, one per row:
+  1. AI systems through time: from the Turing test and the perceptron to machine learning, LLMs, tools, reasoning and agents. A strip at the top of every slide shows the milestone.
+  2. Agentic capabilities: software delivery, talk to your data and business processes.
 
 ---
 
-## 7. A short history of AI
+## 7. A timeline of AI
 
-- **Section**: History
+- **Section**: Timeline
 - **Type**: Section divider
-- **Visual**: Subtitle "From chess computers to ChatGPT".
+- **Narrative**:
+  - From here to the end of the agents part the story is one timeline. A strip at the top of every slide shows where we are. Each milestone solves a problem that the previous one left open, and creates the next problem.
+  - The strip grows from slide to slide: milestones we have not reached yet are not shown.
+- **Visual**: Subtitle "From the Turing test to agents, one problem and one solution at a time".
 
 ---
 
-## 8. Early AI: hand-written rules
+## 8. The Turing test
 
-- **Section**: History
+- **Section**: Timeline
+- **Timeline**: turing
+- **Title**: Turing asked whether a machine can pass as a human
+- **Narrative**:
+  - 1950: Alan Turing publishes "Computing Machinery and Intelligence" and opens with the question "Can machines think?". Instead of arguing about what thinking is, he replaces the question with a game.
+  - The imitation game, now called the Turing test: an interrogator chats in writing with two hidden parties, a human and a machine, and has to tell which is which. If the interrogator cannot, the machine passes.
+  - Turing's own example question: "Please write me a sonnet on the subject of the Forth Bridge." The machine in his paper answers "Count me out on this one. I never could write poetry."
+  - The test measures behaviour, not understanding. Keep that in mind when we get to ChatGPT. In 1956 the Dartmouth workshop gives the field its name: artificial intelligence.
+- **Visual**: A drawing from left to right. An interrogator (person icon) on the left, a screen in the middle hiding two parties A and B on the right, one human and one machine (icons shown after the first click). Speech bubbles: the question "Please write me a sonnet on the subject of the Forth Bridge." and the answer "Count me out on this one. I never could write poetry." On the second click a navy statement below: "If the interrogator cannot tell which is the machine, the machine passes."
+- **Linked content**:
+  - `[added]` Turing, [Computing Machinery and Intelligence](https://academic.oup.com/mind/article/LIX/236/433/986238) (Mind, 1950)
+  - `[added]` [Turing test](https://en.wikipedia.org/wiki/Turing_test), Wikipedia
+- **TODO**: The group will share resources on the Turing test. `[verify]` the sonnet exchange against the paper.
+
+---
+
+## 9. The perceptron
+
+- **Section**: Timeline
+- **Timeline**: perceptron
+- **Title**: The perceptron learned from examples back in 1958
+- **Narrative**:
+  - 1958: Frank Rosenblatt at Cornell presents the perceptron. The first version was a machine, the Mark I Perceptron, with 400 photocells that learned to recognise simple shapes.
+  - The idea is one artificial neuron. Every input is multiplied by a weight, the results are added, and if the sum passes a threshold the output is yes, otherwise no.
+  - The learning rule is the new part. Show an example. If the answer is wrong, nudge the weights towards the right answer. Repeat for every example. Nobody writes a rule: the weights are the rule.
+  - The press promised a machine that would walk, talk and reproduce itself. In 1969 Minsky and Papert showed that a single perceptron cannot learn something as simple as XOR, and neural networks fell out of fashion.
+  - Networks with several layers fix that limit, but they need far more compute and data than existed. The idea waited until 2012 for both. That gap, 54 years between idea and impact, is the pattern of this whole timeline.
+- **Visual**: Three steps, each on its own click. 1. A neuron diagram from left to right: three inputs x1, x2, x3, each with a weight w1, w2, w3 on its line, a circle with a sum sign and a threshold, and one output "yes / no". 2. A card below: "Learning: wrong answer? Nudge the weights. Repeat for every example." 3. A navy bar: "1958 idea, 2012 impact: it waited for compute and data."
+- **Linked content**:
+  - `[added]` Rosenblatt, [The perceptron: a probabilistic model for information storage and organization in the brain](https://psycnet.apa.org/record/1959-09865-001) (1958)
+  - `[added]` [Perceptron](https://en.wikipedia.org/wiki/Perceptron), Wikipedia: Mark I Perceptron, the 1969 critique
+- **TODO**: `[verify]` the 400 photocells and the 54 years (1958 to 2012).
+
+---
+
+## 10. Early AI: hand-written rules
+
+- **Section**: Timeline
+- **Timeline**: deepblue
 - **Title**: Rule-based AI saw two hype cycles and two winters
 - **Narrative**:
-  - 1950: Alan Turing asks "Can machines think?" and proposes the imitation game, later called the Turing test.
-  - 1956: the Dartmouth workshop coins the term "artificial intelligence". For decades AI means symbolic AI: humans encode knowledge as rules and search.
-  - 1966: Joseph Weizenbaum builds ELIZA at MIT, the first chatbot. It mimics a therapist by matching patterns and turning sentences into questions. People attributed real understanding to it, even though it understood nothing: the "ELIZA effect". Compare with ChatGPT later today.
+  - For decades AI means symbolic AI: humans encode knowledge as rules and search.
   - 1974-1980: the first AI winter. Promises were not met, the Lighthill report (UK, 1973) was damning and DARPA cut funding.
   - 1980s: expert systems capture specialist knowledge in thousands of if-then rules. XCON saved its company millions per year and kicked off industry adoption.
   - Late 1980s-1990s: the second AI winter. Expert systems proved expensive to maintain, hard to update and brittle on unusual input. The market for specialised LISP machines collapsed in 1987.
   - 1997: IBM's Deep Blue beats world chess champion Garry Kasparov. It didn't learn the game: it searched hundreds of millions of positions per second with rules tuned by chess experts. Impressive, but it could only play chess.
   - Takeaway: the world has too many cases to write a rule for each one. And AI has seen hype and winters before: booms and busts are part of its history.
-- **Visual**: Top: a hype curve across the full width (rising and falling line) with seven milestones: 1950 Turing test, 1956 Dartmouth, 1966 ELIZA, 1974-80 first AI winter (in a dip), 1980s expert systems (on a peak), 1987-93 second AI winter (in a dip), 1997 Deep Blue. Below: two pictures side by side with a caption: an ELIZA conversation (`img/eliza.png`, public domain) and the Deep Blue machine (`img/deep-blue.jpg`, James the photographer, CC BY 2.0).
+- **Visual**: Top: a hype curve across the full width with five milestones: 1956 Dartmouth, 1974-80 first AI winter (in a dip), 1980s expert systems (on a peak), 1987-93 second AI winter (in a dip), 1997 Deep Blue. Below: the Deep Blue machine (`img/deep-blue.jpg`, James the photographer, CC BY 2.0) next to a short text: "Deep Blue (1997): beat Kasparov by searching 200 million positions per second with rules from chess experts. It could only play chess."
 - **Linked content**:
   - `[added]` [History of artificial intelligence](https://en.wikipedia.org/wiki/History_of_artificial_intelligence), Wikipedia
   - `[added]` [AI winter](https://en.wikipedia.org/wiki/AI_winter), Wikipedia: dates and causes of both winters
-  - `[added]` [12 game-changing moments in the history of AI](https://www.livescience.com/technology/artificial-intelligence/12-game-changing-moments-in-the-history-of-ai), Live Science
   - `[added]` [IBM: Deep Blue](https://www.ibm.com/history/deep-blue)
-  - Images: [ELIZA conversation](https://commons.wikimedia.org/wiki/File:ELIZA_conversation.png) (public domain), [Deep Blue](https://commons.wikimedia.org/wiki/File:Deep_Blue.jpg) (James the photographer, CC BY 2.0)
-- **TODO**: Proposals for this slide, pick one or combine (option A is on the slide now):
-  - A. Hype cycles and winters (current). AI has had booms and busts before.
-  - B. ELIZA vs ChatGPT. Open with a live ELIZA demo (e.g. https://web.njit.edu/~ronkowit/eliza.html), let the room chat with it, then ask why ChatGPT feels so different. Introduces the "ELIZA effect": people see understanding where there is none.
-  - C. Deep Blue (1997) vs AlphaGo (2016). Chess was won with search and expert rules; Go has too many positions for that and was won by learning from games. A perfect bridge to the machine learning slide. Clip: [AlphaGo, the movie](https://www.youtube.com/watch?v=WXuK6gekU1Y) (DeepMind, free on YouTube).
-  - D. Turing's question as an opener: show the first line of "Computing Machinery and Intelligence" (1950), "I propose to consider the question, 'Can machines think?'", and poll the room.
+  - Image: [Deep Blue](https://commons.wikimedia.org/wiki/File:Deep_Blue.jpg) (James the photographer, CC BY 2.0)
 
 ---
 
-## 9. What is machine learning?
+## 11. What is machine learning?
 
 - **Section**: History
+- **Timeline**: cnn
 - **Title**: Deterministic logic vs machine learning
 - **Narrative**:
   - Example: predict who survived the Titanic. The classic Kaggle dataset has 891 passengers with class, sex, age, fare and whether they survived. 38% survived.
@@ -170,9 +204,10 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 10. Machine learning solves new problems
+## 12. Machine learning solves new problems
 
 - **Section**: History
+- **Timeline**: cnn
 - **Title**: New possibilities
 - **Narrative**:
   - Some problems can't be solved with exact logic at all. Try telling a cat from a dog in a photo.
@@ -192,9 +227,10 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 11. What enabled machine learning
+## 13. What enabled machine learning
 
 - **Section**: History
+- **Timeline**: boom
 - **Title**: The AI boom
 - **Narrative**:
   - Most ideas behind neural networks are decades old. They only became practical when three things came together.
@@ -207,7 +243,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
     - Compute: Gaming made GPUs cheap. GPU compute per dollar doubled every ~2.5 years (2006-2021). AlexNet (2012) trained on two gaming GPUs.
     - Data: Digitisation: ~2 ZB of data created in 2010, ~64 ZB in 2020. On Mechanical Turk, 49,000 people labelled ImageNet's 14 million images.
     - Algorithms and tooling: Better initial weights (Glorot 2010, Sutskever 2013) made deep networks trainable. Open-source TensorFlow (2015) and PyTorch (2016) let everyone build on top.
-  - Right: the performance graph moved from slide 8, redrawn after Andrew Ng: x-axis "Amount of data", y-axis "Performance", four curves (traditional ML levels off; small, medium and large neural networks rise higher), with a legend in the top-left corner.
+  - Right: the performance graph, redrawn after Andrew Ng: x-axis "Amount of data", y-axis "Performance", four curves (traditional ML levels off; small, medium and large neural networks rise higher), with a legend in the top-left corner.
 - **Linked content**:
   - `[added]` [Trends in GPU price-performance](https://epoch.ai/blog/trends-in-gpu-price-performance), Epoch AI: FLOP/s per dollar doubles every ~2.5 years (470 GPUs, 2006-2021)
   - `[added]` [Deep Learning in Neural Networks: An Overview](https://arxiv.org/abs/1404.7828) (Schmidhuber, 2014): gaming as the market that drove GPU prices down
@@ -221,34 +257,156 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 12. Attention is all you need
+## 14. Reinforcement learning and AlphaGo
 
-- **Section**: History
-- **Title**: The problem with text
+- **Section**: Timeline
+- **Timeline**: alphago
+- **Title**: AlphaGo taught itself Go and beat the world champion
 - **Narrative**:
-  - Text is a sequence: the meaning of a word depends on the words around it, sometimes far away. Example: "The keys that the man who visited us last week left on the kitchen table are gone." To pick "are" over "is", the model must remember "keys".
-  - A recurrent neural network (RNN) reads text the way we read a sentence aloud: one word at a time. At each step it takes the next word and a memory of everything so far (the hidden state), updates that memory and passes it on. After the last word, the memory is turned into an output: a class (is this review positive?), a translation or the next word.
-  - Two problems: slow, because each step waits for the previous one, so training can't run in parallel on GPUs. And forgetful, because the whole sentence has to fit into one memory that gets overwritten step by step, so early words fade.
-  - 2014: Bahdanau and colleagues add attention to RNNs: when generating each word, the model looks back at all input words and weighs how relevant each one is. Better, but still word by word.
-  - 2017: eight researchers at Google publish "Attention Is All You Need" (12 June 2017). The transformer drops the recurrence completely: self-attention lets every word look at every other word directly, so "are" connects straight to "keys". Positional encodings keep track of word order.
-  - Because all words are processed at the same time, training runs in parallel on GPUs. The big model trained in about 3.5 days on 8 Nvidia P100 GPUs and beat the state of the art in English-German and English-French translation.
-  - The "T" in GPT stands for transformer. Every major LLM today is built on it, and the paper has over 250,000 citations.
-- **Visual**: A dashed label "To be checked" in the header row. Two cards side by side, appearing one after the other, each with a jonnified diagram on top and two lines of text:
-  - "Recurrent network: one word at a time": `img/rnn.png` (the words "The keys are gone" each feed an RNN cell; the cells pass "memory" to the right; the last cell feeds "Output"). Text: "Each step reads one word and passes a memory to the next. Slow, and early words fade."
-  - "Transformer (2017): all words at once": `img/attention.png` (the same four words feed one attention block where every word connects to every other word; the block feeds "Output"). Text: "Attention links every word to every other word directly. All words train in parallel on GPUs."
+  - Deep learning needs labelled examples. Many problems have none: nobody can label the best move in Go. Reinforcement learning (RL) works without labels. An agent acts in an environment, gets a reward when it does well and learns by trial and error which actions pay off.
+  - Go is the test case. It has more possible positions than atoms in the universe, so the search with expert rules that won chess in 1997 cannot work.
+  - DeepMind's AlphaGo first learned from human games, then played millions of games against itself and improved from the results. In March 2016 it beat Lee Sedol, one of the best players ever, 4-1. In game 2 it played move 37, a move no human would play and that experts first took for a mistake.
+  - Why it matters here: reinforcement learning returns twice in this story. ChatGPT is tuned with human feedback (RLHF), and reasoning models learn to think with RL on problems that have a checkable answer.
+- **Visual**: Two parts side by side, each on its own click. Left: the reinforcement learning loop as a diagram: Agent and Environment with arrows "action" and "state + reward", labelled with the Go example (move, board and win or loss). Right: two cards, "Deep Blue (1997): search plus rules from experts. Chess." and "AlphaGo (2016): learned by playing itself. Go, 4-1 against Lee Sedol." Under them a small note "Move 37: a move no human would play".
 - **Linked content**:
-  - `[added]` [Attention Is All You Need](https://en.wikipedia.org/wiki/Attention_Is_All_You_Need), Wikipedia
-  - Vaswani et al., [Attention is all you need](https://arxiv.org/abs/1706.03762) (2017)
-  - `[added]` Bahdanau, Cho, Bengio, [Neural Machine Translation by Jointly Learning to Align and Translate](https://arxiv.org/abs/1409.0473) (2014)
-  - [Architecture of RNN-based text classification models](https://www.researchgate.net/figure/Architecture-of-the-RNN-based-text-classification-models_fig1_359067185), ResearchGate: the unrolled RNN diagram the RNN schema is based on
-  - The full transformer architecture diagram: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:The-Transformer-model-architecture.png) (Yuening Jia, CC BY-SA 3.0), file kept as `img/transformer-architecture.png`. It was replaced on the slide by a simple attention schema because the jonnify model could not redraw the full architecture faithfully.
-  - Both schemas were drawn for this deck and redrawn in Jonny's style with the jonnify skill (Gemini 2.5 Flash Image on Vertex AI).
+  - `[added]` Silver et al., [Mastering the game of Go with deep neural networks and tree search](https://www.nature.com/articles/nature16961) (Nature, 2016)
+  - `[added]` [AlphaGo, the movie](https://www.youtube.com/watch?v=WXuK6gekU1Y) (DeepMind, free on YouTube)
+- **TODO**: The group will share links on reinforcement learning and AlphaGo. `[verify]` the claim about atoms in the universe (about 10^170 positions against about 10^80 atoms).
 
 ---
 
-## 13. The service that shook the world
+## 15. The problem with recurrent networks
+
+- **Section**: Timeline
+- **Timeline**: transformer
+- **Title**: RNNs read word by word, so they forget and train slowly
+- **Narrative**:
+  - Text is a sequence: the meaning of a word depends on words around it, sometimes far away. Take "The keys that the man who visited us last week left on the kitchen table are gone." To pick "are" over "is", the model must still know "keys", ten words earlier.
+  - Before 2017 the standard tool is the recurrent neural network (RNN). It reads like we read aloud: one word at a time. At each step it takes the next word plus a memory of everything so far, updates the memory and passes it on.
+  - Problem 1, it forgets. The memory is one fixed-size list of numbers that is overwritten at every step. Every new word pushes out a bit of the old ones, so by the time the network reaches "are", "keys" is faint. The longer the sentence, the worse it gets.
+  - Problem 2, it is slow. Step 5 needs the memory of step 4, so the steps cannot run at the same time. A 16-word sentence is 16 steps one after the other, and GPUs, built to do thousands of things at once, sit idle.
+  - 2014: Bahdanau and colleagues add attention: when producing a word, the model looks back at all input words and weighs them. It helps with forgetting, but the network still reads word by word.
+- **Visual**: The sentence "The keys that the man who visited us last week left on the table are gone" as a row of word chips. Click 1: the reading order is shown with an arrow walking over the words from left to right, and under the words a memory bar per word that fades from full at "keys" to almost empty at "are", with the question "is or are?". Click 2: two cards under the sentence. "1. It forgets: one memory, overwritten at every step. By the end, the keys are gone." "2. It is slow: 16 words, 16 steps one after the other. GPUs sit idle." The RNN picture `img/rnn.png` is small on the right or left of the cards.
+- **Linked content**:
+  - `[added]` Bahdanau, Cho, Bengio, [Neural Machine Translation by Jointly Learning to Align and Translate](https://arxiv.org/abs/1409.0473) (2014)
+  - [Architecture of RNN-based text classification models](https://www.researchgate.net/figure/Architecture-of-the-RNN-based-text-classification-models_fig1_359067185), ResearchGate: the unrolled RNN diagram the RNN picture is based on
+
+---
+
+## 16. Attention is all you need
+
+- **Section**: Timeline
+- **Timeline**: transformer
+- **Title**: The transformer lets every word look at every other word
+- **Narrative**:
+  - 2017: eight researchers at Google publish "Attention Is All You Need" (12 June 2017). The transformer drops the recurrence completely.
+  - Self-attention answers problem 1: every word looks at every other word directly, so "are" connects straight to "keys", however far apart they are. Positional encodings keep track of word order.
+  - It also answers problem 2: all words are processed at the same time, so training runs in parallel on GPUs. The big model trained in about 3.5 days on 8 Nvidia P100 GPUs and beat the state of the art in English-German and English-French translation.
+  - More GPUs and more data now simply give a better model. That is the door to scaling.
+  - The "T" in GPT stands for transformer. Every major LLM today is built on it, and the paper has over 250,000 citations. The next slide opens the box of such an LLM.
+- **Visual**: A dashed label "To be checked" in the header row. The same sentence as on the previous slide as word chips. Click 1: arcs from "are" to "keys" (thick, purple) and thinner arcs to a few other words, caption "Every word looks at every other word directly". Click 2: two cards "Remembers: 'are' connects straight to 'keys', however far apart" and "Fast: all words at once, trained in parallel on GPUs (3.5 days on 8 GPUs)". The attention picture `img/attention.png` is small next to the cards.
+- **Linked content**:
+  - `[added]` [Attention Is All You Need](https://en.wikipedia.org/wiki/Attention_Is_All_You_Need), Wikipedia
+  - Vaswani et al., [Attention is all you need](https://arxiv.org/abs/1706.03762) (2017)
+  - The full transformer architecture diagram: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:The-Transformer-model-architecture.png) (Yuening Jia, CC BY-SA 3.0), file kept as `img/transformer-architecture.png`.
+
+---
+
+## 17. LLMs are neural networks
+
+- **Section**: The LLM
+- **Timeline**: transformer
+- **Title**: LLM architecture
+- **Narrative**:
+  - The transformer is the engine, but an LLM is more than the engine. This slide shows the whole path from text to the next token.
+  - A neural network only works with numbers, so the text goes through a few steps before the model can predict anything.
+  - Tokens: the text is split into tokens, pieces of words. "The cat sat on a" becomes five tokens, each with a fixed ID from the model's vocabulary of about 200,000 tokens. Common words are one token, rare words are split into several pieces. In English a token is about three quarters of a word.
+  - Embeddings: each token ID is looked up in a table and replaced by a vector, a list of thousands of numbers. Tokens with a similar meaning get similar vectors: "cat" sits close to "dog" and far from "spreadsheet". These vectors are learned during training.
+  - Neural network: the transformer mixes the vectors with attention, so each token carries its context ("bank" next to "river" or next to "account"). The network itself is nothing more than billions of numbers, the parameters. Together they fit in one file.
+  - Output: for every token in the vocabulary, the model gives a probability that it comes next. "mat" is the most likely, but "floor", "chair" and "bed" also get a share.
+  - The model picks one token, usually one of the most likely ones (the temperature decides how adventurous it is), adds it to the text and starts again. A whole answer is generated token by token.
+  - The token IDs are real (OpenAI's o200k tokenizer). The vector values and the probabilities are illustrative.
+- **Visual**: No source line. The blocks appear one after the other: tokens, embeddings, the neural network, the next-token probabilities, and last the loop arrow with its note. One schematic drawing (inline SVG), left to right:
+  - Tokens: five chips stacked vertically, `The` ` cat` ` sat` ` on` ` a`, each with its ID (976, 9059, 10139, 402, 261). Header "Tokens", subtitle "The cat sat on a".
+  - Embeddings: an arrow from each token to a row of shaded squares (a vector), with "…". Header "Embeddings", subtitle "a vector per token".
+  - Neural network: an input node per embedding, two hidden layers and an output layer, all connected. Header "Neural network", subtitle "billions of parameters".
+  - Next token: an arrow from each output node to a horizontal probability bar: mat 41%, floor 18%, chair 12%, bed 9%, sofa 7%, other 13%. "mat" and its output node highlighted in purple.
+  - A dashed purple loop from the probabilities back to the tokens: "add “mat” to the text and predict the next token".
+- **Linked content**:
+  - [PXL deck "Agentic AI in Production", slide 12](https://docs.google.com/presentation/d/16OnOb5z-AYa88YFkt09z9he3psj45-l61xJ3wVDB-AA/edit?slide=id.g3db9eacba3a_0_513#slide=id.g3db9eacba3a_0_513)
+  - `[added]` [OpenAI Tokenizer](https://platform.openai.com/tokenizer): try tokenizing text live
+  - `[added]` [Intro to Large Language Models](https://www.youtube.com/watch?v=zjkBMFhNj_g) (Andrej Karpathy)
+
+---
+
+## 18. Pre-training and limitations
+
+- **Section**: The LLM
+- **Timeline**: gpt3
+- **Title**: Training LLMs
+- **Narrative**:
+  - Pre-training compresses a chunk of the internet into the parameters. For Llama 2 70B: about 10TB of text, 6,000 GPUs for 12 days, about $2M and 1e24 FLOPS, resulting in a parameters file of about 140GB.
+  - After pre-training, the model is fine-tuned with human feedback (RLHF) to become a helpful assistant.
+  - The result is powerful but far from perfect:
+    - Frozen: the model only knows what was in the training data, up to a cut-off date.
+    - Generic: it doesn't have the company's own data.
+    - Text only: it produces text, it doesn't DO anything.
+  - The rest of the session shows how agents work around these limits: RAG and tools for fresh and own data, tools for actions.
+- **Visual**: No source line. The upper part (the pre-training image with its numbers) and the lower part (the three cards) appear one after the other. Top: the pre-training image `img/llm-pretraining.png` (chunk of the internet → data centre → parameters.zip) with its captions (~10TB of text; 6,000 GPUs for 12 days, ~$2M, ~1e24 FLOPS; ~140GB file) and a small note "Numbers for Llama 2 70B". Below: three cards with icons: Frozen (knowledge stops at the training cut-off), Generic (no access to the company's own data), Text only (produces text, takes no action). Combines PXL deck slides 13 and 15.
+- **Linked content**:
+  - [PXL deck "Agentic AI in Production", slides 13 and 15](https://docs.google.com/presentation/d/16OnOb5z-AYa88YFkt09z9he3psj45-l61xJ3wVDB-AA/edit?slide=id.g3db9eacba3a_0_519#slide=id.g3db9eacba3a_0_519)
+  - [Intro to Large Language Models](https://www.youtube.com/watch?v=zjkBMFhNj_g) (Andrej Karpathy)
+
+---
+
+## 19. Calling an LLM
+
+- **Section**: The LLM
+- **Timeline**: gpt3
+- **Title**: Calling an LLM
+- **Narrative**:
+  - Behind every AI application sits an HTTP call to a model API. The format OpenAI introduced with its Chat Completions API has become the de facto standard: Mistral, DeepSeek, Google Gemini, Ollama, vLLM and most cloud platforms accept the same request. Switching models often means changing only the URL and the model name. `[verify]`
+  - The model is still the same token generator: it takes the input text and predicts the next token, again and again. The parameters steer how it picks those tokens and when it stops.
+  - Walk through the request:
+    - model: which model generates. Bigger models are smarter, smaller ones faster and cheaper.
+    - messages: the input text, the prompt.
+    - temperature: how much randomness goes into picking the next token. 0 almost always picks the most likely token, which suits facts and extraction. Higher values give more varied, creative text.
+    - max_completion_tokens: the maximum number of tokens to generate, a cap on cost and latency. For reasoning models the cap includes the thinking tokens.
+    - stop: text that ends the generation as soon as it appears, for example a newline.
+    - n: generate several answers for the same input, for example three slogans to choose from.
+    - stream: send the tokens as soon as they are generated, so the user sees the answer appear.
+  - The response holds the generated text, a finish_reason (stop when the model ended by itself, length when it hit max_completion_tokens) and the usage: how many tokens went in and came out. That usage is the bill, see the costs on the access slide.
+- **Visual**: No source line. The blocks appear one after the other: the request, the response, then the parameter table. Left: a code block with an example request to `POST /v1/chat/completions` (OpenAI Chat Completions format) asking for a one-line slogan for a bakery, with `model`, `messages` (one user message), `temperature`, `max_completion_tokens`, `stop`, `n` and `stream`, and below it a short response with the generated text, `finish_reason` and `usage`. Right: a compact table explaining each parameter in one line.
+- **Linked content**:
+  - `[added]` [OpenAI Chat Completions API reference](https://platform.openai.com/docs/api-reference/chat/create)
+  - `[added]` [OpenAI compatibility in the Gemini API](https://ai.google.dev/gemini-api/docs/openai), example of another provider accepting the same format
+
+---
+
+## 20. Models beyond text
+
+- **Section**: Timeline
+- **Timeline**: specialised
+- **Title**: Specialised models handle images, sound and decisions
+- **Narrative**:
+  - Not every model generates text. From 2021 the same recipe, large models trained on huge data, is applied to other kinds of data: DALL-E (2021) for images, Whisper (2022) for speech, and later video models such as Sora and Veo. They are used the same way: an API call with an input and a few parameters.
+  - Images and video: describe the result in text and the model creates it. Diffusion models start from noise and remove it step by step until the picture matches the description.
+  - Speech: speech to text (Whisper, open weight, runs locally), text to speech and realtime voice models that listen and talk at the same time, without converting to text first.
+  - Embeddings: a model that turns text into a vector that captures its meaning, the same vectors as in the LLM architecture. They generate nothing, but they power search by meaning and RAG later in this session.
+  - System 1 decisions: the newest category. Jev from TypeSafe AI (launched 15 September 2026) never writes text. It returns a typed decision, a choice, a score or a probability, for the many quick calls around an LLM: routing, moderation, triage. The name comes from Kahneman's fast, intuitive System 1. TypeSafe's claims on speed and cost are vendor figures.
+  - Frontier LLMs increasingly do several of these in one model (multimodal). Specialised models are still often better or cheaper for one task.
+- **Visual**: No source line. Four compact cards in a row, each with a Phosphor icon, a title, an input to output line and two example names with logos: Images and video (text to image or video; GPT Image, Veo), Speech (audio to text and back; Whisper, ElevenLabs), Embeddings (text to vector; text-embedding-3, Gemini Embedding; "powers search and RAG"), System 1 decisions (text to decision; Jev; "routing, moderation, triage"). Logos from `img/logos/`.
+- **Linked content**:
+  - `[added]` [What is Jev? TypeSafe's System One AI model explained](https://digitalstrategy-ai.com/2026/09/18/jev-system-one-model) and [Jev and System One models: a semantic if statement for your code](https://www.dsebastien.net/jev-and-system-one-models-a-semantic-if-statement-for-your-code/): secondary sources
+  - `[verify]` provider pages of the listed models
+- **TODO**: `[verify]` the model names, they change every few months, and the DALL-E and Whisper years.
+
+---
+
+## 21. The service that shook the world
 
 - **Section**: History
+- **Timeline**: chatgpt
 - **Title**: The new kid on the block
 - **Narrative**:
   - On 30 November 2022 OpenAI released ChatGPT: the same kind of model, fine-tuned to follow instructions and wrapped in a simple chat interface. Anyone could try it for free.
@@ -262,9 +420,52 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 14. AI in systems
+## 22. Chatbot: an LLM in a loop
+
+- **Section**: From LLM to agent
+- **Timeline**: chatgpt
+- **Title**: From LLM to chatbot
+- **Narrative**:
+  - The model has no memory. Every API call stands on its own (see calling an LLM). A chatbot creates the illusion of a conversation by keeping the history itself and sending all of it with every new question.
+  - Turn 1: Sofie asks what a data product is. The application sends one request with two messages: the system prompt with the instructions and her question. The response is one assistant message. The model can answer this from what it learned in pre-training.
+  - Turn 2: she asks "Give an example for a webshop." On its own that question means nothing: an example of what? So the application sends the system prompt, her first question, the first answer and the new question. Only the last message is new; the rest is resent.
+  - Watch the prompt tokens: 18 in the first call, 47 in the second. Every turn the list gets longer, so long conversations get slower and more expensive (input tokens, see the costs slide), and when the list no longer fits in the context window the chatbot starts to forget the start of the conversation.
+  - This works because the question only needs general knowledge. As soon as Sofie asks about her own company's data, such as last quarter's revenue, the model cannot know the answer. That needs tools, the next slides.
+  - The token counts and the answers are illustrative.
+- **Visual**: A simple conversation that the model can answer from its own knowledge (user Sofie, avatar `avatars/person-6.png`) as four rows stacked under each other. Each row appears on its own click and shows a chat message on the left and, at the same time, the matching API request (→) or response (←) on the right, in the OpenAI Chat Completions format of the calling-an-LLM slide but without the extra parameters (only `model` and `messages`, one message per line):
+  1. Sofie: "What is a data product?" → request: system message ("You are a helpful assistant.") + user message (highlighted as new).
+  2. Bot: "A dataset with a clear owner, documentation and quality guarantees." ← response: the assistant message (highlighted) and usage (prompt_tokens 18, completion_tokens 20).
+  3. Sofie: "Give an example for a webshop." → request: system, user Q1 and assistant A1 in grey (resent), user Q2 highlighted as new.
+  4. Bot: "An orders data product: all webshop orders in one table, refreshed daily and owned by the sales team." ← response: the assistant message (highlighted) and usage (prompt_tokens 47, completion_tokens 23).
+  - New messages are highlighted, resent messages are grey. No legend.
+
+---
+
+## 23. The building blocks of a chatbot
+
+- **Section**: From LLM to agent
+- **Timeline**: chatgpt
+- **Title**: Components of a chatbot
+- **Narrative**:
+  - Every AI application has the same three building blocks. The entry point is where the user asks the question: a chat window, a Slack bot, a button in a product or an API. The LLM is the model behind an API, and it is stateless (see calling an LLM). In between sits the orchestration: the application code that receives the question, builds the message list, calls the model and passes the answer back.
+  - The orchestration is also where the conversation lives. As on the previous slide, the context grows every turn: the system prompt, every question and every answer. After turn 3 the list already holds six messages, and all of them go to the LLM again with the next question.
+  - After every turn the orchestration stores that message list in memory, for example a database, with one record per session. That stored context is the memory of the conversation.
+  - Because of that, a session can be resumed later. When a user reopens an old chat in ChatGPT or Claude, the application loads the stored messages, adds the new question and sends everything to the model again. The model itself never remembered anything.
+  - When the context grows too long for the context window, the orchestration has to trim it or summarise the oldest turns. This is short-term memory for one session.
+  - This one cannot act yet; tools come on the next two slides.
+  - The next slides add the other building blocks of the schema: tools and internal knowledge.
+- **Visual**: No source line. The parts appear one after the other: first the entrypoint with the question arrow, then the orchestration with the memory, then the full-context arrow with the LLM, then the card "The context grows every turn", and last the card "Resume a session". Two columns.
+  - Left: a schema built from separate elements, after the PXL deck slide "Enterprise Agentic AI is more than just the LLM". Four of its hand-drawn boxes, each a separate image cropped from that slide: Entrypoint (`img/schema-entrypoint.png`), Orchestration with the top-hat figure (`img/schema-orchestration.png`), LLM (`img/schema-llm.png`) and, below the orchestration, Memory with its lock (`img/schema-memory.png`). Arrows drawn on the slide: Entrypoint ⇄ Orchestration ("question", "answer"), Orchestration ⇄ LLM ("full context", "answer"), Orchestration ⇄ Memory ("store", "load"). No background shape.
+  - Right: a panel "The context grows every turn" with three stacks of message chips (system, user, assistant) for turn 1 (2 messages), turn 2 (4) and turn 3 (6), and the line "After every turn the orchestration stores the full list in memory, one record per session." Below, a second panel in the same style, with an icon: "Resume a session: load the stored context from memory, add the new question and send it all to the LLM again."
+- **Linked content**:
+  - [PXL deck "Agentic AI in Production", "Enterprise Agentic AI is more than just the LLM"](https://docs.google.com/presentation/d/16OnOb5z-AYa88YFkt09z9he3psj45-l61xJ3wVDB-AA/edit?slide=id.g3dbd90609e5_1_16#slide=id.g3dbd90609e5_1_16): the full schema with internal knowledge, memory and monitoring
+
+---
+
+## 24. AI in systems
 
 - **Section**: History
+- **Timeline**: chatgpt
 - **Title**: AI gets embraced
 - **Narrative**:
   - ChatGPT made AI visible as a chat window, but most AI now reaches people in other forms. Six real examples, from very visible to invisible.
@@ -292,30 +493,14 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 15. AI completes ever longer tasks
+## 25. A rollercoaster ride
 
 - **Section**: History
-- **Title**: AI task length doubles about every seven months
-- **Narrative**:
-  - METR measures how long a software task can be, in human working time, before a model fails at it half of the time: the 50% time horizon.
-  - GPT-2 (2019) and GPT-3 (2020) managed tasks of seconds. GPT-4 (2023) a few minutes. By late 2025 the best models handle tasks that take a human several hours, such as fixing bugs in a small Python library or exploiting a buffer overflow.
-  - Over six years the horizon doubled about every seven months, and the pace sped up in 2024-2025. The chart shows Claude Opus 4.5 at almost five hours, with a wide error bar.
-  - This is the shift from chatting to acting: a model that can keep going for hours can work as an agent. The next chapter shows how that works.
-- **Visual**: The METR chart `img/metr-long-tasks.jpg` (time horizon of software engineering tasks LLMs complete 50% of the time, by release date, GPT-2 to Claude Opus 4.5), centred and as large as possible.
-- **Linked content**:
-  - `[added]` [Measuring AI Ability to Complete Long Tasks](https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/), METR (March 2025): the method and the seven-month doubling time
-  - Chart via [Simon Willison's weblog](https://static.simonwillison.net/static/2025/metr-long-task-2025.jpg) (2025)
-- **TODO**: `[verify]` the Claude Opus 4.5 figure and check whether METR has published a newer chart.
-
----
-
-## 16. A rollercoaster ride
-
-- **Section**: History
+- **Timeline**: chatgpt
 - **Title**: none
 - **Narrative**:
   - Since November 2022 the field has not stood still for a single month: new models, new tools, record investments, bold promises and painful setbacks follow each other at high speed.
-  - Ups: every few months a new model beats the previous one, and the tasks AI can take on keep getting longer (previous slide).
+  - Ups: every few months a new model beats the previous one, and the tasks AI can take on keep getting longer (later in this session).
   - Downs: AI-first bets that backfired, pilots without measurable return, hallucinations in the news and talk of a bubble.
   - Everyone is on the ride, whether they chose it or not. The goal of this session: understand how the ride works, so the loops are less of a surprise.
 - **Visual**: No title on the slide, the photo speaks for itself. The rollercoaster photo `img/rollercoaster.jpg` (a train upside down in a corkscrew loop), large and centred.
@@ -325,17 +510,19 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 17. Vocabulary
+## 26. Vocabulary
 
 - **Section**: History
+- **Timeline**: chatgpt
 - **Title**: Vocabulary
 - **Narrative**:
   - Three words that are used interchangeably in the news, but mean different things. Each one sits inside the previous one.
-  - Artificial intelligence (AI): the broad field of making computers do tasks that normally need human intelligence. It includes the rule-based systems from the 1950s to the 1990s, such as ELIZA and Deep Blue.
+  - Artificial intelligence (AI): the broad field of making computers do tasks that normally need human intelligence. It includes the rule-based systems from the 1950s to the 1990s, such as expert systems and Deep Blue.
   - Machine learning (ML): AI that learns the rules from examples instead of having them programmed, like the Titanic model. Deep learning, the neural networks behind the cat and dog example, is part of machine learning.
+  - Generative AI creates new content, such as text, images or code, and large language models are its text branch.
   - Large language model (LLM): a deep learning model with billions of parameters, trained on huge amounts of text to predict the next word. GPT, Claude and Gemini are LLMs. ChatGPT is an application built on top of one.
   - From here on, the session is about LLMs and the systems built around them.
-- **Visual**: The vocabulary icon `img/vocabulary.png` (book with an A-Z speech bubble) at the top right, level with the title. Every vocabulary slide in the deck uses this icon, so the audience recognises them. Below, a simple two-column table (dm-compare) with Term and Definition:
+- **Visual**: The vocabulary icon `img/vocabulary.png` (book with an A-Z speech bubble) at the top right, level with the title. Every vocabulary slide in the deck uses this icon, so the audience recognises them. Left, a Venn diagram of nested circles: AI (outer), machine learning inside it, deep learning inside that, and inside it generative AI with LLM, each circle with its label and one example (AI: Deep Blue; ML: the Titanic model; deep learning: the cat and dog network; generative AI and LLM: GPT, Claude, Gemini). The circles appear one after the other. Right, a compact two-column table (dm-compare) with Term and Definition:
   - AI | Computers doing tasks that normally need human intelligence.
   - Machine learning | AI that learns the rules from examples instead of having them programmed.
   - LLM | A machine learning model trained on huge amounts of text to predict the next word.
@@ -345,260 +532,63 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 18. AI systems dissected
+## 27. Choosing a model
 
-- **Section**: AI systems dissected
-- **Type**: Section divider
-- **Visual**: Subtitle "From token generator to agent".
-
----
-
-## 19. Large language models
-
-- **Section**: The LLM
-- **Type**: Section divider
-- **Visual**: Subtitle "Part 1: the model itself".
-
----
-
-## 20. LLMs are neural networks
-
-- **Section**: The LLM
-- **Title**: LLM architecture
+- **Section**: Timeline
+- **Timeline**: models
+- **Title**: Pick a model on capability, cost, efficiency and control
 - **Narrative**:
-  - A neural network only works with numbers, so the text goes through a few steps before the model can predict anything.
-  - Tokens: the text is split into tokens, pieces of words. "The cat sat on a" becomes five tokens, each with a fixed ID from the model's vocabulary of about 200,000 tokens. Common words are one token, rare words are split into several pieces. In English a token is about three quarters of a word.
-  - Embeddings: each token ID is looked up in a table and replaced by a vector, a list of thousands of numbers. Tokens with a similar meaning get similar vectors: "cat" sits close to "dog" and far from "spreadsheet". These vectors are learned during training.
-  - Neural network: the transformer mixes the vectors with attention, so each token carries its context ("bank" next to "river" or next to "account"). The network itself is nothing more than billions of numbers, the parameters. Together they fit in one file.
-  - Output: for every token in the vocabulary, the model gives a probability that it comes next. "mat" is the most likely, but "floor", "chair" and "bed" also get a share.
-  - The model picks one token, usually one of the most likely ones (the temperature decides how adventurous it is), adds it to the text and starts again. A whole answer is generated token by token.
-  - The token IDs are real (OpenAI's o200k tokenizer). The vector values and the probabilities are illustrative.
-- **Visual**: No source line. The blocks appear one after the other: tokens, embeddings, the neural network, the next-token probabilities, and last the loop arrow with its note. One schematic drawing (inline SVG), left to right:
-  - Tokens: five chips stacked vertically, `The` ` cat` ` sat` ` on` ` a`, each with its ID (976, 9059, 10139, 402, 261). Header "Tokens", subtitle "The cat sat on a".
-  - Embeddings: an arrow from each token to a row of shaded squares (a vector), with "…". Header "Embeddings", subtitle "a vector per token".
-  - Neural network: an input node per embedding, two hidden layers and an output layer, all connected. Header "Neural network", subtitle "billions of parameters".
-  - Next token: an arrow from each output node to a horizontal probability bar: mat 41%, floor 18%, chair 12%, bed 9%, sofa 7%, other 13%. "mat" and its output node highlighted in purple.
-  - A dashed purple loop from the probabilities back to the tokens: "add “mat” to the text and predict the next token".
-- **Linked content**:
-  - [PXL deck "Agentic AI in Production", slide 12](https://docs.google.com/presentation/d/16OnOb5z-AYa88YFkt09z9he3psj45-l61xJ3wVDB-AA/edit?slide=id.g3db9eacba3a_0_513#slide=id.g3db9eacba3a_0_513)
-  - `[added]` [OpenAI Tokenizer](https://platform.openai.com/tokenizer): try tokenizing text live
-  - `[added]` [Intro to Large Language Models](https://www.youtube.com/watch?v=zjkBMFhNj_g) (Andrej Karpathy)
-
----
-
-## 21. Pre-training and limitations
-
-- **Section**: The LLM
-- **Title**: Training LLMs
-- **Narrative**:
-  - Pre-training compresses a chunk of the internet into the parameters. For Llama 2 70B: about 10TB of text, 6,000 GPUs for 12 days, about $2M and 1e24 FLOPS, resulting in a parameters file of about 140GB.
-  - After pre-training, the model is fine-tuned with human feedback (RLHF) to become a helpful assistant.
-  - The result is powerful but far from perfect:
-    - Frozen: the model only knows what was in the training data, up to a cut-off date.
-    - Generic: it doesn't have the company's own data.
-    - Text only: it produces text, it doesn't DO anything.
-  - The rest of the session shows how agents work around these limits: RAG and tools for fresh and own data, tools for actions.
-- **Visual**: No source line. The upper part (the pre-training image with its numbers) and the lower part (the three cards) appear one after the other. Top: the pre-training image `img/llm-pretraining.png` (chunk of the internet → data centre → parameters.zip) with its captions (~10TB of text; 6,000 GPUs for 12 days, ~$2M, ~1e24 FLOPS; ~140GB file) and a small note "Numbers for Llama 2 70B". Below: three cards with icons: Frozen (knowledge stops at the training cut-off), Generic (no access to the company's own data), Text only (produces text, takes no action). Combines PXL deck slides 13 and 15.
-- **Linked content**:
-  - [PXL deck "Agentic AI in Production", slides 13 and 15](https://docs.google.com/presentation/d/16OnOb5z-AYa88YFkt09z9he3psj45-l61xJ3wVDB-AA/edit?slide=id.g3db9eacba3a_0_519#slide=id.g3db9eacba3a_0_519)
-  - [Intro to Large Language Models](https://www.youtube.com/watch?v=zjkBMFhNj_g) (Andrej Karpathy)
-
----
-
-## 22. Calling an LLM
-
-- **Section**: The LLM
-- **Title**: Calling an LLM
-- **Narrative**:
-  - Behind every AI application sits an HTTP call to a model API. The format OpenAI introduced with its Chat Completions API has become the de facto standard: Mistral, DeepSeek, Google Gemini, Ollama, vLLM and most cloud platforms accept the same request. Switching models often means changing only the URL and the model name. `[verify]`
-  - The model is still the same token generator: it takes the input text and predicts the next token, again and again. The parameters steer how it picks those tokens and when it stops.
-  - Walk through the request:
-    - model: which model generates. Bigger models are smarter, smaller ones faster and cheaper.
-    - messages: the input text, the prompt.
-    - temperature: how much randomness goes into picking the next token. 0 almost always picks the most likely token, which suits facts and extraction. Higher values give more varied, creative text.
-    - reasoning_effort: reasoning models first generate hidden thinking tokens before the answer. This parameter sets how much: none, minimal, low, medium, high, xhigh or max. More effort gives better answers on hard problems, but is slower and more expensive, because the thinking tokens are billed as output. The response reports them as reasoning_tokens in the usage. Not every model supports every value, and models that do not reason reject the parameter. Anthropic and Google offer the same control under other names (extended thinking, thinking budget). `[verify]` the Anthropic and Google names.
-    - max_completion_tokens: the maximum number of tokens to generate, a cap on cost and latency. For reasoning models the cap includes the thinking tokens.
-    - stop: text that ends the generation as soon as it appears, for example a newline.
-    - n: generate several answers for the same input, for example three slogans to choose from.
-    - stream: send the tokens as soon as they are generated, so the user sees the answer appear.
-  - The response holds the generated text, a finish_reason (stop when the model ended by itself, length when it hit max_completion_tokens) and the usage: how many tokens went in and came out. That usage is the bill (slide 29).
-  - Reasoning models do not accept every parameter: temperature is often fixed. `[verify]`
-- **Visual**: No source line. The blocks appear one after the other: the request, the response, then the parameter table. Left: a code block with an example request to `POST /v1/chat/completions` (OpenAI Chat Completions format) asking for a one-line slogan for a bakery, with `model`, `messages` (one user message), `temperature`, `reasoning_effort` (with the comment "reasoning models only"), `max_completion_tokens`, `stop`, `n` and `stream`, and below it a short response with the generated text, `finish_reason` and `usage`. Right: a compact table explaining each parameter in one line.
-- **Linked content**:
-  - `[added]` [OpenAI Python SDK: reasoning_effort](https://github.com/openai/openai-python/blob/main/src/openai/types/shared/reasoning_effort.py) and the [reasoning guide](https://developers.openai.com/api/docs/guides/reasoning): supported values
-  - `[added]` [OpenAI Chat Completions API reference](https://platform.openai.com/docs/api-reference/chat/create)
-  - `[added]` [OpenAI compatibility in the Gemini API](https://ai.google.dev/gemini-api/docs/openai), example of another provider accepting the same format
-
----
-
-## 23. Limited attention
-
-- **Section**: The LLM
-- **Title**: An LLM's attention degrades as its context grows
-- **Narrative**:
-  - LLMs can't focus on everything at once. They have limited attention, like humans have limited working memory.
-  - Humans: performance stays high up to about 3-4 items in working memory, then drops fast (Miller, 1956; Cowan, 2001).
-  - LLMs: performance drops by 13.9% to 85% as the context grows, even when the right information is retrieved perfectly. The optimal range sits well below the maximum context window.
-  - Consequence: more context is not always better. This is why choosing what goes into the context, context engineering, matters.
-- **Visual**: The two images appear one after the other. Two charts side by side: left `img/attention-human.png` (human working memory), right `img/attention-llm.png` (LLM context degradation). Taken over from the PXL deck, slide 40.
-- **Linked content**:
-  - [PXL deck "Agentic AI in Production", slide 40](https://docs.google.com/presentation/d/16OnOb5z-AYa88YFkt09z9he3psj45-l61xJ3wVDB-AA/edit?slide=id.g3db9eacba3a_0_628#slide=id.g3db9eacba3a_0_628)
-  - `[verify]` Du et al., "Context Length Alone Hurts LLM Performance Despite Perfect Retrieval" (arXiv:2510.05381, 2025). The chart says 2024, the arXiv number points to October 2025.
-  - Miller (1956), "The Magical Number Seven"; Cowan (2001), "The Magical Number 4"
-
----
-
-## 24. Reasoning models
-
-- **Section**: The LLM
-- **Title**: Reasoning
-- **Narrative**:
-  - A classic test: a bat and a ball cost $1.10 together, and the bat costs $1 more than the ball. How much is the ball? The intuitive answer is 10 cents, and it is wrong: then the bat would cost $1.10 and the total $1.20. The right answer is 5 cents. Many people, and a model that answers straight away, give the fast wrong answer.
-  - Under the hood a reasoning model is still the same token generator. The difference: before the answer, it generates a long chain of thought. It writes out the steps, tries an approach, checks it, notices a mistake and corrects itself. Only then does it write the answer. These thinking tokens are usually hidden from the user or shown as a summary.
-  - How it learned this: after pre-training, the model is trained with reinforcement learning on problems with a checkable answer, such as maths and code. Every time the final answer is right, the way of thinking that led to it is rewarded. The model learns by itself to break problems down, to check and to backtrack. OpenAI showed this with o1 (September 2024); DeepSeek published the method openly with R1 (January 2025).
-  - More thinking gives better answers on hard problems: performance grows with the amount of compute spent at answer time, not only during training. That is what reasoning_effort controls (slide 22).
-  - The price: thinking tokens are billed as output tokens and take time. A reasoning answer can take seconds to minutes and cost many times more than a direct answer.
-  - Use it for: maths and logic, code and debugging, planning, analysing long or conflicting documents, and agents that have to decide the next step. Skip it for: lookups, classification, extraction, translation, small talk and anything that has to be fast and cheap at high volume. On simple tasks more thinking does not help, and models can even overthink.
-- **Visual**: No source line. A dashed label "To be checked" in the header row. The upper part (the question and the two answers) and the lower part (the three cards) appear one after the other. Two parts.
-  - Top: the bat-and-ball question ("A bat and a ball cost $1.10. The bat costs $1 more than the ball. How much is the ball?") answered twice:
-    - Direct answer: question → "$0.10", marked wrong.
-    - Reasoning model: question → a muted, monospace box of hidden thinking tokens ("ball = x, bat = x + 1 · 2x + 1 = 1.10 · x = 0.05 · check: 0.05 + 1.05 = 1.10 ✓") → "$0.05", marked right.
-  - Bottom: three cards with icons:
-    - How it learned: reinforcement learning on maths and code with checkable answers rewards the thinking that leads to the right answer.
-    - Use for: maths and logic, code and debugging, planning, long documents, agents choosing the next step.
-    - Skip for: lookups, classification, extraction, translation, fast high-volume tasks.
-- **Linked content**:
-  - `[added]` [Learning to reason with LLMs](https://openai.com/index/learning-to-reason-with-llms/), OpenAI (September 2024): o1, reinforcement learning and test-time compute
-  - `[added]` [DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning](https://arxiv.org/abs/2501.12948) (January 2025)
-  - `[added]` Frederick, "Cognitive Reflection and Decision Making" (2005): the bat-and-ball question
-
----
-
-## 25. Commercial models
-
-- **Section**: The LLM
-- **Title**: Commercial models
-- **Narrative**:
-  - Commercial (closed) models are only available as a service, through an API (slide 28 shows where). The labs do not disclose their size.
-  - Every lab sells its models in tiers. Anthropic, for example: Fable is the flagship, Opus the frontier reasoning model, Sonnet the balanced workhorse, Haiku the fast and cheap one. OpenAI and Google follow the same pattern. The column Best for shows what each tier is good at.
-  - Price is per million tokens, and output costs about five times more than input. Between Claude Haiku and Claude Opus the price differs by a factor of 40: the same task can cost 4 cents or 1.60 dollars.
-  - The context window is the maximum number of tokens per call. About a million tokens is now standard for the frontier, enough for several books or a large codebase.
-  - The frontier tier reasons best on hard problems but is slower and much more expensive. The fast tier is cheap, good for simple, high-volume tasks such as classification, extraction or routing. The balanced tier is the default for most work, including coding and agents.
-  - A common pattern: an agent uses a large model to plan and small models for the many simple steps. Picking the smallest tier that does the job well is the biggest cost lever (slide 29).
-  - Prices change often and usually go down for the same capability. A test on the own use case is the only reliable comparison.
-- **Visual**: A stacked table: one row per model, grouped per company (OpenAI, Anthropic, Google). The company cell (logo from `img/logos/` and name) spans the rows of its tiers. Columns: Company, Tier (coloured pill: Flagship, Frontier, Balanced, Fast), Best for (Flagship: hardest problems; Frontier: complex reasoning, long agent runs; Balanced: coding, agents, everyday work; Fast: classification, extraction, routing), Model, Context window, Input ($ per 1M tokens), Output ($ per 1M tokens). Rows: OpenAI: Frontier GPT-6 Astra (~1M, n/a, n/a), Balanced GPT-6.1 Sol (~1M, $2, $10), Fast GPT-6 Luna (~1M, n/a, n/a). Anthropic: Flagship Claude Fable 5.1 (1M, $10, $50), Frontier Claude Opus 5.5 (1M, $4, $20), Balanced Claude Sonnet 5.5 (1M, $2, $10), Fast Claude Haiku 5.5 (1M, $0.10, $0.50). Google: Frontier Gemini 4 Argon (~1M, n/a, n/a), Balanced Gemini 3.8 Flash (~1M, $0.75, $3.75), Fast Gemini 3.1 Flash-Lite (~1M, $0.25, $1.50). Mistral is not on the slide. Logos from Lobe Icons.
-- **Linked content**:
-  - `[added]` [Claude API pricing (October 2026)](https://benchlm.ai/anthropic/api-pricing), BenchLM: secondary source for the Claude prices
-  - `[added]` [OpenAI, Claude and Gemini API pricing: 197-model index](https://thebriefscript.com/ai-api-price-index/): secondary source for the OpenAI and Gemini prices
-  - `[added]` [Every AI Model Family That Matters (October 2026)](https://datalakehousehub.com/blog/ai-model-families-2026/): secondary source for the OpenAI tiers
-  - `[added]` [Gemini models explained](https://toloka.ai/blog/gemini-models-explained/), Toloka: secondary source for the Gemini tiers
-  - `[added]` [LLM context window sizes in 2026](https://www.maximem.ai/blog/llm-context-window-sizes-2026): secondary source for the context windows
-  - Logos: [Lobe Icons](https://github.com/lobehub/lobe-icons) (MIT). The logos are trademarks of their companies.
-- **TODO**: `[verify]` every tier name, context window and price against the official model and pricing pages before each session. The prices and context windows come from third-party aggregators, and the context window per tier is mostly assumed from the family. Fill in the n/a prices (GPT-6 Astra, GPT-6 Luna, Gemini 4 Argon). The Haiku 5.5 price holds for prompts up to 100K tokens.
-
----
-
-## 26. Open-weight and open-source models
-
-- **Section**: The LLM
-- **Title**: Open models
-- **Narrative**:
-  - Open-weight models publish the trained parameters. Anyone can download them and run them on own infrastructure: on premise, in an EU data centre or on a laptop. No data leaves the company, and nobody can change or retire the model.
-  - Open weights is not the same as open source. Most open-weight models do not publish their training data or training code, and some licences add limits: Llama, for example, restricts very large companies and certain uses. MIT and Apache 2.0 allow almost everything.
-  - The Licence column says which kind of release it is. Open source means the weights come under an open-source licence such as MIT or Apache 2.0. Open weights means the weights are public, but under the vendor's own terms with limits. Even the open-source ones do not publish their training data, so strictly they are open weights too. Fully open models such as OLMo and Apertus also publish data and code, which makes them auditable, but we left them out here because they are smaller and less capable.
-  - Memory decides where a model runs. Every parameter has to be loaded, so the estimate is simple: compressed to 4 bits (quantised), a model needs about 0.55 GB per billion parameters, plus extra memory for the context. At full precision (16 bits) that becomes 2 GB per billion parameters.
-  - Many large open models are a mixture of experts: only a small part of the parameters (the active parameters) works on each token. That makes them fast, but all parameters still have to fit in memory. The Runs on column translates the memory into hardware: DeepSeek V4-Pro needs a cluster of GPUs, gpt-oss-120b fits on one large GPU, and Gemma, Phi and the small Qwen3 models run on a laptop with Ollama or LM Studio.
-  - Alibaba's Qwen family is one of the most used open-weight families, with sizes from under 1B to over 200B parameters. That is why it has three rows: the 235B flagship, the 30B-A3B mixture of experts that has only 3B active parameters, and the small dense models. Chinese and US labs lead in open weights; Mistral is the European option.
-  - Open-weight models are usually a few months behind the frontier, but close enough for many tasks.
-- **Visual**: No source line, no text below the table. A table with one model per row and the company logo (`img/logos/`) before the model name. Columns: Model, Parameters, Memory needed (4-bit, estimate), Runs on, Context window, Licence (the licence name followed by a pill: purple "Open source" for MIT and Apache 2.0, navy "Open weights" for Llama and Gemma terms). Rows (model | vendor | parameters | memory | runs on | context | licence): DeepSeek V4-Pro | DeepSeek (China) | 1.6T (49B active) | ~900 GB | GPU cluster | 1M | MIT; Mistral Large 3 | Mistral (France) | 675B (41B active) | ~380 GB | multi-GPU server | 256K | Apache 2.0; Qwen3 235B | Alibaba (China) | 235B (22B active) | ~130 GB | two large GPUs | 128K | Apache 2.0; gpt-oss-120b | OpenAI | 117B (5B active) | ~65 GB | one large GPU | 128K | Apache 2.0; Llama 4 Scout | Meta | 109B (17B active) | ~60 GB | one large GPU | 10M | Llama licence, with limits (open weights); Qwen3 30B-A3B | Alibaba (China) | 30B (3B active) | ~17 GB | laptop with 32 GB | 128K | Apache 2.0; Gemma 3 | Google | 1B to 27B | 1 to 16 GB | laptop | 128K | Gemma terms (open weights); Phi-4 | Microsoft | 14B | ~9 GB | laptop | 16K | MIT; Qwen3 0.6B to 14B | Alibaba (China) | 0.6B to 14B | 0.4 to 8 GB | laptop or phone | 32K to 128K | Apache 2.0. OLMo and Apertus are not on the slide. Logos from Lobe Icons.
+  - After ChatGPT every lab ships models, and companies have to choose. A table of model names would be out of date in months. What stays valid are the trade-offs.
+  - Two families. Commercial (closed) models are only available as a service through an API. Open-weight models publish the trained parameters: anyone can download them and run them on their own infrastructure. Open weights is not open source: most do not publish training data or code, and some licences add limits (Llama). MIT and Apache 2.0 allow almost everything.
+  - Capability: commercial frontier models lead on hard reasoning and long agent runs. Open-weight models trail the frontier by a few months, close enough for many tasks.
+  - Cost: commercial models charge per million tokens, and output costs about five times more than input. Every lab sells tiers, from fast and cheap to frontier. Between the fast and the frontier tier of one lab the price differs by up to a factor of 40, so the smallest tier that does the job is the biggest cost lever. Open weights have no token price, but cost GPUs, power and people.
+  - Efficiency: size decides where a model runs. Compressed to 4 bits, a model needs about 0.55 GB per billion parameters. Many large open models are a mixture of experts: only a part of the parameters works on each token, which makes them fast, but all of them must fit in memory. Small language models (Gemma, Phi, small Qwen) run on a laptop.
+  - Security and data: with a commercial API, data goes to the provider, under its contract and region. Open weights keep all data inside the own infrastructure, for example in an EU data centre.
+  - Customisation: open weights can be fine-tuned freely. Commercial providers offer limited fine-tuning.
+  - A common pattern: an agent uses a large model to plan and small models for the many simple steps. A test on the own use case is the only reliable comparison.
+- **Visual**: No source line. A comparison table (dm-compare) with the rows capability, cost, efficiency, security and data, customisation and the columns "Commercial (closed)" and "Open weights", each cell one short line:
+  - Capability | Frontier leader | A few months behind, close enough for many tasks
+  - Cost | Per million tokens; up to 40x between fast and frontier tier | No token price; GPUs, power and people
+  - Efficiency | Size is the provider's problem | Size decides the hardware: from a laptop (small) to a GPU cluster (large)
+  - Security and data | Data goes to the provider | Data stays inside the own infrastructure
+  - Customisation | Limited fine-tuning | Full control, fine-tune freely
+  Under the table, on one click, a row of provider logos per column: OpenAI, Anthropic, Google | DeepSeek, Mistral, Qwen, Llama, gpt-oss, Gemma (`img/logos/`). Logos from Lobe Icons.
 - **Linked content**:
   - `[added]` [Data Leadership Roundtable (June 2026)](https://hub.knowledge.dataminded.com/sessions/external-session/2026/data-leadership-roundtable/): self-hosting open-weight LLMs on EU infrastructure
-  - `[added]` [The Best Open Source LLMs (October 2026)](https://www.morphllm.com/best-open-source-llm): secondary source for the figures
+  - `[added]` [Claude API pricing (October 2026)](https://benchlm.ai/anthropic/api-pricing), BenchLM: secondary source for the price difference between tiers
   - Logos: [Lobe Icons](https://github.com/lobehub/lobe-icons) (MIT). The logos are trademarks of their companies.
+- **TODO**: `[verify]` the factor 40 between fast and frontier tier (Claude Haiku 5.5 against Claude Opus 5.5) against the official pricing page. This slide replaces the commercial and open-weight model tables, the data is in git history if a table is needed again.
 
 ---
 
-## 27. Models beyond text
+## 28. Accessing the models and what it costs
 
-- **Section**: The LLM
-- **Title**: Specialised models
+- **Section**: Timeline
+- **Timeline**: models
+- **Title**: How you reach a model decides how you pay for it
 - **Narrative**:
-  - Not every model generates text. Specialised models work with images, video and sound, and they are used the same way: an API call with an input and a few parameters.
-  - Image generation: describe an image in text and the model creates it. Diffusion models start from noise and remove it step by step until the image matches the description. FLUX from the German lab Black Forest Labs has open weights.
-  - Video generation: the same idea over time. Veo and Sora create short clips with sound from a text prompt or a start image.
-  - Speech to text and text to speech: transcribing meetings and calls, or reading text aloud in a natural voice. Whisper is open weight and runs locally.
-  - Realtime voice models listen and talk at the same time, without first converting to text, so a conversation feels natural.
-  - Embedding models turn text into a vector that captures its meaning, the same vectors as on slide 20. They do not generate anything, but they power search by meaning and RAG (later in this session).
-  - System 1 decision models: the newest category. Jev from TypeSafe AI (launched 15 September 2026, founded by former OpenAI researchers) never writes text. It returns a typed decision: a choice, a score or a probability. The name comes from Kahneman's System 1, fast and intuitive thinking, as opposed to the slow System 2 thinking of reasoning models (slide 24). It is meant for the many quick calls around an LLM: routing a request, moderating content, triaging a ticket. TypeSafe claims it is up to 193 times faster and 445 times cheaper than frontier LLMs, but those figures come from the vendor's own tests.
-  - The frontier LLMs increasingly do several of these in one model (multimodal): Gemini reads video, GPT generates images. Specialised models are still often better or cheaper for one task.
-- **Visual**: No source line. A table with one model type per row and a Phosphor icon before the type. Columns: Type, Input → output, Examples (two per type, short, each with the company logo: `img/logos/openai.svg`, `gemini.svg`, `elevenlabs.svg`), Used for (a few words). Rows (type | input → output | examples | used for): Image generation | Text → image | GPT Image (OpenAI), Nano Banana (Google) | Marketing visuals, mock-ups; Video generation | Text or image → video | Veo (Google), Sora (OpenAI) | Short clips, product demos; Speech to text | Audio → text | Whisper (OpenAI), Scribe (ElevenLabs) | Meeting notes, subtitles; Text to speech | Text → audio | ElevenLabs, OpenAI TTS | Voice-overs, read-aloud; Realtime voice | Audio ↔ audio | Realtime (OpenAI), Gemini Live (Google) | Voice assistants, call centres; Embeddings | Text → vector | text-embedding-3 (OpenAI), Gemini Embedding (Google) | Search by meaning, RAG; System 1 decisions | Text → decision | Jev (TypeSafe AI), no logo | Routing, moderation, triage.
+  - An application can reach a model in several ways, and every route comes with its own cost model. The routes line up on a build versus buy spectrum, from software as a service to infrastructure you run yourself.
+  - Buy: subscription per user. The chat apps and coding tools (Claude Pro and ChatGPT Plus about $20 a month, GitHub Copilot, Cursor). Fixed price per seat with usage limits. Simple, but flat-rate subscriptions are the most subsidised.
+  - Pay per token: the API, directly from the vendor or through a cloud platform (AWS Bedrock, Azure AI Foundry, Google Vertex AI) or a data platform (Databricks, Snowflake). Input tokens (everything sent, including the full history on every call) and output tokens (about five times more, reasoning tokens included) are billed per million. Cached input costs about a tenth. Cloud platforms add the existing contract, access control and EU regions.
+  - Router in between: a gateway such as OpenRouter (hosted) or LiteLLM (a proxy a company runs itself) puts hundreds of models behind one API key, to compare models, fall back when a provider is down and centralise budgets. Because most routes accept the same OpenAI-style request, switching often means changing the URL, the key and the model name.
+  - Open-weight hosting: providers such as Groq, Together AI and Scaleway (EU) host open models and charge per token, without own GPUs.
+  - Build: self-hosted with vLLM on own GPU servers or Ollama on a laptop. No per-token price, but the cost of GPUs, power and people, full control, and full responsibility for scaling and updates. Reserved capacity sits in between: cloud platforms rent dedicated model capacity for a fixed fee, worth it at high, constant load.
+  - The real cost is higher than the price. The labs are funded by investors and run at a loss: OpenAI is projected to burn about $14 billion in 2026 (Axios), and according to SemiAnalysis Claude subscriptions use 42% of Anthropic's inference compute but bring in 10% of its revenue. At the same time the price for the same capability falls 5 to 10 times a year. Build a business case that still works if prices go up.
+- **Visual**: A dashed label "To be checked" in the header row. A diagram from left to right, each part on its own click. Left: the application. In the middle an optional router box (OpenRouter, LiteLLM) with lines to five provider boxes on the right, each with logos (`img/logos/`): Vendor API (Anthropic, OpenAI, Google), Cloud platform (AWS Bedrock, Azure AI Foundry, Google Vertex AI), Data platform (Databricks, Snowflake), Open-weight hosting (Groq, Together AI, Scaleway), Self-hosted (vLLM, Ollama). Under the provider boxes a horizontal arrow from "Buy" to "Build" with the cost model under the matching routes: subscription per user (chat apps and coding tools), pay per token (APIs, platforms, hosting), own hardware (self-hosted). At the bottom a navy callout with a warning icon: "The real cost is higher: the labs run at a loss. Build a business case that survives price rises."
 - **Linked content**:
-  - `[added]` [What is Jev? TypeSafe's System One AI model explained](https://digitalstrategy-ai.com/2026/09/18/jev-system-one-model) and [Jev and System One models: a semantic if statement for your code](https://www.dsebastien.net/jev-and-system-one-models-a-semantic-if-statement-for-your-code/): secondary sources
-  - `[verify]` provider pages of the listed models
-- **TODO**: `[verify]` the model names, they change every few months. Jev's speed and cost claims are the vendor's own figures; check TypeSafe AI's own page.
-
----
-
-## 28. Accessing the models
-
-- **Section**: The LLM
-- **Title**: Model inference
-- **Narrative**:
-  - A model can be reached in several ways. Directly from vendor is the simplest and gets new models and features first.
-  - Most companies already have a cloud contract. AWS Bedrock, Azure AI Foundry and Google Vertex AI resell models from several vendors: Claude is available on all three, GPT on Azure, Gemini on Google. The advantage is the existing billing, access control (IAM), private networking and the choice of an EU region. New models and features sometimes arrive there a little later, and prices can differ slightly.
-  - Data platforms such as Databricks and Snowflake also host models next to the data, under the governance that is already in place.
-  - Routers put hundreds of models behind one API key. OpenRouter is a hosted service; LiteLLM is an open-source proxy a company runs itself to centralise keys, budgets and logging. Useful to compare models and fall back when a provider is down.
-  - Open-weight models do not need own GPUs: inference providers such as Groq and Together AI host them and charge per token. Scaleway does the same on European infrastructure, and so do Fireworks, Hugging Face and OVHcloud.
-  - Or run them yourself: vLLM on own GPU servers, Ollama on a laptop. Full control, but also full responsibility for scaling and updates.
-  - Because most of these routes accept the same OpenAI-style request (slide 22), switching between them often means changing only the URL, the key and the model name.
-- **Visual**: No source line. A table with one inference route per row and a Phosphor icon before the route. The Examples column shows each company or technology with its logo (`img/logos/`; LiteLLM has no logo), at most three per row. Columns: Route, Examples, Models, Why choose it. Rows (route | examples | models | why): Directly from vendor | Anthropic, OpenAI, Google Gemini | The vendor's own models | Newest models and features first, simplest setup; Cloud platforms | AWS Bedrock, Azure AI Foundry, Google Vertex AI | Several vendors, plus open-weight models | Existing cloud contract, billing and access control, EU regions, private networking; Data platforms | Databricks, Snowflake Cortex | Several vendors, next to the data | Governance of the data platform, data does not move; Routers | OpenRouter, LiteLLM (self-hosted proxy) | Hundreds of models, one API | Switch, compare and fall back between models with one key; Open-weight hosting | Groq, Together AI, Scaleway (EU) | Open-weight models | Pay per token without own GPUs, often very fast; Self-hosted | vLLM, Ollama | Open-weight models | Full control, no data leaves the company.
-- **Linked content**:
-  - `[verify]` [AWS Bedrock](https://aws.amazon.com/bedrock/), [Azure AI Foundry](https://azure.microsoft.com/en-us/products/ai-foundry), [Google Vertex AI](https://cloud.google.com/vertex-ai): which labs each platform offers
+  - `[added]` [AI companies like OpenAI, Google cover costs. But not forever.](https://www.axios.com/2026/03/12/ai-models-costs-ipo-pricing), Axios (March 2026)
+  - `[added]` [Anthropic Claude subscription plan provides more value than OpenAI's, study says](https://www.theregister.com/ai-and-ml/2026/10/06/anthropic-claude-subscription-plan-provides-more-value-than-openais-study-says/5301470), The Register (October 2026), citing SemiAnalysis
   - `[added]` [OpenRouter](https://openrouter.ai/) and [LiteLLM](https://github.com/BerriAI/litellm): routers
-  - `[added]` [Data Leadership Roundtable (June 2026)](https://hub.knowledge.dataminded.com/sessions/external-session/2026/data-leadership-roundtable/): self-hosting open-weight LLMs on EU infrastructure
-  - Logos: [Lobe Icons](https://github.com/lobehub/lobe-icons) (MIT) and [Simple Icons](https://simpleicons.org/) (CC0) for Databricks, Scaleway and OVHcloud. The logos are trademarks of their companies.
-- **TODO**: `[verify]` which labs each cloud platform offers, and the EU inference providers.
+  - `[verify]` [AWS Bedrock](https://aws.amazon.com/bedrock/), [Azure AI Foundry](https://azure.microsoft.com/en-us/products/ai-foundry), [Google Vertex AI](https://cloud.google.com/vertex-ai): which labs each platform offers
+  - Logos: [Lobe Icons](https://github.com/lobehub/lobe-icons) (MIT) and [Simple Icons](https://simpleicons.org/) (CC0). The logos are trademarks of their companies.
+- **TODO**: `[verify]` all prices and plan details against the official pricing pages. This slide combines the old slides "Model inference" and "LLM costs"; the pricing table (seat plus credits, per outcome, reserved capacity) is in git history.
 
 ---
 
-## 29. Pricing models
+## 29. Vocabulary
 
 - **Section**: The LLM
-- **Title**: LLM costs
-- **Narrative**:
-  - There is no single price for AI. How a company pays depends on how it uses it.
-  - Pay per token: the API. Every call is billed on what goes in and out (the usage field, slide 22). Input tokens are everything sent, including the full history on every call. Output tokens cost about five times more. Reasoning models also bill their hidden thinking tokens as output. Cached input, a repeated start of the prompt, costs about a tenth. Batch requests that can wait 24 hours get about half off.
-  - Subscription per user: the chat apps. Claude Pro and ChatGPT Plus cost about $20 a month. Claude Max costs $100 or $200 for five or twenty times the Pro usage. The limits reset in a rolling five-hour window, with an extra weekly cap. Team and enterprise plans are priced per seat.
-  - Seat plus credits: most coding tools. GitHub Copilot costs $10 a month (Pro) or $19 per user (Business). Since June 2026 every seat includes monthly AI credits, consumed at the models' API rates, and extra usage is billed per credit. Before that, Copilot counted premium requests at $0.04 each above the allowance. Cursor's $20 Pro plan includes a $20 credit pool; picking expensive models drains it faster.
-  - Per outcome: some customer-service platforms charge only when the AI resolves a conversation (Intercom Fin, Zendesk). Still rare: only about 5% of AI products price this way.
-  - Reserved capacity: for large, steady volumes, cloud platforms rent dedicated model capacity for a fixed fee (Bedrock provisioned throughput, Azure PTUs). Only worth it at a high, constant load, roughly above half of the reserved capacity.
-  - Own hardware: open-weight models on own or rented GPUs. No per-token price, but the cost of the GPUs, power and people.
-  - The real cost is higher than the price. The labs are funded by investors and run at a loss: OpenAI is projected to burn about $14 billion in 2026 (Axios). Subscriptions are subsidised most: according to SemiAnalysis, Claude subscriptions take up 42% of Anthropic's inference compute but bring in only 10% of its revenue, and a fully used ChatGPT Pro subscription can cost OpenAI far more in compute than its price.
-  - At the same time, the price for the same capability keeps falling, by 5 to 10 times a year, and some API inference is already profitable. The risk is less in the API price than in flat-rate subscriptions: build a business case that still works if prices go up.
-- **Visual**: A dashed label "To be checked" in the header row. A table with one pricing model per row and a Phosphor icon before the name. Columns: Pricing model, How it works, Examples. Rows (pricing model | how it works | examples):
-  - Pay per token | Input, output, reasoning and cached tokens, billed per million | Anthropic, OpenAI and Gemini APIs, cloud platforms
-  - Subscription per user | Fixed monthly price, with usage limits that reset every few hours | Claude Pro and ChatGPT Plus ($20 per month), Claude Max ($100 or $200 for 5 or 20 times more usage)
-  - Seat plus credits | Monthly seat with a pool of credits, extra usage billed at API rates | GitHub Copilot ($10 Pro, $19 Business per user), Cursor ($20 Pro with a $20 credit pool)
-  - Per outcome | Pay only when the AI completes the task | Intercom Fin and Zendesk: per conversation the AI resolves
-  - Reserved capacity | Fixed hourly or monthly fee for guaranteed throughput | AWS Bedrock provisioned throughput, Azure provisioned throughput units
-  - Own hardware | GPU servers bought or rented per hour | Open-weight models with vLLM or Ollama
-  - Below the table, a navy callout with a warning icon: "The real cost is higher. OpenAI expects to burn about $14 billion in 2026. Claude subscriptions use 42% of Anthropic's inference compute but bring in 10% of its revenue. Prices can rise once the labs have to make a profit."
-- **Linked content**:
-  - `[added]` [AI companies like OpenAI, Google cover costs. But not forever.](https://www.axios.com/2026/03/12/ai-models-costs-ipo-pricing), Axios (March 2026): OpenAI's projected $14 billion burn in 2026
-  - `[added]` [Anthropic Claude subscription plan provides more value than OpenAI's, study says](https://www.theregister.com/ai-and-ml/2026/10/06/anthropic-claude-subscription-plan-provides-more-value-than-openais-study-says/5301470), The Register (October 2026), citing SemiAnalysis: 42% of compute, 10% of revenue
-  - `[added]` [OpenAI and Anthropic cut their LLM prices by up to 80% within a few months](https://minimaxir.com/2026/10/cheap-llms/) (October 2026): falling prices
-  - `[added]` [GitHub Copilot pricing, plans and credits](https://benchlm.ai/github-copilot/pricing), BenchLM: Copilot plans and the switch to AI credits
-  - `[added]` [Claude pricing plans](https://benchlm.ai/claude/pricing-plans), BenchLM: Pro, Max and Team
-  - `[added]` [Cursor pricing in 2026](https://dev.to/rahulxsingh/cursor-pricing-in-2026-hobby-pro-pro-ultra-teams-and-enterprise-plans-explained-4b89), DEV Community: credit pools
-  - `[added]` [Outcome-based pricing statistics](https://www.withorb.com/blog/outcome-based-pricing-statistics), Orb: share of outcome-based pricing
-  - `[added]` [Provisioned throughput in Amazon Bedrock](https://docs.aws.eu/bedrock/latest/userguide/prov-throughput.html), AWS docs
-- **TODO**: `[verify]` all prices and plan details against the official pricing pages (claude.com/pricing, github.com/features/copilot/plans, cursor.com/pricing, openai.com/chatgpt/pricing). The sources are mostly secondary. Check the ChatGPT Plus price, the Copilot AI credit allowances, and the SemiAnalysis figures in the original report. Anthropic's profitability is unclear: Axios reports both a positive margin for 2025 and losses.
-
----
-
-## 30. Vocabulary
-
-- **Section**: The LLM
+- **Timeline**: models
 - **Title**: Vocabulary
 - **Narrative**:
   - A recap of the terms from the last slides, before moving from the model to the systems built around it.
@@ -618,67 +608,20 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 31. Agents
+## 30. A chatbot with a tool
 
 - **Section**: From LLM to agent
-- **Type**: Section divider
-- **Visual**: Subtitle "Part 2: from model to agent".
-
----
-
-## 32. Chatbot: an LLM in a loop
-
-- **Section**: From LLM to agent
-- **Title**: From LLM to chatbot
-- **Narrative**:
-  - The model has no memory. Every API call stands on its own (slide 22). A chatbot creates the illusion of a conversation by keeping the history itself and sending all of it with every new question.
-  - Turn 1: Sofie asks what a data product is. The application sends one request with two messages: the system prompt with the instructions and her question. The response is one assistant message. The model can answer this from what it learned in pre-training.
-  - Turn 2: she asks "Give an example for a webshop." On its own that question means nothing: an example of what? So the application sends the system prompt, her first question, the first answer and the new question. Only the last message is new; the rest is resent.
-  - Watch the prompt tokens: 18 in the first call, 47 in the second. Every turn the list gets longer, so long conversations get slower and more expensive (input tokens, slide 29), and when the list no longer fits in the context window the chatbot starts to forget the start of the conversation.
-  - This works because the question only needs general knowledge. As soon as Sofie asks about her own company's data, such as last quarter's revenue, the model cannot know the answer. That needs tools (slide 34).
-  - The token counts and the answers are illustrative.
-- **Visual**: A simple conversation that the model can answer from its own knowledge (user Sofie, avatar `avatars/person-6.png`) as four rows stacked under each other. Each row appears on its own click and shows a chat message on the left and, at the same time, the matching API request (→) or response (←) on the right, in the OpenAI Chat Completions format of slide 22 but without the extra parameters (only `model` and `messages`, one message per line):
-  1. Sofie: "What is a data product?" → request: system message ("You are a helpful assistant.") + user message (highlighted as new).
-  2. Bot: "A dataset with a clear owner, documentation and quality guarantees." ← response: the assistant message (highlighted) and usage (prompt_tokens 18, completion_tokens 20).
-  3. Sofie: "Give an example for a webshop." → request: system, user Q1 and assistant A1 in grey (resent), user Q2 highlighted as new.
-  4. Bot: "An orders data product: all webshop orders in one table, refreshed daily and owned by the sales team." ← response: the assistant message (highlighted) and usage (prompt_tokens 47, completion_tokens 23).
-  - New messages are highlighted, resent messages are grey. No legend.
-
----
-
-## 33. The building blocks of a chatbot
-
-- **Section**: From LLM to agent
-- **Title**: Components of a chatbot
-- **Narrative**:
-  - Every AI application has the same three building blocks. The entry point is where the user asks the question: a chat window, a Slack bot, a button in a product or an API. The LLM is the model behind an API, and it is stateless (slide 22). In between sits the orchestration: the application code that receives the question, builds the message list, calls the model and passes the answer back.
-  - The orchestration is also where the conversation lives. As on the previous slide, the context grows every turn: the system prompt, every question and every answer. After turn 3 the list already holds six messages, and all of them go to the LLM again with the next question.
-  - After every turn the orchestration stores that message list in memory, for example a database, with one record per session. That stored context is the memory of the conversation.
-  - Because of that, a session can be resumed later. When a user reopens an old chat in ChatGPT or Claude, the application loads the stored messages, adds the new question and sends everything to the model again. The model itself never remembered anything.
-  - When the context grows too long for the context window, the orchestration has to trim it or summarise the oldest turns. This is short-term memory for one session.
-  - This one cannot act yet; tools come on the next two slides.
-  - The next slides add the other building blocks of the schema: tools and internal knowledge.
-- **Visual**: No source line. The parts appear one after the other: first the entrypoint with the question arrow, then the orchestration with the memory, then the full-context arrow with the LLM, then the card "The context grows every turn", and last the card "Resume a session". Two columns.
-  - Left: a schema built from separate elements, after the PXL deck slide "Enterprise Agentic AI is more than just the LLM". Four of its hand-drawn boxes, each a separate image cropped from that slide: Entrypoint (`img/schema-entrypoint.png`), Orchestration with the top-hat figure (`img/schema-orchestration.png`), LLM (`img/schema-llm.png`) and, below the orchestration, Memory with its lock (`img/schema-memory.png`). Arrows drawn on the slide: Entrypoint ⇄ Orchestration ("question", "answer"), Orchestration ⇄ LLM ("full context", "answer"), Orchestration ⇄ Memory ("store", "load"). No background shape.
-  - Right: a panel "The context grows every turn" with three stacks of message chips (system, user, assistant) for turn 1 (2 messages), turn 2 (4) and turn 3 (6), and the line "After every turn the orchestration stores the full list in memory, one record per session." Below, a second panel in the same style, with an icon: "Resume a session: load the stored context from memory, add the new question and send it all to the LLM again."
-- **Linked content**:
-  - [PXL deck "Agentic AI in Production", "Enterprise Agentic AI is more than just the LLM"](https://docs.google.com/presentation/d/16OnOb5z-AYa88YFkt09z9he3psj45-l61xJ3wVDB-AA/edit?slide=id.g3dbd90609e5_1_16#slide=id.g3dbd90609e5_1_16): the full schema with internal knowledge, memory and monitoring
-
----
-
-## 34. A chatbot with a tool
-
-- **Section**: From LLM to agent
+- **Timeline**: tools
 - **Title**: Accessing the outside world
 - **Narrative**:
-  - Back to Sofie's question from the talk to your data module: net revenue per region last quarter. A bare LLM cannot know this (slide 32). With a tool it can.
+  - Back to Sofie's question from the talk to your data module: net revenue per region last quarter. A bare LLM cannot know this (see the chatbot slide). With a tool it can.
   - Step 1: the harness sends her question as before, plus a list of tools the model may use. Here one tool: run_sql, with a name, a description and a JSON schema of its parameters. The model only sees this description, never the database itself.
   - Step 2: the model does not answer. It returns a tool call: run the tool run_sql with this SQL query. The finish_reason tool_calls tells the harness that it has work to do. In the real API the arguments arrive as a JSON string.
   - Step 3: the harness, not the model, runs the query on the sales database and sends a new request: the full history, the tool call and a new message with role tool that holds the result.
   - Step 4: now the model has the numbers in its context and writes the answer for Sofie. Steps 2 and 3 stay invisible to her.
   - This is the key idea of tools: the model only decides which tool to call with which input. The harness executes it, and decides what is allowed: a read-only user, only certain tables, approval before anything is changed.
   - The numbers and the query are illustrative.
-- **Visual**: No source line. Four rows stacked under each other, each on its own click, in the same layout as slide 32: a step on the left and the matching API request (→) or response (←) on the right, in the OpenAI Chat Completions format (only `model`, `tools` and `messages`):
+- **Visual**: No source line. Four rows stacked under each other, each on its own click, in the same layout as the chatbot slide: a step on the left and the matching API request (→) or response (←) on the right, in the OpenAI Chat Completions format (only `model`, `tools` and `messages`):
   1. Sofie (avatar `avatars/person-6.png`): "What was net revenue per region last quarter, compared to target?" → request with a `tools` list (one function `run_sql`, highlighted), the system message ("You answer questions about sales data.") and her question (highlighted).
   2. Dashed step "LLM, not shown to Sofie: asks to run the tool run_sql with a query." ← response with `tool_calls` (id `call_1`, function `run_sql`, query `SELECT region, SUM(revenue), MAX(target) FROM sales WHERE quarter = '2026-Q3' GROUP BY region`) and `finish_reason: tool_calls`.
   3. Dashed step "Harness, not shown to Sofie: runs the query and sends back the result", with a mini table (Benelux 4.2 / 4.1, France 2.4 / 2.7) → request with the system message, her question and the tool call in grey (resent) and a new `tool` message with the result (highlighted).
@@ -689,32 +632,34 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 35. Tools in the schema
+## 31. Tools in the schema
 
 - **Section**: From LLM to agent
+- **Timeline**: tools
 - **Title**: Harness and agent
 - **Narrative**:
-  - The same schema as slide 33, with one new building block on top: tools.
+  - The same schema as the components slide, with one new building block on top: tools.
   - The orchestration now sends the model not only the context but also the list of available tools. The model answers with text or with a tool call. On a tool call, the orchestration runs the tool and sends the result back to the model, exactly as on the previous slide.
   - Tools are part of the harness: the harness decides which tools exist, runs them and checks what is allowed.
   - The orchestration together with its tools and memory is the harness: the code around the model. Harness plus LLM is the agent. On the slide the Harness box appears on the first click, the Agent box on the second.
   - Tools give the agent eyes and hands. Eyes to read the world: query a database, search the web, read files. Hands to change it: send an email, update a record, create a ticket, run code.
   - That is what makes an agent agentic: it no longer only talks about the world, it looks things up and acts in it. The next slides show the loop this creates and how tools are connected in a standard way (MCP).
 - **Visual**: No source line. After the Harness and Agent frames, the three cards on the right appear one after the other: Eyes, Hands and the navy statement. Two columns.
-  - Left: the schema of slide 33 built from the same separate hand-drawn elements, with one new box on top of the orchestration: Tools (`img/schema-tools.png`, an eye and a hand in the same hand-drawn style, drawn for this deck on the empty frame of the LLM box). Arrows: Entrypoint ⇄ Orchestration ("question", "answer"), Tools ⇄ Orchestration ("call", "result"), Orchestration ⇄ Memory ("store", "load"), Orchestration ⇄ LLM ("context + tools", "answer or tool call"). The dashed groups "Harness" (tools, orchestration, memory) and "Agent" (harness + LLM), with thick dashed lines and large labels, appear one by one: Harness on the first click, Agent on the second.
+  - Left: the schema of the components slide built from the same separate hand-drawn elements, with one new box on top of the orchestration: Tools (`img/schema-tools.png`, an eye and a hand in the same hand-drawn style, drawn for this deck on the empty frame of the LLM box). Arrows: Entrypoint ⇄ Orchestration ("question", "answer"), Tools ⇄ Orchestration ("call", "result"), Orchestration ⇄ Memory ("store", "load"), Orchestration ⇄ LLM ("context + tools", "answer or tool call"). The dashed groups "Harness" (tools, orchestration, memory) and "Agent" (harness + LLM), with thick dashed lines and large labels, appear one by one: Harness on the first click, Agent on the second.
   - Right: three stacked panels: "Eyes: read the world. Query a database, search the web, read files and documents." "Hands: change the world. Send an email, update a CRM record, create a ticket, run code." A navy panel: "Tools make the agent agentic: it no longer only talks, it looks things up and acts."
 - **Linked content**:
   - [PXL deck "Agentic AI in Production", "Enterprise Agentic AI is more than just the LLM"](https://docs.google.com/presentation/d/16OnOb5z-AYa88YFkt09z9he3psj45-l61xJ3wVDB-AA/edit?slide=id.g3dbd90609e5_1_16#slide=id.g3dbd90609e5_1_16): the full schema
 
 ---
 
-## 36. The agent loop
+## 32. The agent loop
 
 - **Section**: From LLM to agent
+- **Timeline**: tools
 - **Title**: Agentic flow
 - **Narrative**:
   - Everything from the previous slides comes together in one sequence of requests and responses, shown with an example.
-  - The user asks: "How many orders did we have yesterday?" The server sends the LLM a request with the context and the list of tools (slide 35).
+  - The user asks: "How many orders did we have yesterday?" The server sends the LLM a request with the context and the list of tools (harness and agent).
   - The LLM responds with a tool call, run_sql, instead of an answer. The server runs the query, gets 1284 and adds the result to the context.
   - The server sends a second request with the whole context, including the result. This time the LLM responds in text and the harness passes the answer to the user. The loop repeats until the LLM answers in text; coding agents easily run dozens of passes in one turn.
   - Every pass is a full LLM call with the whole context, so cost and time grow with every tool call. That is why harnesses limit the number of steps, summarise long contexts and ask for approval before risky tools. Around this loop sits the session: context is loaded from and stored in memory (slide 33).
@@ -724,9 +669,10 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 37. Types of tools
+## 33. Types of tools
 
 - **Section**: From LLM to agent
+- **Timeline**: tools
 - **Title**: Tool types
 - **Narrative**:
   - Built-in tools come with the model or the harness. Anthropic, for example, publishes bash, a text editor, web search, web fetch, code execution, tool search, a memory tool and computer use. Some run on Anthropic's servers (web search, web fetch, code execution, tool search): the result comes back in the same response. Others run in the application (bash, text editor, memory, computer use): Anthropic defines the schema and trains the model on it, the application executes the call.
@@ -746,123 +692,115 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 38. MCP servers
+## 34. Reasoning models
 
-- **Section**: From LLM to agent
-- **Title**: Model context protocol
+- **Section**: Timeline
+- **Timeline**: reasoning
+- **Title**: Reasoning models think before they answer
 - **Narrative**:
-  - The problem: every system has its own interface (REST endpoints, SDKs, authentication, pagination), complex and changing with every release. Without a standard every agent builds and maintains an integration with every system (agents × systems). Ideally the vendor, who knows the system best, maintains it once.
-  - The Model Context Protocol (MCP) is the open standard for that. Anthropic introduced it in November 2024; Claude, ChatGPT, VS Code, Cursor and many others support it. Each system builds one server, each agent one client (agents + systems).
-  - An MCP server offers three primitives. Tools: actions the model can call (model-controlled). Resources: data to read, such as a file or a schema (application-controlled). Prompts: reusable templates the user starts (user-controlled). In practice tools are by far the most used.
-  - Example: the Databricks MCP server, run by Databricks, remote over HTTP with OAuth login. Tools such as execute_sql, list_tables and ask_genie, resources for table metadata, prompts such as analyse this table. When Databricks changes its platform, Databricks updates the server and every agent benefits.
-  - Alternative: a bash tool, the vendor's CLI (the Databricks CLI) and a skill that explains when and how to use it. Pro: no server to run, nothing in the context until the skill is loaded. Con: needs a shell and the CLI, runs with the user's shell rights, text output instead of typed results. MCP gives typed tools, works where there is no shell (a chat app) and can be hosted by the vendor.
-  - Caveat for both: more tools in the context cost tokens, and tools run with the user's access. Connect few, trusted servers.
-- **Visual**: No source line. Everything appears step by step (v-click). Panel 1 "The problem": text on the left and two small diagrams on the right: "Without MCP: agents × systems" (3 agents, 3 systems, 9 grey lines) and "With MCP: agents + systems" (3 agents, a purple MCP block, 3 systems). Row of three panels: (2) "An MCP server offers three primitives" with Tools, Resources, Prompts and who controls them; (3) "Example: the Databricks MCP server" with the red Databricks logo and a tools, resources and prompts list; (4) "Alternative: bash tool + CLI + skill" with a `databricks` CLI snippet and a plus/minus line.
+  - A classic test: a bat and a ball cost $1.10 together, and the bat costs $1 more than the ball. How much is the ball? The intuitive answer, 10 cents, is wrong: then the total would be $1.20. The right answer is 5 cents. A model that answers straight away makes the same mistake as many people.
+  - Step 1, chain of thought (2022). Researchers at Google found that a model answers harder questions better if the prompt asks it to write out the steps first ("let's think step by step") or shows an example with steps. The model writes its steps in the answer, one token at a time, and every step becomes input for the next. The model is the same, the prompt does the work. This is also called chaining the thoughts.
+  - Step 2, reasoning models (2024). OpenAI's o1 (September 2024) and DeepSeek's R1 (January 2025) are trained to do this by themselves. After pre-training, the model gets reinforcement learning on problems with a checkable answer, such as maths and code (the same idea as AlphaGo, earlier on the timeline). When the final answer is right, the way of thinking that led to it is rewarded. The model learns to break problems down, check its work and backtrack. It writes a long chain of hidden thinking tokens before the answer. The user sees a summary or nothing.
+  - The difference in one line: with chain of thought the user asks for the steps, a reasoning model has learned to take them.
+  - More thinking gives better answers on hard problems: performance grows with the compute spent at answer time, not only during training. The reasoning_effort parameter of the API sets how much (none, minimal, low, medium, high, xhigh or max; Anthropic and Google offer the same under other names `[verify]`). Not every model supports every value.
+  - The price: thinking tokens are billed as output and take time. A reasoning answer can take seconds to minutes and cost many times more than a direct answer.
+  - Use it for maths and logic, code and debugging, planning, long or conflicting documents and agents choosing their next step. Skip it for lookups, classification, extraction, translation and fast high-volume tasks, where it does not help and models can overthink.
+- **Visual**: No source line. A dashed label "To be checked" in the header row. The bat-and-ball question ("A bat and a ball cost $1.10. The bat costs $1 more than the ball. How much is the ball?") answered three times as three rows, each on its own click:
+  - Direct answer: question → "$0.10", marked wrong.
+  - Chain of thought (2022): question + "Think step by step." → the visible steps ("ball = x, bat = x + 1, 2x + 1 = 1.10, x = 0.05") → "$0.05", marked right. Label "The prompt asks for the steps".
+  - Reasoning model (2024): question → a muted, monospace box of hidden thinking tokens, longer than the steps above ("ball = x, bat = x + 1 · 2x + 1 = 1.10 · x = 0.05 · check: 0.05 + 1.05 = 1.10 ✓") → "$0.05", marked right. Label "Trained with reinforcement learning to think by itself".
+  - Bottom, on one click, a navy statement: "More thinking at answer time gives better answers, and costs time and output tokens."
 - **Linked content**:
-  - `[added]` [What is the Model Context Protocol?](https://modelcontextprotocol.io/docs/getting-started/intro) and [Architecture overview](https://modelcontextprotocol.io/docs/learn/architecture), modelcontextprotocol.io: host, client, server, primitives, tools/list and tools/call
+  - `[added]` Wei et al., [Chain-of-Thought Prompting Elicits Reasoning in Large Language Models](https://arxiv.org/abs/2201.11903) (2022)
+  - `[added]` [Learning to reason with LLMs](https://openai.com/index/learning-to-reason-with-llms/), OpenAI (September 2024): o1, reinforcement learning and test-time compute
+  - `[added]` [DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning](https://arxiv.org/abs/2501.12948) (January 2025)
+  - `[added]` Frederick, "Cognitive Reflection and Decision Making" (2005): the bat-and-ball question
+- **TODO**: The group will share resources on reasoning models. `[verify]` that "chaining" in the review notes means chain of thought; if prompt chaining (several calls in a row) was meant, add it as a row.
+
+---
+
+## 35. MCP servers
+
+- **Section**: Timeline
+- **Timeline**: mcp
+- **Title**: MCP lets a vendor build the interface once for every agent
+- **Narrative**:
+  - The problem: every system has its own interface, with REST endpoints, SDKs, authentication and pagination, and it changes with every release. Without a standard every agent builds and maintains an integration with every system: agents times systems.
+  - The vendor knows the system best. Ideally the vendor builds the interface once and keeps it in line with its own product.
+  - The Model Context Protocol (MCP) is the open standard for that. Anthropic introduced it in November 2024; Claude, ChatGPT, VS Code, Cursor and many others support it. Each system builds one server, each agent one client: agents plus systems instead of agents times systems.
+  - Example: GitHub, Atlassian, Notion, Databricks and Snowflake run MCP servers for their own platforms. When Databricks changes its platform, Databricks updates the server and every agent benefits. The agent only sees tools with a name, a description and an input schema, as on the tools slides.
+  - Caveat: every connected tool costs tokens in the context, and MCP tools run with the access of the connected user. Connect few, trusted servers.
+- **Visual**: No source line. Two diagrams side by side, each on its own click. "Without MCP: agents × systems": three agents, three systems, nine grey lines. "With MCP: agents + systems": three agents, a purple MCP block in the middle, three systems, six lines. Below, on one click, a row of vendor chips with logos (GitHub, Atlassian, Notion, Databricks, Snowflake) under the line "Vendors build the server once". At the bottom a muted line: "Connect only trusted servers: their tools run with the user's access."
+- **Linked content**:
+  - `[added]` [What is the Model Context Protocol?](https://modelcontextprotocol.io/docs/getting-started/intro) and [Architecture overview](https://modelcontextprotocol.io/docs/learn/architecture), modelcontextprotocol.io
   - `[added]` [Databricks: MCP](https://docs.databricks.com/aws/en/generative-ai/mcp/), docs.databricks.com: managed MCP servers
-  - `[added]` [Anthropic Academy: Claude with the Anthropic API](https://anthropic.skilljar.com/claude-with-the-anthropic-api/287780), MCP lessons (needs a login, not used as source text)
   - `[added]` [TechEx: MCP 101](https://hub.knowledge.dataminded.com/publications/techex/) (Jonny Daenen, Pierre Crochelet)
-  - `[added]` [Building an MCP server for our Data Product Portal](https://medium.com/datamindedbe/from-idea-to-implementation-building-an-mcp-server-for-our-data-product-portal-f130e71c0a21) (Stijn Janssens)
-- **TODO**: The storyline is a first draft. `[verify]` the Databricks tool, resource and prompt names (illustrative) and the CLI commands against the Databricks docs.
+- **TODO**: `[verify]` the list of companies with an official remote MCP server. The primitives (tools, resources, prompts), the bash plus CLI alternative and the request flow with Databricks were removed after the review: too technical for a first session.
 
 ---
 
-## 39. Databricks MCP in requests and responses
+## 36. AI completes ever longer tasks
 
-- **Section**: From LLM to agent
-- **Title**: MCP flow
+- **Section**: History
+- **Timeline**: agents
+- **Title**: Models need less and less handholding as tasks get longer
 - **Narrative**:
-  - Same request and response pattern as the agent loop (slide 36), now with an MCP server in it. Two Databricks blocks: the Databricks MCP server is the interface for agents, the SQL warehouse behind it is the platform that runs the query.
-  - The user asks how many orders there were yesterday. The server (the part of the harness that talks to the LLM) sends the LLM a request with the context and the tools. The tools came from the MCP server: when the connection started, the MCP client asked tools/list and got a name, a description and an input schema per tool (the tool definitions from slide 35).
-  - The LLM responds with a tool call, execute_sql. The model never talks to Databricks: the server sends tools/call to the MCP server, which runs the query on the SQL warehouse and returns the rows as the result. The server adds the result to the context and calls the LLM again, which now responds in text. If the LLM asks for another tool, the loop repeats.
-  - Groupings at the end: the harness is the server together with the MCP server, the harness plus the LLM is the agent. The SQL warehouse is outside: it is the system the agent works on.
-  - The messages between MCP client and MCP server are JSON-RPC 2.0, over HTTP for a remote server like Databricks' or over standard input and output for a local one.
-- **Visual**: No source line. One sequence diagram (inline SVG), each arrow on its own click, all arrows in one style (solid navy). Lifelines from left to right: User, Server (MCP client), Databricks MCP server, LLM, Databricks SQL warehouse (the two Databricks blocks in the red Databricks colour). Arrows: Question "How many orders yesterday?"; Request: context + tools; Response: tool call execute_sql("SELECT count(*) …"); tools/call (Server → MCP server); Run the query (MCP server → SQL warehouse); Rows (1284); Result (1284 orders); Request: context + tool result; Response: text "We had 1,284 orders yesterday."; Answer to the user. At the end two navy curly braces above the lifelines: "Harness" spans Server and MCP server, "Agent" spans the Harness and the LLM (same framing as slide 36). The SQL warehouse stays outside both.
+  - The chart is the answer to a question about the previous slides: how much can we leave to a model? Better models need less handholding: they keep going on their own for longer.
+  - METR measures how long a software task can be, in human working time, before a model fails at it half of the time: the 50% time horizon.
+  - GPT-2 (2019) and GPT-3 (2020) managed tasks of seconds. GPT-4 (2023) a few minutes. By late 2025 the best models handle tasks that take a human several hours, such as fixing bugs in a small Python library or exploiting a buffer overflow.
+  - Over six years the horizon doubled about every seven months, and the pace sped up in 2024-2025. The chart shows Claude Opus 4.5 at almost five hours, with a wide error bar.
+  - This is the shift from chatting to acting: a model that can keep going for hours can work as an agent. The next chapter shows how that works.
+- **Visual**: The METR chart `img/metr-long-tasks.jpg` (time horizon of software engineering tasks LLMs complete 50% of the time, by release date, GPT-2 to Claude Opus 4.5), centred and as large as possible.
 - **Linked content**:
-  - `[added]` [Architecture overview](https://modelcontextprotocol.io/docs/learn/architecture), modelcontextprotocol.io: initialize, tools/list and tools/call
-  - `[added]` [Databricks: MCP](https://docs.databricks.com/aws/en/generative-ai/mcp/), docs.databricks.com
-- **TODO**: `[verify]` the Databricks tool names (illustrative).
+  - `[added]` [Measuring AI Ability to Complete Long Tasks](https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/), METR (March 2025): the method and the seven-month doubling time
+  - Chart via [Simon Willison's weblog](https://static.simonwillison.net/static/2025/metr-long-task-2025.jpg) (2025)
+- **TODO**: `[verify]` the Claude Opus 4.5 figure and check whether METR has published a newer chart.
 
 ---
 
-## 40. An agent changes the world, but its LLM has limits
+## 37. Context engineering
 
-- **Section**: From LLM to agent
-- **Title**: Limitations of the agent
+- **Section**: Timeline
+- **Timeline**: agents
+- **Title**: Context engineering decides what the agent sees
 - **Narrative**:
-  - Start from the picture: a user interacts with an agent to influence the external world. The user gives a goal and gets an answer. The agent acts on the world (an action: run a query, send an email) and observes the result, which is what tools do (slide 35). The user never touches the world directly.
-  - But the LLM inside the agent has limits. Limited attention: the fuller the context window, the worse the answers, even if the right information is in there (slide 23). Frozen: it only knows its training data, up to a cut-off date. Generic: it knows nothing about the company's own data.
-  - So what goes into the context is decisive: not too little, or the agent guesses, and not too much, or its attention degrades. Managing that is context engineering, the next slide.
-- **Visual**: No source line. Everything appears step by step (v-click). On top, centred: a schema in the style of slide 35 with three hand-drawn pictures in the style of the slide 35 pictures: User (a person pointing), Agent (a friendly robot) and External world (a globe), each in a wobbly rounded frame with a handwritten label (`img/schema-user.png`, `img/schema-agent.png`, `img/schema-world.png`). Arrows "goal" / "answer" between user and agent and "action" / "observation" between agent and world. Below, three cards of equal height next to each other, each on its own click: Limited attention (only the LLM context degradation chart `img/attention-llm.png`, kept small), Frozen and Generic. At the bottom a navy statement: "Context is king."
+  - The LLM inside an agent has three limits. Limited attention: the fuller the context window, the worse the answers, even when the right information is in there. Performance drops by 13.9% to 85% as the context grows, and the optimal range sits well below the maximum window (Du et al.). Frozen: it only knows its training data, up to a cut-off date. Generic: it knows nothing about the company's own data.
+  - So what goes into the context is decisive: not too little, or the agent guesses, and not too much, or its attention degrades. Prompt engineering is wording one instruction well. Context engineering is broader: an agent runs many steps, and at every step something decides what goes into the window. The goal is the smallest set of high-signal tokens that makes the right answer likely (Anthropic).
+  - The main options, one line each. AGENTS.md: a plain file with the instructions every session needs, always loaded (Claude Code reads CLAUDE.md, the same idea). Skills: knowledge for one kind of task that loads only when the task needs it. Tools and MCP: what the agent can look up and do. Retrieval (RAG): fetch the right documents when needed. Subagents: a helper agent that works in its own clean context and returns only a summary, so the main context stays small. Compaction: summarise the oldest part of the history.
+  - Four groups after Lance Martin, notes only: write (notes, memory files), select (RAG, tool search, MCP, skills), compress (summaries, compaction), isolate (subagents, sandbox).
+- **Visual**: No source line. Everything appears step by step. Left, "Why: three limits of the LLM", three small cards: Limited attention (the LLM degradation chart `img/attention-llm.png`, small), Frozen (knowledge stops at the cut-off), Generic (no company data). Right, "How: curate the context window", a dashed "Context window" box with six chips, each with an icon and one line: AGENTS.md (always loaded), Skills (loaded when needed), Tools and MCP (look up and act), Retrieval (the right documents), Subagents (own clean context), Compaction (summarise history). At the bottom a navy statement: "The goal: the smallest set of high-signal tokens that makes the right answer likely."
 - **Linked content**:
-  - `[added]` [Du et al., Context Length Alone Hurts LLM Performance Despite Perfect Retrieval](https://arxiv.org/abs/2510.05381), arXiv: source of the chart
-  - Schema after the [PXL deck "Agentic AI in Production"](https://docs.google.com/presentation/d/16OnOb5z-AYa88YFkt09z9he3psj45-l61xJ3wVDB-AA/edit?slide=id.g3dbd90609e5_1_16#slide=id.g3dbd90609e5_1_16)
-
----
-
-## 41. Context engineering
-
-- **Section**: From LLM to agent
-- **Title**: Context engineering
-- **Narrative**:
-  - Prompt engineering is wording one instruction well, for a single query. Context engineering is broader: an agent runs many steps, and at every step something decides what goes into the window (system prompt, always-on instructions, tools, the right documents, a history that may be summarised). The window is a finite resource, so the job is to curate it: the smallest set of high-signal tokens that makes the right answer likely (Anthropic).
-  - AGENTS.md is the simplest tool: a plain file in the project with the instructions every session needs (build and test commands, style, rules). The harness loads it into the context at the start of every session, so it is always on, for every call. AGENTS.md is the generic, tool-independent name; Claude Code reads CLAUDE.md, the same idea. Keep it short: every line costs tokens on every call. Knowledge needed for only some tasks belongs in a skill (next slide), which loads on demand.
-  - Four groups of context engineering options (after Lance Martin), mentioned in the notes only: write (notes, memory files), select (RAG, tool search, MCP, skills), compress (summaries, compaction), isolate (subagents, sandbox).
-- **Visual**: No source line. Everything appears step by step (v-click). Top card: two simple diagrams. Prompt engineering (with clear space between the two halves): a prompt box with an arrow to the LLM, "One instruction, one query: word it clearly and give examples". Context engineering: five chips (System prompt, AGENTS.md, Tools, Documents, History) with an arrow "curate" to a dashed "Context window" box holding four chosen chips, with an arrow to the LLM, "Choose what the model sees at every step, as an agent works". Below it a second card "Example: AGENTS.md is always in the context", with three parts side by side: a directory tree of a project in which AGENTS.md is highlighted ("always loaded"), a small AGENTS.md file (build, test, style, rule) and a short explanation (always loaded, CLAUDE.md is the same idea, keep it short). At the bottom a navy statement: "The goal: the smallest set of high-signal tokens that makes the right answer likely." The cards are stacked under each other.
-- **Linked content**:
-  - `[added]` [AGENTS.md](https://agents.md), the generic instructions file for coding agents
-  - `[added]` [AGENTS.md](https://agents.md), the generic instructions file for coding agents
-  - `[added]` [Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents), Anthropic Engineering: context as a finite resource, prompt vs context engineering (figure), just-in-time retrieval, compaction, notes, subagents
+  - `[added]` [Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents), Anthropic Engineering
   - `[added]` [Context engineering for agents](https://rlancemartin.github.io/2025/06/23/context_engineering), Lance Martin: write, select, compress, isolate
-  - [PXL deck "Agentic AI in Production", slide 39](https://docs.google.com/presentation/d/16OnOb5z-AYa88YFkt09z9he3psj45-l61xJ3wVDB-AA/edit?slide=id.g3db9eacba3a_0_676#slide=id.g3db9eacba3a_0_676) and slide 36 (the options)
+  - `[added]` [AGENTS.md](https://agents.md), the generic instructions file for coding agents
+  - `[verify]` Du et al., [Context Length Alone Hurts LLM Performance Despite Perfect Retrieval](https://arxiv.org/abs/2510.05381) (arXiv:2510.05381): source of the chart
+  - [PXL deck "Agentic AI in Production", slides 39 and 40](https://docs.google.com/presentation/d/16OnOb5z-AYa88YFkt09z9he3psj45-l61xJ3wVDB-AA/edit?slide=id.g3db9eacba3a_0_628#slide=id.g3db9eacba3a_0_628)
+- **TODO**: This slide replaces four: limited attention, limitations of the agent, context engineering and skills. Skills lost their own slide on purpose; the folder structure and progressive disclosure are in git history.
 
 ---
 
-## 42. Skills
+## 38. Workflows and agents
 
-- **Section**: From LLM to agent
-- **Title**: Skills
+- **Section**: Timeline
+- **Timeline**: agents
+- **Title**: A workflow fixes the steps, an agent chooses them
 - **Narrative**:
-  - A tool lets an agent do something; a skill tells it how to do a task well. Anthropic introduced Agent Skills in October 2025 and published them as an open standard in December 2025. Skills are one of the select options of context engineering (slide 41), and the opposite of AGENTS.md: that file is always loaded, a skill loads on demand.
-  - A skill is a folder with a SKILL.md file and anything else the task needs. Anthropic's example is a PDF skill. Next to SKILL.md it has forms.md (how to fill in a form), reference.md (all options for merging and splitting), an examples folder with a filled-in form and a scripts folder with two scripts.
-  - SKILL.md starts with frontmatter: a name, a description, allowed-tools and user-invocable. allowed-tools lists the tools the skill may use without asking for approval each time (this PDF skill may read files and run its own scripts, nothing else). user-invocable means the user can start the skill as a slash command, /pdf, next to the agent starting it by itself when the request matches the description. In Claude Code the frontmatter can switch either way of starting off.
-  - After the frontmatter come the instructions, which refer to the other files in the folder: for a form, read forms.md first and run scripts/fill_form.py, then compare with the example. The agent follows these references only when the task needs them.
-  - Progressive disclosure is the key design idea, the same just-in-time principle as in context engineering: load information in layers, only as deep as the task needs. Think of a manual: the table of contents first, then the chapter, then the appendix. Level 1: at start-up only the name and description of every skill go into the system prompt, about 100 tokens each. Level 2: when a request matches, the agent reads the full SKILL.md, under 5,000 tokens. Level 3: it opens the linked files only when the instructions point to them; scripts run without being loaded into the context at all, so the result is consistent and repeatable. The effect: 20 skills cost about 2,000 tokens up front instead of 100,000.
-  - Skills turn "how we do things here" into reusable knowledge: the house style for slides, the steps to triage an incident, the review checklist for a pull request. This deck was built with a skill that knows the outline format, the slide theme and the review loop.
-  - Skills can contain instructions and code, so a malicious skill is a security risk. Anthropic's advice: install skills only from trusted sources and review the files of any other skill before use.
-- **Visual**: No source line. The cards appear one after the other: the skill folder, SKILL.md and "Progressive disclosure", followed by its three levels one by one. Two columns. Left, top: two panels side by side. "A skill is a folder" with a directory tree two levels up from the skill: the project folder `my-project/` with `AGENTS.md` and `.claude/skills/`, then the pdf skill (`SKILL.md`, `forms.md`, `reference.md`, `examples/filled-form.pdf`, `scripts/extract_fields.py`, `scripts/fill_form.py`); panel "SKILL.md" with a longer file: frontmatter (`name`, `description`, `allowed-tools: Read, Bash(python scripts/*)`, `user-invocable: true`) and instructions in four sections (read the text, fill in a form, merge or split files) in which the references to the other files in the folder are highlighted in purple. Right: panel "Progressive disclosure" (layers like a manual, 20 skills cost about 2,000 tokens, not 100,000) and three numbered levels with token sizes (1. name and description, 2. the full SKILL.md, 3. the linked files).
-- **Linked content**:
-  - `[added]` [Equipping agents for the real world with Agent Skills](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills), Anthropic Engineering (October 2025, updated December 2025)
-  - `[added]` [Agent Skills for Data Practitioners](https://hub.knowledge.dataminded.com/publications/courses/agent-skills-for-data-practitioners/)
-  - `[added]` [TechEx: From prompts to agents, AI agent skills in Claude Code](https://hub.knowledge.dataminded.com/publications/techex/season-2/from-prompts-to-agents-ai-agent-skills-in-claude-code/) (Jesús García Ramírez)
-- **TODO**: `[verify]` the frontmatter fields (allowed-tools, user-invocable) and the token numbers against the Claude Code and Agent Skills docs.
-
----
-
-## 43. Workflows, agents and patterns
-
-- **Section**: From LLM to agent
-- **Title**: Chain, route, parallelise or let an agent decide
-- **Narrative**:
-  - Not every AI system should be a free agent. Anthropic's distinction: workflows orchestrate LLMs and tools through predefined code paths; agents let the LLM direct its own process and tool use. The four patterns below run from the most predictable on the left to the most autonomous on the right.
-  - Prompt chaining: a fixed sequence of calls, each working on the output of the previous one, with optional programmatic checks (gates) in between. Example: write an outline, check it against criteria, then write the document. Use it when the task splits cleanly into fixed steps; you trade some speed for accuracy because each call has an easier job.
-  - Routing: classify the input first, then send it to a specialised prompt, tool or model. Example: a support bot sends refund questions, technical questions and general questions down different paths, or sends easy questions to a small, cheap model and hard ones to a large model. Use it when the input falls into distinct categories that can be classified reliably, by an LLM or by a classic classifier.
-  - Parallelisation: run calls at the same time and combine the results in code. Two variants. Sectioning: split a task into independent parts, for example one call answers the user while another screens the question for unsafe content. Voting: run the same task several times for several opinions, for example several reviewers check code for vulnerabilities and any finding raises a flag. Use it when the parts are independent and speed matters, or when several perspectives raise confidence.
-  - Agent: the model chooses its own steps and tools in a loop (slide 36), checks the results from the environment at every step, and pauses for a human at checkpoints or when it is blocked. Example: a coding agent that resolves an issue across many files. Use it for open-ended problems where you cannot predict the number of steps or hard-code a path, and where you can trust the model in a sandboxed, well-guarded environment. The price: higher cost, higher latency and the risk that errors compound over many steps.
-  - Two more patterns, mentioned but not drawn. Evaluator and optimiser: one call generates, another reviews against clear criteria, and they loop until the result passes, for example in translation. Orchestrator and subagents: a lead agent splits the task dynamically and hands parts to subagents, each with its own clean context that returns only a summary. The difference with parallelisation is that the lead decides the parts at run time, based on the input. Claude Code uses subagents to explore a codebase or review code.
-  - Workflow or agent? Use a workflow when the task is well defined and you want predictability and consistency. Use an agent when you need flexibility and model-driven decisions. Many business processes are best served by a workflow with one or two agent steps inside it. Anthropic's advice: find the simplest solution possible and only increase complexity when it demonstrably improves the outcome. Frameworks help you start, but they can hide the prompts and responses, so understand what they do under the hood.
-  - The Anthropic Academy course (Claude with the Anthropic API) has lessons on parallelisation, chaining, routing, agents and tools, environment inspection and workflows versus agents; it needs a login and was not used as source text.
-- **Visual**: No source line. A bar on top from "Workflow: the steps are fixed in code. Predictable, testable, cheap." to "Agent: the model chooses. Flexible for open-ended tasks." Below, four cards next to each other, each on its own click, from most predictable to most autonomous: Prompt chaining, Routing, Parallelisation and Agent (highlighted). Each card has an icon, a small diagram (chaining: three LLM calls in a row with checks in between; routing: input, router and three branches Refunds, Technical, General; parallelisation: input split over three calls and combined; agent: LLM and tools with a loop "repeat until the model says it is done") and two short parts: How and Example (the "use when" advice is in the notes only). At the bottom a navy statement: "Start with the simplest pattern that works: often one well-prompted call is enough. Add steps, branches or autonomy only when it measurably helps." Evaluator and optimiser and orchestrator and subagents are only in the notes.
+  - Not every AI system should be a free agent. Anthropic's distinction: workflows orchestrate LLMs and tools through predefined code paths; agents let the LLM direct its own process and tool use. Two examples show the range.
+  - Workflow, prompt chaining: a fixed sequence of calls, each working on the output of the previous one, with optional checks (gates) in between. Example: write an outline, check it against criteria, then write the document. The task splits cleanly into fixed steps, and each call has an easier job. Predictable, testable and cheap.
+  - Agent, orchestrator with subagents: a lead agent decides at run time how to split the task and hands the parts to subagents, each with its own clean context that returns only a summary. Claude Code uses subagents to explore a codebase or review code. Flexible for open-ended problems, but with higher cost, higher latency and the risk that errors compound over many steps.
+  - Other patterns, mentioned but not drawn. Routing: classify the input and send it to a specialised prompt or model. Parallelisation: run independent calls at the same time and combine the results, by sectioning a task or by voting. Evaluator and optimiser: one call generates, another reviews, and they loop until the result passes.
+  - Use a workflow when the task is well defined and predictability matters. Use an agent when flexibility and model-driven decisions matter. Many business processes are best served by a workflow with one or two agent steps. Anthropic's advice: find the simplest solution possible and only add complexity when it measurably improves the outcome.
+- **Visual**: No source line. Two cards side by side, each on its own click. Left, "Workflow: prompt chaining. The steps are fixed in code": a diagram of three LLM call boxes in a row (Outline, Check, Write) with a gate between the first two, and the line "Example: outline, check against criteria, write the document." Right, "Agent: orchestrator with subagents. The model chooses the steps": a lead agent box on top with three subagent boxes below, each with its own small context window, arrows back with "summary", and the line "Example: a coding agent that explores a codebase and fixes an issue." At the bottom a navy statement: "Start with the simplest pattern that works. Add autonomy only when it measurably helps."
 - **Linked content**:
   - `[added]` [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents), Anthropic Engineering: workflows and agents
-  - `[added]` [Anthropic Academy: Claude with the Anthropic API](https://anthropic.skilljar.com/claude-with-the-anthropic-api/287796), module "Agents and workflows" (needs a login, only the lesson titles were visible)
+- **TODO**: Routing, parallelisation and the four-card overview were removed after the review; they are in git history.
 
 ---
 
-## 44. The harness landscape
+## 39. The harness landscape
 
 - **Section**: From LLM to agent
+- **Timeline**: agents
 - **Title**: Harnesses differ in how much of the stack they provide
 - **Narrative**:
   - Every agent product is a harness around a model, but they do not all cover the same parts. This map shows eight capabilities in four groups. The model itself is not on the map: the LLM is never part of the harness.
@@ -886,9 +824,10 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 45. Logging
+## 40. Logging
 
 - **Section**: From LLM to agent
+- **Timeline**: agents
 - **Title**: An agent improves through tests and user feedback
 - **Narrative**:
   - `[added]` An agent is never finished. Prompts, skills, tools and sources keep changing, so we keep measuring. You cannot improve what you cannot measure, and you cannot fix what you do not know is broken. The traces we log for every run (in a tool such as Phoenix) are the raw material for all five steps.
@@ -905,9 +844,10 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 46. Vocabulary
+## 41. Vocabulary
 
 - **Section**: From LLM to agent
+- **Timeline**: agents
 - **Title**: Vocabulary
 - **Narrative**:
   - A recap of the terms from the section on agents, before moving on to what agents are used for.
@@ -935,7 +875,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 47. Agentic capabilities
+## 42. Agentic capabilities
 
 - **Section**: Agentic capabilities
 - **Type**: Section divider
@@ -943,7 +883,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 48. Three areas
+## 43. Three areas
 
 - **Section**: Agentic capabilities
 - **Title**: 3 agentic use cases
@@ -957,7 +897,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 49. Why agentic software delivery is a hot topic
+## 44. Why agentic software delivery is a hot topic
 
 - **Section**: Agentic software delivery
 - **Title**: Coding agents
@@ -977,7 +917,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 50. Vibe coding vs full SDLC
+## 45. Vibe coding vs full SDLC
 
 - **Section**: Agentic software delivery
 - **Title**: Vibe coding vs SDLC
@@ -998,7 +938,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 51. What makes talk to your data hard
+## 46. What makes talk to your data hard
 
 - **Section**: Talk to your data
 - **Title**: Talk to your data
@@ -1015,7 +955,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 52. Text-to-SQL and RAG
+## 47. Text-to-SQL and RAG
 
 - **Section**: Talk to your data
 - **Title**: Tables need text-to-SQL, documents need RAG
@@ -1034,7 +974,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 53. Automate business processes
+## 48. Automate business processes
 
 - **Section**: Business processes
 - **Title**: Dark factory
@@ -1052,7 +992,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 54. Vocabulary
+## 49. Vocabulary
 
 - **Section**: Agentic capabilities
 - **Title**: Vocabulary
@@ -1082,7 +1022,8 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 55. Thank you
+## 50. Thank you
 
 - **Type**: End
 - **Title**: Thank you
+

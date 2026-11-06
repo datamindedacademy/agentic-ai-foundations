@@ -111,3 +111,6 @@
 .dm-compare-sm table { font-size: 0.68rem; }
 .dm-compare-sm th, .dm-compare-sm td { padding: 0.3rem 0.6rem; }
 .dm-compare-sm td:first-child { width: 6rem; }
+
+/* "To be checked" pill: pinned above the page number so it never collides with the timeline strip or the title */
+.slidev-layout .tbc { position: fixed !important; top: auto !important; bottom: 0.7rem !important; right: 8.5rem !important; z-index: 5; }

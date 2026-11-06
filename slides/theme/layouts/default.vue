@@ -1,15 +1,16 @@
 <script setup lang="ts">
-// Content slide as in the Dataminded template: optional section tag and Atlas pill (atlas: true) top-right, optional source line, page number and brandmark bottom-right.
-defineProps<{ tag?: string, source?: string, atlas?: boolean, agent?: 'refund' | 'analyst' | 'coding' }>()
+// Content slide as in the Dataminded template: optional section tag and Atlas pill (atlas: true) top-right, or a timeline strip (timeline: <milestone key>, see DmTimeline) instead of the tag, optional source line, page number and brandmark bottom-right.
+defineProps<{ tag?: string, source?: string, timeline?: string, atlas?: boolean, agent?: 'refund' | 'analyst' | 'coding' }>()
 const agentLabel = { refund: 'EXAMPLE · REFUND AGENT', analyst: 'EXAMPLE · ANALYST AGENT', coding: 'DATAMINDED · CODING BENCHMARK' }
 </script>
 
 <template>
   <div class="slidev-layout dm-default">
-    <header class="dm-default-header">
+    <header class="dm-default-header" :class="{ 'has-timeline': timeline }">
+      <DmTimeline v-if="timeline" :at="timeline" />
       <div v-if="atlas" class="dm-atlas-tag">IN PRACTICE · ATLAS</div>
       <div v-else-if="agent" class="dm-agent-tag">{{ agentLabel[agent] }}</div>
-      <div v-if="tag" class="dm-default-tag">{{ tag }}</div>
+      <div v-if="tag && !timeline" class="dm-default-tag">{{ tag }}</div>
     </header>
     <main class="dm-default-body"><slot /></main>
     <footer class="dm-default-footer">
@@ -22,6 +23,7 @@ const agentLabel = { refund: 'EXAMPLE · REFUND AGENT', analyst: 'EXAMPLE · ANA
 <style scoped>
 .dm-default { position: relative; padding: 1.6rem 3.2rem 2.4rem; overflow: hidden; }
 .dm-default-header { display: flex; justify-content: flex-end; align-items: center; gap: 0.8rem; min-height: 1.4rem; margin-bottom: 1.4rem; font-size: 0.95rem; }
+.dm-default-header.has-timeline { margin-bottom: 0.8rem; }
 .dm-default-tag { font-size: 0.65rem; color: var(--dm-muted); text-transform: uppercase; letter-spacing: 0.08em; }
 .dm-default-body { position: relative; z-index: 1; }
 .dm-default-footer {

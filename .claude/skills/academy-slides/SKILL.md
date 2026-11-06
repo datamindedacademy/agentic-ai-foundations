@@ -31,6 +31,7 @@ Each slide is a `## N. Working name` block with these fields:
 | Field | Meaning | Goes to |
 |---|---|---|
 | **Section** | Chapter of the slide | `tag:` in frontmatter |
+| **Timeline** | Key of the milestone on the timeline strip (`turing`, `perceptron`, `deepblue`, `cnn`, `boom`, `alphago`, `transformer`, `gpt3`, `specialised`, `chatgpt`, `models`, `tools`, `reasoning`, `mcp`, `agents`). Only for slides in the timeline part of the deck | `timeline:` in frontmatter |
 | **Type** | `Cover`, `Agenda`, `Section divider`, `End`; omitted for content slides | `layout:` (`cover`, `default`, `section`, `end`) |
 | **Title** | The title shown on the slide | The `# ` heading, verbatim |
 | **Narrative** | What the presenter says | Speaker notes `<!-- -->`, near verbatim |
@@ -52,7 +53,7 @@ Decks use `theme: ./theme` in the first frontmatter block. Assets go in `public/
 |---|---|---|
 | `cover` | Title slide on the brand gradient | `date` (top-right text), `disclaimer` (small text bottom-right) |
 | `section` | Chapter divider, gradient, centred | `image` (optional illustration on a white card below the title) |
-| `default` | All content slides | `tag`, `source` (HTML string, **always single-quoted**, double any `'` inside) |
+| `default` | All content slides | `tag`, `source` (HTML string, **always single-quoted**, double any `'` inside), `timeline` (milestone key: draws the timeline strip in the header and hides the tag) |
 | `statement` | One sentence, centred on white | none |
 | `intro-right` | Title on the right with a short intro | none |
 | `end` | Closing slide | none |
@@ -123,3 +124,7 @@ npm run pptx    # export to PowerPoint (slides become images)
 - A `source:` value with `: ` in it breaks the YAML when unquoted.
 - Global CSS overrides SVG `stroke`/`fill` attributes; use inline `style` in theme SVG components.
 - Content slides follow the Dataminded template: no logo top-left, no corner waves, brandmark and page number bottom-right.
+
+## Timeline strip
+
+The timeline part of the Foundations deck (from the Turing test to agents) shows a strip at the top of every slide: `theme/components/DmTimeline.vue`, switched on by `timeline: <key>` in the slide's frontmatter. Milestones up to the current one are shown, later ones stay invisible but keep their place, so the strip grows and nothing moves. To add or reorder a milestone, edit the `milestones` array in `DmTimeline.vue` and set the `Timeline` field of the affected outline slides. Slides outside the timeline part (agentic capabilities) omit the key and keep their section tag. Never draw a timeline on a slide yourself.
