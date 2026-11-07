@@ -48,7 +48,7 @@ outline: 9
 ---
 
 ---
-src: ./pages/10-the-ai-boom.md
+src: ./pages/10-the-deep-learning-revolution.md
 outline: 10
 ---
 

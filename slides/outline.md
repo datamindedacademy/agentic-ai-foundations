@@ -174,19 +174,18 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 - **Section**: History
 - **Timeline**: boom
-- **Title**: The AI boom
+- **Title**: The deep learning revolution
 - **Narrative**:
   - Most ideas behind neural networks are decades old. They only became practical when three things came together.
   - Compute: GPUs were built for video games, a huge consumer market that kept them cheap. They turned out to be ideal for the parallel maths in neural networks, and Nvidia's CUDA (2007) made them programmable for general computing. GPU compute per dollar doubled roughly every 2.5 years between 2006 and 2021 (Epoch AI). In 2012 AlexNet was trained in five to six days on two Nvidia GTX 580 gaming GPUs.
   - Data: digitisation produced data at a scale never seen before. IDC estimates about 2 zettabytes of data were created worldwide in 2010 and about 64 zettabytes in 2020. Crowdsourcing made labelling affordable: on Amazon Mechanical Turk (launched 2005), about 49,000 workers in 167 countries labelled the 14 million images of ImageNet between 2008 and 2010.
   - Algorithms and tooling: deep networks were hard to train because the signal faded on its way through many layers. Better starting weights (Glorot and Bengio, 2010) and the combination of careful initialisation and momentum (Sutskever, Martens, Dahl and Hinton, ICML 2013) made deep networks trainable, together with ReLU activations and dropout. AlexNet won the 2012 ImageNet competition with a top-5 error of 15.3%, against 26.2% for the runner-up. Google open-sourced TensorFlow in 2015 and Meta released PyTorch in 2016: everyone could build on top of the same tools and published models.
   - The graph (after Andrew Ng): traditional algorithms (logistic regression, SVMs) improve with more data and then level off. Neural networks keep improving, and the bigger the network, the more data it can use. That is why the three ingredients together mattered: big networks need big compute and big data. The graph is a conceptual sketch, not measured data.
-- **Visual**: A dashed label "To be checked" in the header row. No source line. Two columns.
-  - Left: three stacked cards:
-    - Compute: Gaming made GPUs cheap. GPU compute per dollar doubled every ~2.5 years (2006-2021). AlexNet (2012) trained on two gaming GPUs.
-    - Data: Digitisation: ~2 ZB of data created in 2010, ~64 ZB in 2020. On Mechanical Turk, 49,000 people labelled ImageNet's 14 million images.
-    - Algorithms and tooling: Better initial weights (Glorot 2010, Sutskever 2013) made deep networks trainable. Open-source TensorFlow (2015) and PyTorch (2016) let everyone build on top.
-  - Right: the performance graph, redrawn after Andrew Ng: x-axis "Amount of data", y-axis "Performance", four curves (traditional ML levels off; small, medium and large neural networks rise higher), with a legend in the top-left corner.
+- **Visual**: Title "The deep learning revolution". Three-column grid of five cards plus a navy callout, no source line.
+  - Cards: 1. Massive datasets (ImageNet chip), 2. GPU acceleration (NVIDIA CUDA logo), 3. Algorithmic refinements (chips ReLU, Dropout, ResNet, GAN, Transformer), 4. Open-source frameworks (TensorFlow and PyTorch logos), 5. Corporate capital (DeepMind logo).
+  - Callout: "The tipping point: AlexNet, 2012", 26% to 15.3% top-5 error, two gaming GPUs.
+  - The Andrew Ng performance graph was dropped from this slide.
+  - `[verify]` Logos from Wikimedia Commons (CUDA, TensorFlow, PyTorch, DeepMind): check trademark use before the deck leaves Dataminded.
 - **Linked content**:
   - `[added]` [Trends in GPU price-performance](https://epoch.ai/blog/trends-in-gpu-price-performance), Epoch AI: FLOP/s per dollar doubles every ~2.5 years (470 GPUs, 2006-2021)
   - `[added]` [Deep Learning in Neural Networks: An Overview](https://arxiv.org/abs/1404.7828) (Schmidhuber, 2014): gaming as the market that drove GPU prices down
@@ -212,16 +211,17 @@ This is a first version. Every slide below was drafted by Claude from the origin
   - Machine learning flips this: give the algorithm the data and the answers (who survived), and it learns the rules itself. The result is a model that gives a probability: a 17-year-old woman in first class gets a high chance of survival, a 20-year-old man in third class a low one.
   - When the data changes, retrain the model instead of rewriting the rules.
   - The trade-off: a model is probabilistic. It is right most of the time, never all of the time, and it is harder to explain why it made a decision.
-  - The schematics are redrawn after Géron, Hands-On Machine Learning, figures 1-1 and 1-2.
+  - The schematics are redrawn in the deck's own style after GeeksforGeeks (Traditional Programming vs Machine Learning).
 - **Visual**: Two columns, each a card, appearing one after the other (left first).
   - Left, "Exact logic: a human writes the rules": a code block with the rule `if (sex == "female" or age < 12) and pclass in (1, 2): survives = True`, the line "Every exception needs a new rule.", and below it the jonnified diagram of the traditional approach (`img/ml-traditional-approach.png`: Study the problem → Write rules → Evaluate → Launch, with Analyze errors looping back).
   - Right, "Machine learning: the algorithm learns from examples": a small table with three real rows from the dataset (class, sex, age, fare, survived): 3/male/22/7.25/no, 1/female/38/71.28/yes, 3/female/26/7.93/yes, and below it the jonnified diagram of the machine learning approach (`img/ml-machine-learning-approach.png`: Data feeds Train ML algorithm → Evaluate solution → Launch, with Analyze errors looping back).
   - No survival rates or model results on the slide; those stay in the narrative.
   - Top right, small, in the header row next to the section tag: the Kaggle Titanic competition banner (`img/kaggle-titanic.jpg`, from https://www.kaggle.com/competitions/3136/images/header).
-  - The diagrams are Géron's figures 1-1 and 1-2, redrawn in Jonny's style with the jonnify skill (Gemini 2.5 Flash Image on Vertex AI). Both share the same styling: white background, black hand-drawn arrows, purple outlined boxes, an orange outlined decision diamond, no faces.
+  - Diagrams: the GeeksforGeeks schemas with unchanged content, redrawn in HTML/CSS in the deck's schema style (navy icon boxes, arrows). Left: "Traditional Programming": Input (data provided to the program) + Program (rules and logic defined by the programmer) = Output (result produced by the program). Right: "Machine Learning Model": Problem statement → Data collection → Data preprocessing → Select algorithm → Training → Evaluate → Output, with a loop from Evaluate back to Select algorithm "if accuracy is less".
 - **Linked content**:
   - `[added]` [Kaggle: Titanic, machine learning from disaster](https://www.kaggle.com/c/titanic)
   - `[added]` [How likely was one to survive on the Titanic?](https://hackernoon.com/how-likely-was-one-to-survive-on-the-titanic), HackerNoon: survival rates by sex and class
+  - `[added]` [Traditional Programming vs Machine Learning](https://www.geeksforgeeks.org/machine-learning/traditional-programming-vs-machine-learning/), GeeksforGeeks: source of the two diagrams
   - Aurélien Géron, Hands-On Machine Learning (O'Reilly), figures 1-1 "The traditional approach" and 1-2 "Machine learning approach" (source images in `../images/traditional approach.png` and `../images/machine learning.png`). Also figure 1-3: the model adapts automatically when the data changes.
 
 ---
@@ -259,7 +259,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
   - Go is the test case. It has more possible positions than atoms in the universe, so the search with expert rules that won chess in 1997 cannot work.
   - DeepMind's AlphaGo first learned from human games, then played millions of games against itself and improved from the results. In March 2016 it beat Lee Sedol, one of the best players ever, 4-1. In game 2 it played move 37, a move no human would play and that experts first took for a mistake.
   - Why it matters here: reinforcement learning returns twice in this story. ChatGPT is tuned with human feedback (RLHF), and reasoning models learn to think with RL on problems that have a checkable answer.
-- **Visual**: Left, on the first click: the reinforcement learning loop as a diagram: Agent and Environment with arrows "action" and "state + reward", labelled with the Go example (move, board and win or loss). Right: on the second click the photo of the match (`img/alphago-match.png`, the DeepMind broadcast of the challenge match with the Go board and Lee Sedol, via Popular Mechanics) with the caption "AlphaGo vs Lee Sedol, March 2016 (DeepMind)"; on the third click two cards, "Deep Blue (1997): search plus rules from experts. Chess." and "AlphaGo (2016): learned by playing itself. Go, 4-1 against Lee Sedol.", and under them a small note "Move 37: a move no human would play".
+- **Visual**: Left, built up in two steps and drawn in HTML/CSS in the schema style: first the agent alone: "Board state" → Agent (AlphaGo, with a small neural network icon) → "Next move". On the first click the reinforcement learning loop appears around it: the move goes to the Environment (the Go game), which returns the new board and the reward (win or loss) to the agent. Right: on the second click the photo of the match (AlphaGo vs Lee Sedol, DeepMind) with caption, then on the third click two cards (Deep Blue 1997, AlphaGo 2016) and the Move 37 note.
 - **Linked content**:
   - `[added]` Silver et al., [Mastering the game of Go with deep neural networks and tree search](https://www.nature.com/articles/nature16961) (Nature, 2016)
   - `[added]` [AlphaGo, the movie](https://www.youtube.com/watch?v=WXuK6gekU1Y) (DeepMind, free on YouTube)
@@ -282,7 +282,12 @@ This is a first version. Every slide below was drafted by Claude from the origin
   - Reinforcement learning: learning from rewards, like AlphaGo.
   - Neural network: layers of simple neurons, like the perceptron, that can be trained in any of these ways. Deep learning means many layers.
   - Generative AI creates new content, such as text, images or code. It is built on neural networks.
-- **Visual**: The vocabulary icon `img/vocabulary.png` (book with an A-Z speech bubble) at the top right, level with the title. Every vocabulary slide in the deck uses this icon, so the audience recognises them. Only a diagram, no table and no list, built from boxes and connector lines in HTML, one level per click: Artificial intelligence (computers doing tasks that need human intelligence) → Machine learning (learns the rules from examples) → three boxes next to each other, Supervised learning (examples come with the answer: Titanic, cat and dog), Unsupervised learning (no answers, finds patterns itself: customer groups, word2vec) and Reinforcement learning (learns from rewards: AlphaGo) → Neural network (layers of neurons, trained in any of these ways; many layers: deep learning) → Generative AI (neural networks that create new text, images or code: GPT, Claude, Gemini), highlighted in purple. LLM is not on this slide.
+- **Visual**: The vocabulary icon `img/vocabulary.png` (book with an A-Z speech bubble) at the top right, level with the title. Every vocabulary slide in the deck uses this icon, so the audience recognises them. Only a diagram, drawn in HTML/CSS as a Venn-style set diagram showing what is part of what, with short labels only (the explanations are in the speaker notes). Everything builds on clicks:
+  - Click 1: the outer rounded box "Artificial intelligence".
+  - Click 2: inside it, the box "Machine learning".
+  - Click 3: inside that, three circles side by side: "Supervised" (Titanic), "Unsupervised" (word2vec), "Reinforcement" (AlphaGo).
+  - Click 4: a wide ellipse "Neural network (deep learning)" overlapping all three circles, because a neural network can be trained in any of these ways.
+  - Click 5: inside the ellipse, a purple ellipse "Generative AI" (GPT, Claude, Gemini).
 - **Linked content**:
   - Icon: [Flaticon, icon 8086346](https://www.flaticon.com/free-icon/8086346)
 - **TODO**: `[verify]` the Flaticon licence: the free licence requires attribution to the author.
@@ -301,7 +306,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
   - Step 3, meaning becomes position: the numbers are chosen so that tokens with a similar meaning get similar vectors. Picture the vectors as points on a map: cat, dog and kitten sit close together, car and truck sit in another corner, and spreadsheet is far from all of them.
   - Where do the numbers come from? From training. word2vec, from Google in 2013 (Mikolov and colleagues), learns them by reading lots of text: words used in similar contexts get similar numbers. The famous example: take the numbers of "king", subtract those of "man" and add those of "woman", and the closest word is "queen". Meaning becomes something a computer can calculate with.
   - These embeddings are the input of every model that follows: the RNN on the next slide, the transformer and today's LLMs.
-- **Visual**: Three cards in a row, each on its own click, then a navy band. Card 1 "Tokens": five chips for "The cat sat on a" with their IDs (976, 9059, 10139, 402, 261) and the text "A token is a piece of text, not always a word. Common words are one token, rare words are split into pieces ("tokenization" becomes "token" + "ization"). In English a token is about three quarters of a word." Card 2 "Embeddings": three vectors (cat, dog, spreadsheet) as lists of numbers and the text "Each token ID is looked up in a table and becomes a vector". Card 3 "Meaning becomes position": a small 2D map with cat, dog and kitten in one cluster, car and truck in another and spreadsheet far away. Last, a navy band: "Where do the numbers come from? From training. word2vec (Google, 2013) learns them by reading lots of text. They even support arithmetic: king − man + woman ≈ queen".
+- **Visual**: Three cards in a row, each on its own click, then a navy band, all with short text only (the explanations are in the speaker notes). Card 1 "Tokens": five chips for "The cat sat on a" with their IDs (976, 9059, 10139, 402, 261), then a second row showing one word split into pieces ("token" + "ization"), and the line "A token is a piece of text, not always a word." Card 2 "Embeddings": three example vectors (cat, dog, spreadsheet) and "Each token becomes a list of numbers." Card 3 "Meaning becomes position": the 2D map (cat, dog, kitten close together; car, truck elsewhere; spreadsheet far away) and "Similar meaning, similar numbers." Navy band: "The numbers come from training (word2vec, 2013): king − man + woman ≈ queen".
 - **Linked content**:
   - `[added]` Mikolov et al., [Linguistic Regularities in Continuous Space Word Representations](https://aclanthology.org/N13-1090.pdf) (2013)
   - `[added]` [OpenAI Tokenizer](https://platform.openai.com/tokenizer): try tokenizing text live

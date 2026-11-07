@@ -10,12 +10,12 @@ source: '<a href="https://www.ibm.com/history/deep-blue">IBM: Deep Blue</a>, <a 
 <div class="grid gap-5 mt-3 items-start" style="grid-template-columns: 0.95fr 1.05fr">
 <div class="flex flex-col gap-2">
 <img src="/img/kasparov-deep-blue.jpg" class="w-full rounded-lg" alt="Kasparov at the board during the 1997 rematch against Deep Blue">
-<div class="flex gap-2 items-center"><img src="/img/deep-blue.jpg" class="rounded-lg object-cover" style="width: 5.5rem; height: 4.5rem; object-position: top" alt="The Deep Blue computer"><div class="text-xs dm-muted">Kasparov in the 1997 rematch. Deep Blue (small photo), IBM's chess computer, lost to him in 1996 (2-4) and won in 1997 (3.5-2.5).</div></div>
+<div class="flex gap-2 items-center"><img src="/img/deep-blue.jpg" class="rounded-lg object-cover" style="width: 5.5rem; height: 4.5rem; object-position: top" alt="The Deep Blue computer"><div class="text-xs dm-muted">Kasparov in the 1997 rematch. Small photo: Deep Blue.</div></div>
 </div>
 <div class="flex flex-col gap-3">
-<div v-click="1" class="pn"><div class="hd"><span class="i-ph-tree-structure-bold ico"></span> It searched</div>It looked at about 200 million positions per second, usually 6 to 8 moves ahead and in critical lines 20 or more.</div>
-<div v-click="2" class="pn"><div class="hd"><span class="i-ph-list-checks-bold ico"></span> It followed rules written by people</div>An evaluation function with thousands of features, tuned together with chess grandmasters, scored every position. An opening book and endgame databases covered the rest.</div>
-<div v-click="3" class="pn"><div class="hd"><span class="i-ph-cpu-bold ico"></span> It ran on special hardware</div>30 processors and 480 custom chess chips in an IBM supercomputer, built for one job.</div>
+<div v-click="1" class="pn"><div class="hd"><span class="i-ph-tree-structure-bold ico"></span> It searched</div>About 200 million positions per second.</div>
+<div v-click="2" class="pn"><div class="hd"><span class="i-ph-list-checks-bold ico"></span> It followed rules written by people</div>Tuned together with chess grandmasters.</div>
+<div v-click="3" class="pn"><div class="hd"><span class="i-ph-cpu-bold ico"></span> It ran on special hardware</div>Custom chess chips, built for one job.</div>
 <div v-click="4" class="pn navy">It did not learn the game and could only play chess.</div>
 </div>
 </div>
