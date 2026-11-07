@@ -8,122 +8,26 @@ timeline: tools
 # Harness and agent
 
 <div class="grid mt-1" style="grid-template-columns: 1fr 18rem; gap: 1.2rem; align-items: center">
-<div class="flex justify-center items-center">
-
-<div class="grid" style="zoom: 0.68">
-<div style="grid-area: 1 / 1" v-show="$clicks === 0">
-
-```mermaid
----
-config:
-  theme: base
-  look: handDrawn
-  flowchart:
-    padding: 12
-    nodeSpacing: 30
-    rankSpacing: 45
-  themeVariables:
-    fontFamily: DM Sans, Arial, sans-serif
-    fontSize: 15px
-    primaryColor: "#ffffff"
-    primaryBorderColor: "#080635"
-    primaryTextColor: "#080635"
-    lineColor: "#080635"
-    clusterBkg: "#ffffff"
-    clusterBorder: "#543edc"
----
-flowchart TB
-  E["<div style='width:110px;height:64px;margin:0 auto;background:url(/img/icon-entrypoint.png) center/contain no-repeat'></div><b>Entrypoint</b>&nbsp;"]
-  O["<div style='width:48px;height:83px;margin:0 auto;background:url(/img/icon-orchestration.png) center/contain no-repeat'></div><b>Orchestration</b>&nbsp;"]
-  T["<div style='width:110px;height:54px;margin:0 auto;background:url(/img/icon-tools.png) center/contain no-repeat'></div><b>Tools</b>&nbsp;"]
-  M["<div style='width:88px;height:94px;margin:0 auto;background:url(/img/icon-memory.png) center/contain no-repeat'></div><b>Memory</b>&nbsp;"]
-  L["<div style='width:100px;height:72px;margin:0 auto;background:url(/img/icon-llm.png) center/contain no-repeat'></div><b>LLM</b>&nbsp;"]
-  E <-->|"question / answer&nbsp;"| O
-  O <-->|call / result| T
-  O <-->|store / load| M
-  O <-->|context + tools / answer or tool call| L
-```
-
-</div>
-<div style="grid-area: 1 / 1" v-show="$clicks === 1">
-
-```mermaid
----
-config:
-  theme: base
-  look: handDrawn
-  flowchart:
-    padding: 12
-    nodeSpacing: 30
-    rankSpacing: 45
-  themeVariables:
-    fontFamily: DM Sans, Arial, sans-serif
-    fontSize: 15px
-    primaryColor: "#ffffff"
-    primaryBorderColor: "#080635"
-    primaryTextColor: "#080635"
-    lineColor: "#080635"
-    clusterBkg: "#ffffff"
-    clusterBorder: "#543edc"
----
-flowchart TB
-  E["<div style='width:110px;height:64px;margin:0 auto;background:url(/img/icon-entrypoint.png) center/contain no-repeat'></div><b>Entrypoint</b>&nbsp;"]
-  L["<div style='width:100px;height:72px;margin:0 auto;background:url(/img/icon-llm.png) center/contain no-repeat'></div><b>LLM</b>&nbsp;"]
-  subgraph H["Harness&nbsp;"]
-    O["<div style='width:48px;height:83px;margin:0 auto;background:url(/img/icon-orchestration.png) center/contain no-repeat'></div><b>Orchestration</b>&nbsp;"]
-    T["<div style='width:110px;height:54px;margin:0 auto;background:url(/img/icon-tools.png) center/contain no-repeat'></div><b>Tools</b>&nbsp;"]
-    M["<div style='width:88px;height:94px;margin:0 auto;background:url(/img/icon-memory.png) center/contain no-repeat'></div><b>Memory</b>&nbsp;"]
-  end
-  E <-->|"question / answer&nbsp;"| O
-  O <-->|call / result| T
-  O <-->|store / load| M
-  O <-->|context + tools / answer or tool call| L
-  style H stroke:#080635,stroke-width:3px,stroke-dasharray:8 6
-```
-
-</div>
-<div style="grid-area: 1 / 1" v-show="$clicks >= 2">
-
-```mermaid
----
-config:
-  theme: base
-  look: handDrawn
-  flowchart:
-    padding: 12
-    nodeSpacing: 30
-    rankSpacing: 45
-  themeVariables:
-    fontFamily: DM Sans, Arial, sans-serif
-    fontSize: 15px
-    primaryColor: "#ffffff"
-    primaryBorderColor: "#080635"
-    primaryTextColor: "#080635"
-    lineColor: "#080635"
-    clusterBkg: "#ffffff"
-    clusterBorder: "#543edc"
----
-flowchart TB
-  subgraph A["Agent&nbsp;"]
-    L["<div style='width:100px;height:72px;margin:0 auto;background:url(/img/icon-llm.png) center/contain no-repeat'></div><b>LLM</b>&nbsp;"]
-    subgraph H["Harness&nbsp;"]
-      O["<div style='width:48px;height:83px;margin:0 auto;background:url(/img/icon-orchestration.png) center/contain no-repeat'></div><b>Orchestration</b>&nbsp;"]
-    T["<div style='width:110px;height:54px;margin:0 auto;background:url(/img/icon-tools.png) center/contain no-repeat'></div><b>Tools</b>&nbsp;"]
-    M["<div style='width:88px;height:94px;margin:0 auto;background:url(/img/icon-memory.png) center/contain no-repeat'></div><b>Memory</b>&nbsp;"]
-    end
-  end
-  E["<div style='width:110px;height:64px;margin:0 auto;background:url(/img/icon-entrypoint.png) center/contain no-repeat'></div><b>Entrypoint</b>&nbsp;"]
-  E <-->|"question / answer&nbsp;"| O
-  O <-->|call / result| T
-  O <-->|store / load| M
-  O <-->|context + tools / answer or tool call| L
-  style H stroke:#080635,stroke-width:3px,stroke-dasharray:8 6
-  style A stroke:#543edc,stroke-width:3px,stroke-dasharray:8 6
-```
-
+<div class="sch s26">
+<div class="nd"><img src="/img/icon-entrypoint.png" style="height: 2.8rem" alt="Entrypoint"><span>Entrypoint</span></div>
+<div class="arr"><div class="lbl">question</div><svg viewBox="0 0 70 30" style="width: 3.4rem; height: 1.5rem"><line x1="3" y1="9" x2="65" y2="9" style="stroke:#1a1a2e;stroke-width:1.6"/><path d="M57 4 L66 9 L57 14" style="fill:none;stroke:#1a1a2e;stroke-width:1.6"/><line x1="5" y1="21" x2="67" y2="21" style="stroke:#1a1a2e;stroke-width:1.6"/><path d="M13 16 L4 21 L13 26" style="fill:none;stroke:#1a1a2e;stroke-width:1.6"/></svg><div class="lbl">answer</div></div>
+<div class="grp agent">
+<div v-click="2" class="frame"><div class="grp-lbl">Agent</div></div>
+<div class="flex items-center gap-2">
+<div class="grp harness">
+<div v-click="1" class="frame"><div class="grp-lbl">Harness</div></div>
+<div class="flex flex-col items-center">
+<div class="nd"><img src="/img/icon-tools.png" style="height: 2.2rem" alt="Tools"><span>Tools</span></div>
+<div class="varr"><span class="lbl">result</span><svg viewBox="0 0 30 60" style="width: 1.3rem; height: 1.9rem"><line x1="9" y1="56" x2="9" y2="4" style="stroke:#1a1a2e;stroke-width:1.6"/><path d="M4 12 L9 3 L14 12" style="fill:none;stroke:#1a1a2e;stroke-width:1.6"/><line x1="21" y1="4" x2="21" y2="56" style="stroke:#1a1a2e;stroke-width:1.6"/><path d="M16 48 L21 57 L26 48" style="fill:none;stroke:#1a1a2e;stroke-width:1.6"/></svg><span class="lbl">call</span></div>
+<div class="nd"><img src="/img/icon-orchestration.png" style="height: 3.0rem" alt="Orchestration"><span>Orchestration</span></div>
+<div class="varr"><span class="lbl">store</span><svg viewBox="0 0 30 60" style="width: 1.3rem; height: 1.9rem"><line x1="9" y1="56" x2="9" y2="4" style="stroke:#1a1a2e;stroke-width:1.6"/><path d="M4 12 L9 3 L14 12" style="fill:none;stroke:#1a1a2e;stroke-width:1.6"/><line x1="21" y1="4" x2="21" y2="56" style="stroke:#1a1a2e;stroke-width:1.6"/><path d="M16 48 L21 57 L26 48" style="fill:none;stroke:#1a1a2e;stroke-width:1.6"/></svg><span class="lbl">load</span></div>
+<div class="nd"><img src="/img/icon-memory.png" style="height: 2.5rem" alt="Memory"><span>Memory</span></div>
 </div>
 </div>
-
+<div class="arr"><div class="lbl">context + tools</div><svg viewBox="0 0 70 30" style="width: 3.4rem; height: 1.5rem"><line x1="3" y1="9" x2="65" y2="9" style="stroke:#1a1a2e;stroke-width:1.6"/><path d="M57 4 L66 9 L57 14" style="fill:none;stroke:#1a1a2e;stroke-width:1.6"/><line x1="5" y1="21" x2="67" y2="21" style="stroke:#1a1a2e;stroke-width:1.6"/><path d="M13 16 L4 21 L13 26" style="fill:none;stroke:#1a1a2e;stroke-width:1.6"/></svg><div class="lbl">answer or tool call</div></div>
+<div class="nd"><img src="/img/icon-llm.png" style="height: 2.8rem" alt="LLM"><span>LLM</span></div>
+</div>
+</div>
 </div>
 <div class="flex flex-col gap-3">
 <div v-click="3" class="ctx-part">
@@ -139,16 +43,17 @@ flowchart TB
 </div>
 
 <style>
-.schema { display: flex; align-items: flex-start; justify-content: center; gap: 0.3rem; }
-.grp { position: relative; padding: 1.6rem 0.7rem 0.6rem; }
+.nd { display: flex; flex-direction: column; align-items: center; gap: 0.2rem; min-width: 5.6rem; padding: 0.4rem 0.6rem 0.3rem; border: 2px solid var(--dm-navy); border-radius: 12px; background: #fff; font-size: 0.62rem; font-weight: 700; color: var(--dm-navy); }
+.nd img { width: auto; }
+.arr { display: flex; flex-direction: column; align-items: center; }
+.varr { display: flex; align-items: center; gap: 0.3rem; }
+.sch .lbl { font-size: 0.52rem; color: var(--dm-muted); text-align: center; line-height: 1.2; }
+.s26 { display: flex; align-items: center; justify-content: center; gap: 0.3rem; }
+.grp { position: relative; padding: 1.5rem 0.7rem 0.6rem; }
 .grp > .frame { position: absolute; inset: 0; border: 3px dashed var(--dm-purple); border-radius: 14px; pointer-events: none; }
-.grp.harness { padding: 1.7rem 0.8rem 0.6rem; }
 .grp.harness > .frame { border-color: var(--dm-navy); }
 .grp-lbl { position: absolute; top: 0.25rem; left: 0.6rem; font-size: 0.8rem; font-weight: 700; color: var(--dm-purple); white-space: nowrap; }
 .grp.harness .grp-lbl { color: var(--dm-navy); }
-.arr { display: flex; flex-direction: column; align-items: center; }
-.varr { display: flex; align-items: center; gap: 0.3rem; }
-.schema .lbl { font-size: 0.5rem; color: var(--dm-muted); }
 .ctx-part { padding: 0.55rem 0.8rem; background: var(--dm-card); border: 1px solid var(--dm-card-border); border-radius: 10px; font-size: 0.7rem; }
 .ctx-part .hd { font-weight: 700; display: flex; align-items: center; gap: 0.35rem; margin-bottom: 0.3rem; }
 .ctx-part.navy { background: var(--dm-navy); color: #fff; border: none; font-weight: 700; }

@@ -2,15 +2,15 @@
 tag: Timeline
 outline: 9
 timeline: deepblue
-source: '<a href="https://www.ibm.com/history/deep-blue">IBM: Deep Blue</a>, <a href="https://en.wikipedia.org/wiki/Deep_Blue_(chess_computer)">Deep Blue</a> (Wikipedia). Image: Deep Blue (James the photographer, CC BY 2.0)'
+source: '<a href="https://www.ibm.com/history/deep-blue">IBM: Deep Blue</a>, <a href="https://en.wikipedia.org/wiki/Deep_Blue_(chess_computer)">Deep Blue</a> (Wikipedia). Images: Kasparov vs Deep Blue (<a href="https://www.britannica.com/topic/Deep-Blue">Britannica</a>), Deep Blue (James the photographer, CC BY 2.0)'
 ---
 
 # Deep Blue beat Kasparov with search and hand-written rules
 
-<div class="grid gap-5 mt-3 items-start" style="grid-template-columns: 0.8fr 1.2fr">
+<div class="grid gap-5 mt-3 items-start" style="grid-template-columns: 0.95fr 1.05fr">
 <div class="flex flex-col gap-2">
-<img src="/img/deep-blue.jpg" class="w-full rounded-lg object-cover" style="height: 15rem; object-position: top" alt="The Deep Blue computer">
-<div class="text-xs dm-muted">Deep Blue, IBM's chess computer. In 1996 it lost to Kasparov (2-4), in the 1997 rematch it won (3.5-2.5).</div>
+<img src="/img/kasparov-deep-blue.jpg" class="w-full rounded-lg" alt="Kasparov at the board during the 1997 rematch against Deep Blue">
+<div class="flex gap-2 items-center"><img src="/img/deep-blue.jpg" class="rounded-lg object-cover" style="width: 5.5rem; height: 4.5rem; object-position: top" alt="The Deep Blue computer"><div class="text-xs dm-muted">Kasparov in the 1997 rematch. Deep Blue (small photo), IBM's chess computer, lost to him in 1996 (2-4) and won in 1997 (3.5-2.5).</div></div>
 </div>
 <div class="flex flex-col gap-3">
 <div v-click="1" class="pn"><div class="hd"><span class="i-ph-tree-structure-bold ico"></span> It searched</div>It looked at about 200 million positions per second, usually 6 to 8 moves ahead and in critical lines 20 or more.</div>

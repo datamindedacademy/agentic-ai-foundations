@@ -2,7 +2,7 @@
 tag: Timeline
 outline: 13
 timeline: boom
-source: 'Silver et al., <a href="https://www.nature.com/articles/nature16961">Mastering the game of Go</a> (Nature, 2016); <a href="https://www.youtube.com/watch?v=WXuK6gekU1Y">AlphaGo, the movie</a> (DeepMind)'
+source: 'Silver et al., <a href="https://www.nature.com/articles/nature16961">Mastering the game of Go</a> (Nature, 2016); <a href="https://www.youtube.com/watch?v=WXuK6gekU1Y">AlphaGo, the movie</a> (DeepMind). Photo: DeepMind, via <a href="https://www.popularmechanics.com/technology/a19844/googles-alphago-ai-wins-first-round-against-go-champion/">Popular Mechanics</a>'
 ---
 
 # AlphaGo taught itself Go and beat the world champion
@@ -27,10 +27,13 @@ source: 'Silver et al., <a href="https://www.nature.com/articles/nature16961">Ma
   <text x="210" y="205" text-anchor="middle" style="fill: #4a4868; font-size: 12px">the board, and a win or a loss</text>
 </svg>
 </div>
-<div v-click="2" class="flex flex-col gap-3">
+<div class="flex flex-col gap-3">
+<div v-click="2"><img src="/img/alphago-match.png" class="w-full rounded-lg object-cover" style="height: 7.5rem" alt="AlphaGo against Lee Sedol: the Go board and Lee Sedol during the 2016 Google DeepMind Challenge Match"><div class="text-xs dm-muted text-center mt-1">AlphaGo vs Lee Sedol, March 2016 (DeepMind)</div></div>
+<div v-click="3" class="flex flex-col gap-3">
 <Card title="Deep Blue (1997)" class="!h-auto">Search plus rules from experts. Chess.</Card>
 <Card title="AlphaGo (2016)" class="!h-auto">Learned by playing itself. Go, 4-1 against Lee Sedol.</Card>
 <div class="text-xs dm-muted text-center">Move 37: a move no human would play</div>
+</div>
 </div>
 </div>
 
