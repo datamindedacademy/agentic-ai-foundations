@@ -31,7 +31,7 @@ Each slide is a `## N. Working name` block with these fields:
 | Field | Meaning | Goes to |
 |---|---|---|
 | **Section** | Chapter of the slide | `tag:` in frontmatter |
-| **Timeline** | Key of the milestone on the timeline strip (`turing`, `perceptron`, `deepblue`, `cnn`, `boom`, `alphago`, `transformer`, `gpt3`, `specialised`, `chatgpt`, `models`, `tools`, `reasoning`, `mcp`, `agents`). Only for slides in the timeline part of the deck | `timeline:` in frontmatter |
+| **Timeline** | Key of the milestone on the timeline strip (`turing`, `perceptron`, `deepblue`, `boom`, `transformer`, `gpt3`, `chatgpt`, `tools`, `reasoning`, `mcp`, `workflows`, `context`, `agents`, `turing2`). Only for slides in the timeline part of the deck | `timeline:` in frontmatter |
 | **Type** | `Cover`, `Agenda`, `Section divider`, `End`; omitted for content slides | `layout:` (`cover`, `default`, `section`, `end`) |
 | **Title** | The title shown on the slide | The `# ` heading, verbatim |
 | **Narrative** | What the presenter says | Speaker notes `<!-- -->`, near verbatim |

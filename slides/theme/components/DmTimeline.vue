@@ -10,18 +10,17 @@ const milestones = [
   { key: 'turing', year: '1950', label: 'Turing test' },
   { key: 'perceptron', year: '1958', label: 'Perceptron' },
   { key: 'deepblue', year: '1997', label: 'Deep Blue' },
-  { key: 'cnn', year: '1998', label: 'CNN' },
   { key: 'boom', year: '2012', label: 'AI boom' },
-  { key: 'alphago', year: '2016', label: 'AlphaGo' },
   { key: 'transformer', year: '2017', label: 'Transformer' },
   { key: 'gpt3', year: '2020', label: 'GPT-3' },
-  { key: 'specialised', year: '2021', label: 'Specialised' },
   { key: 'chatgpt', year: '2022', label: 'ChatGPT' },
-  { key: 'models', year: '2023', label: 'Model choice' },
   { key: 'tools', year: '2023', label: 'Tools' },
   { key: 'reasoning', year: '2024', label: 'Reasoning' },
   { key: 'mcp', year: '2024', label: 'MCP' },
-  { key: 'agents', year: '2025', label: 'Agents' },
+  { key: 'workflows', year: '2024', label: 'Workflows' },
+  { key: 'context', year: '2025', label: 'Context' },
+  { key: 'turing2', year: '2025', label: 'Turing test' },
+  { key: 'agents', year: 'Now', label: 'Agents today' },
 ]
 
 const current = computed(() => Math.max(0, milestones.findIndex(m => m.key === props.at)))

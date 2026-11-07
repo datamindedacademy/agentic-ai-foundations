@@ -1,11 +1,11 @@
 ---
-tag: Agentic capabilities
+tag: Intermezzo
 outline: 49
 source: 'Icon: <a href="https://www.flaticon.com/free-icon/8086346">Flaticon</a>'
 ---
 
 
-# Vocabulary
+# Intermezzo: vocabulary
 
 <img src="/img/vocabulary.png" class="absolute h-16" style="top: -1.2rem; right: 3.5rem" alt="Vocabulary icon: a book with an A-Z speech bubble">
 

@@ -1,7 +1,7 @@
 ---
 tag: History
 outline: 11
-timeline: cnn
+timeline: boom
 source: '<a href="https://www.kaggle.com/c/titanic">Kaggle: Titanic</a>. Diagrams after Aurélien Géron, Hands-On Machine Learning, figures 1-1 and 1-2'
 ---
 

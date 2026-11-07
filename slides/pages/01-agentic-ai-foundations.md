@@ -1,6 +1,6 @@
 ---
 layout: cover
-disclaimer: This deck was created with the help of AI (Claude).
+disclaimer: This deck was created with the help of AI.
 outline: 1
 ---
 

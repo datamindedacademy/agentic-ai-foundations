@@ -1,7 +1,7 @@
 ---
 tag: History
 outline: 12
-timeline: cnn
+timeline: boom
 source: 'Schema after <a href="https://www.slideshare.net/slideshow/machine-learning-introduction-to-convolutional-neural-networks/80181738">Machine learning: introduction to convolutional neural networks</a>. Images: cat (Alvesgaspar, CC BY-SA 3.0), dog (CC BY-SA 3.0), Wikimedia Commons'
 ---
 

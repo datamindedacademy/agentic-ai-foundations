@@ -28,27 +28,27 @@ outline: 5
 ---
 
 ---
-src: ./pages/06-today-we-go-from-chess-computers.md
+src: ./pages/06-a-timeline-of-ai.md
 outline: 6
 ---
 
 ---
-src: ./pages/07-a-timeline-of-ai.md
+src: ./pages/07-turing-test.md
 outline: 7
 ---
 
 ---
-src: ./pages/08-turing-test.md
+src: ./pages/08-perceptron.md
 outline: 8
 ---
 
 ---
-src: ./pages/09-perceptron.md
+src: ./pages/09-deep-blue.md
 outline: 9
 ---
 
 ---
-src: ./pages/10-rule-based-ai-two-winters.md
+src: ./pages/10-the-ai-boom.md
 outline: 10
 ---
 
@@ -63,142 +63,142 @@ outline: 12
 ---
 
 ---
-src: ./pages/13-the-ai-boom.md
+src: ./pages/13-reinforcement-learning-alphago.md
 outline: 13
 ---
 
 ---
-src: ./pages/14-reinforcement-learning-alphago.md
+src: ./pages/14-vocabulary.md
 outline: 14
 ---
 
 ---
-src: ./pages/15-recurrent-networks-forget.md
+src: ./pages/15-how-ai-reads-text.md
 outline: 15
 ---
 
 ---
-src: ./pages/16-transformer-attention.md
+src: ./pages/16-recurrent-networks-forget.md
 outline: 16
 ---
 
 ---
-src: ./pages/17-llm-architecture.md
+src: ./pages/17-transformer-attention.md
 outline: 17
 ---
 
 ---
-src: ./pages/18-training-llms.md
+src: ./pages/18-llm-architecture.md
 outline: 18
 ---
 
 ---
-src: ./pages/19-calling-an-llm.md
+src: ./pages/19-training-llms.md
 outline: 19
 ---
 
 ---
-src: ./pages/20-specialised-models.md
+src: ./pages/20-the-new-kid-on-the-block.md
 outline: 20
 ---
 
 ---
-src: ./pages/21-the-new-kid-on-the-block.md
+src: ./pages/21-slide.md
 outline: 21
 ---
 
 ---
-src: ./pages/22-from-llm-to-chatbot.md
+src: ./pages/22-calling-an-llm.md
 outline: 22
 ---
 
 ---
-src: ./pages/23-components-of-a-chatbot.md
+src: ./pages/23-from-llm-to-chatbot.md
 outline: 23
 ---
 
 ---
-src: ./pages/24-ai-gets-embraced.md
+src: ./pages/24-components-of-a-chatbot.md
 outline: 24
 ---
 
 ---
-src: ./pages/25-slide.md
+src: ./pages/25-accessing-the-outside-world.md
 outline: 25
 ---
 
 ---
-src: ./pages/26-vocabulary.md
+src: ./pages/26-harness-and-agent.md
 outline: 26
 ---
 
 ---
-src: ./pages/27-choosing-a-model.md
+src: ./pages/27-agentic-flow.md
 outline: 27
 ---
 
 ---
-src: ./pages/28-accessing-models-and-costs.md
+src: ./pages/28-tool-types.md
 outline: 28
 ---
 
 ---
-src: ./pages/29-vocabulary.md
+src: ./pages/29-reasoning-models.md
 outline: 29
 ---
 
 ---
-src: ./pages/30-accessing-the-outside-world.md
+src: ./pages/30-mcp.md
 outline: 30
 ---
 
 ---
-src: ./pages/31-harness-and-agent.md
+src: ./pages/31-workflows-and-agents.md
 outline: 31
 ---
 
 ---
-src: ./pages/32-agentic-flow.md
+src: ./pages/32-context-engineering.md
 outline: 32
 ---
 
 ---
-src: ./pages/33-tool-types.md
+src: ./pages/33-turing-test-today.md
 outline: 33
 ---
 
 ---
-src: ./pages/34-reasoning-models.md
+src: ./pages/34-ai-task-length-doubles-about-every.md
 outline: 34
 ---
 
 ---
-src: ./pages/35-mcp.md
+src: ./pages/35-harnesses-differ-in-how-much.md
 outline: 35
 ---
 
 ---
-src: ./pages/36-ai-task-length-doubles-about-every.md
+src: ./pages/36-ai-gets-embraced.md
 outline: 36
 ---
 
 ---
-src: ./pages/37-context-engineering.md
+src: ./pages/37-an-agent-improves-through-tests.md
 outline: 37
 ---
 
 ---
-src: ./pages/38-workflows-and-agents.md
+src: ./pages/38-specialised-models.md
 outline: 38
 ---
 
 ---
-src: ./pages/39-harnesses-differ-in-how-much.md
+src: ./pages/39-choosing-a-model.md
 outline: 39
 ---
 
 ---
-src: ./pages/40-an-agent-improves-through-tests.md
+src: ./pages/40-accessing-models-and-costs.md
 outline: 40
 ---
 
