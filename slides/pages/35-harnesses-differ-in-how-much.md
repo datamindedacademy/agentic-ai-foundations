@@ -7,7 +7,6 @@ timeline: agents
 
 # Harnesses differ in how much of the stack they provide
 
-<div class="tbc"><span class="i-ph-warning-bold"></span> To be checked</div>
 
 <div class="mx mt-1">
 <div class="mrow gh"><div></div><div class="g g2" style="grid-column: 2 / span 2">Core</div><div class="g g1" style="grid-column: 4 / span 2">Context management</div><div class="g g3" style="grid-column: 6 / span 3">Interfaces</div><div class="g g0" style="grid-column: 9">User</div></div>
@@ -30,7 +29,6 @@ timeline: agents
 </div>
 
 <style>
-.tbc { position: absolute; top: -1.3rem; right: 3.5rem; display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.1rem 0.7rem; border-radius: 999px; border: 1.5px dashed var(--dm-purple); color: var(--dm-purple); font-size: 0.62rem; font-weight: 700; background: #fff; }
 </style>
 
 <style>

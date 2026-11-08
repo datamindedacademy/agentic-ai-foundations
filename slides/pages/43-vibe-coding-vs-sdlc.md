@@ -1,7 +1,6 @@
 ---
 tag: Agentic software delivery
-outline: 45
-source: '<a href="https://martinfowler.com/articles/harness-engineering.html">Birgitta Böckeler: Harness engineering for coding agent users</a> (martinfowler.com). Meme: <a href="https://programmerhumor.io/ai-memes/how-to-be-a-vibe-coder-g2lw">programmerhumor.io</a>'
+outline: 43
 ---
 
 
@@ -37,4 +36,5 @@ After integration the pipeline gives feedback again. The arrow in the picture sh
 The human steers by improving the harness. When a mistake keeps coming back, we improve a guide or a sensor so it becomes less likely. The harness does not remove the human. It directs human attention to where it matters most.
 The article names three things a harness regulates: maintainability, which is the easiest to cover with computational sensors, architecture fitness, and behaviour, which is the hardest and still unresolved. Codebases with strong types and clear module boundaries are easier to harness.
 This links back to the earlier slides: AGENTS.md and skills are guides, and the harness landscape slide shows how much of this each product gives out of the box.
+References: Birgitta Böckeler: Harness engineering for coding agent users (https://martinfowler.com/articles/harness-engineering.html) (martinfowler.com). Meme: programmerhumor.io (https://programmerhumor.io/ai-memes/how-to-be-a-vibe-coder-g2lw)
 -->

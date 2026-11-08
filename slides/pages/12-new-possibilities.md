@@ -2,7 +2,6 @@
 tag: History
 outline: 12
 timeline: boom
-source: 'Schema after <a href="https://www.slideshare.net/slideshow/machine-learning-introduction-to-convolutional-neural-networks/80181738">Machine learning: introduction to convolutional neural networks</a>. Images: cat (Alvesgaspar, CC BY-SA 3.0), dog (CC BY-SA 3.0), Wikimedia Commons'
 ---
 
 
@@ -33,4 +32,5 @@ To a computer a photo is a grid of numbers. This cat photo is 674 × 900 pixels,
 A rule would have to say something like "if pixel (180, 300) is darker than 50 and pixel (186, 306) is brighter than 90, it's a cat". Move the cat ten pixels, change the light, the angle or the breed, and every pixel changes. Nobody can write these rules.
 Machine learning learns them instead. A convolutional neural network (CNN) looks at small patches of pixels. The first layers learn to detect edges, the next layers combine them into shapes such as ears, eyes and whiskers. Pooling shrinks the picture while keeping what matters. A final neural network turns those features into a probability per class: for example 92% cat, 8% dog.
 It learns all of this from thousands of labelled photos. Nobody tells it what an ear looks like. The same approach works for speech, handwriting and translation.
+References: Schema after Machine learning: introduction to convolutional neural networks (https://www.slideshare.net/slideshow/machine-learning-introduction-to-convolutional-neural-networks/80181738). Images: cat (Alvesgaspar, CC BY-SA 3.0), dog (CC BY-SA 3.0), Wikimedia Commons
 -->

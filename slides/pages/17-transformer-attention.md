@@ -2,12 +2,11 @@
 tag: Timeline
 outline: 17
 timeline: transformer
-source: '<a href="https://en.wikipedia.org/wiki/Attention_Is_All_You_Need">Attention Is All You Need</a> (Wikipedia). <a href="https://arxiv.org/abs/1706.03762">Vaswani et al. (2017)</a>'
+source: '<a href="https://en.wikipedia.org/wiki/Attention_Is_All_You_Need">Attention Is All You Need</a> (Wikipedia)'
 ---
 
 # The transformer lets every word look at every other word
 
-<div class="tbc"><span class="i-ph-warning-bold"></span> To be checked</div>
 
 <div class="lstm-row">
 <div class="lc out" style="grid-column:1;grid-row:1"><span>cat</span></div>
@@ -52,7 +51,6 @@ source: '<a href="https://en.wikipedia.org/wiki/Attention_Is_All_You_Need">Atten
 .lc.tblock [class^="i-ph"] { font-size: 1.7rem; color: var(--dm-purple); }
 .arcs17 { width: 43rem; height: 4rem; margin-top: 0.1rem; overflow: visible; }
 .dm-purple-t { color: var(--dm-purple); font-weight: 700; font-size: 0.75rem; }
-.tbc { position: absolute; top: -1.3rem; right: 3.5rem; display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.1rem 0.7rem; border-radius: 999px; border: 1.5px dashed var(--dm-purple); color: var(--dm-purple); font-size: 0.62rem; font-weight: 700; background: #fff; }
 </style>
 
 <style>
@@ -72,4 +70,5 @@ It also answers problem 2: all words are processed at the same time, so training
 More GPUs and more data now simply give a better model. That is the door to scaling.
 The "T" in GPT stands for transformer. Every major LLM today is built on it, and the paper has over 250,000 citations. The next slide opens the box of such an LLM.
 Full architecture diagram: https://commons.wikimedia.org/wiki/File:The-Transformer-model-architecture.png (Yuening Jia, CC BY-SA 3.0), file kept as img/transformer-architecture.png.
+References: Attention Is All You Need (https://en.wikipedia.org/wiki/Attention_Is_All_You_Need) (Wikipedia). Vaswani et al. (2017) (https://arxiv.org/abs/1706.03762)
 -->

@@ -112,5 +112,12 @@
 .dm-compare-sm th, .dm-compare-sm td { padding: 0.3rem 0.6rem; }
 .dm-compare-sm td:first-child { width: 6rem; }
 
+/* Intermezzo vocabulary tables: same look on every intermezzo slide */
+.vocab-table table { font-size: 0.68rem; width: 100%; }
+.vocab-table td:first-child { width: 10rem; white-space: nowrap; }
+.vocab-table td, .vocab-table th { padding-top: 0.2rem; padding-bottom: 0.2rem; }
+.vocab-table .dot { display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 50%; margin-right: 0.4rem; vertical-align: -0.05rem; }
+.vocab-table .sub { padding-left: 1.1rem; font-weight: 600; }
+
 /* "To be checked" pill: pinned above the page number so it never collides with the timeline strip or the title */
 .slidev-layout .tbc { position: fixed !important; top: auto !important; bottom: 0.7rem !important; right: 8.5rem !important; z-index: 5; }

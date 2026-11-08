@@ -2,7 +2,7 @@
 tag: Timeline
 outline: 15
 timeline: boom
-source: '<a href="https://aclanthology.org/N13-1090.pdf">Mikolov et al. (2013)</a>, word2vec. Tokenizer to try: <a href="https://platform.openai.com/tokenizer">OpenAI Tokenizer</a>'
+source: 'Tokenizer to try: <a href="https://platform.openai.com/tokenizer">OpenAI Tokenizer</a>'
 ---
 
 # How AI reads text: from words to numbers
@@ -72,4 +72,5 @@ Step 2, embeddings: each token ID is looked up in a table and replaced by a vect
 Step 3, meaning becomes position: the numbers are chosen so that tokens with a similar meaning get similar vectors. Picture the vectors as points on a map: "teaches", "explains" and "trains" sit close together, "AI" and "machine learning" sit in another corner, and "banana" is far from all of them. The map is a conceptual 2D sketch.
 Where do the numbers come from? From training. word2vec, from Google in 2013 (Mikolov and colleagues), learns them by reading lots of text: words used in similar contexts get similar numbers. The famous example: take the numbers of "king", subtract those of "man" and add those of "woman", and the closest word is "queen". Meaning becomes something a computer can calculate with.
 These embeddings are the input of every model that follows: the RNN on the next slide, the transformer and today's LLMs.
+References: Mikolov et al. (2013) (https://aclanthology.org/N13-1090.pdf), word2vec. Tokenizer to try: OpenAI Tokenizer (https://platform.openai.com/tokenizer)
 -->

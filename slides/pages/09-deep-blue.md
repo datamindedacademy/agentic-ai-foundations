@@ -2,7 +2,7 @@
 tag: Timeline
 outline: 9
 timeline: deepblue
-source: '<a href="https://www.ibm.com/history/deep-blue">IBM: Deep Blue</a>, <a href="https://en.wikipedia.org/wiki/Deep_Blue_(chess_computer)">Deep Blue</a> (Wikipedia). Images: Kasparov vs Deep Blue (<a href="https://www.britannica.com/topic/Deep-Blue">Britannica</a>), Deep Blue (James the photographer, CC BY 2.0)'
+source: 'Images: Kasparov vs Deep Blue (<a href="https://www.britannica.com/topic/Deep-Blue">Britannica</a>)'
 ---
 
 # Deep Blue beat Kasparov with search and hand-written rules
@@ -34,4 +34,5 @@ Second, rules written by people. To judge a position it used an evaluation funct
 Third, special hardware: 30 processors and 480 custom chess chips in an IBM supercomputer, built for this one job.
 It did not learn the game: every rule came from people. It could only play chess. This is symbolic AI at its peak, and the limit is clear: the world has too many cases to write a rule for each one.
 VERIFY: the figures on search depth, the number of features, the processors and chess chips, and the match scores against the IBM history page.
+References: IBM: Deep Blue (https://www.ibm.com/history/deep-blue), Deep Blue (https://en.wikipedia.org/wiki/Deep_Blue_(chess_computer)) (Wikipedia). Images: Kasparov vs Deep Blue (Britannica (https://www.britannica.com/topic/Deep-Blue)), Deep Blue (James the photographer, CC BY 2.0)
 -->

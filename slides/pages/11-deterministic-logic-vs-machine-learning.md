@@ -2,7 +2,7 @@
 tag: History
 outline: 11
 timeline: boom
-source: '<a href="https://www.kaggle.com/c/titanic">Kaggle: Titanic</a>. Diagrams after <a href="https://www.geeksforgeeks.org/machine-learning/traditional-programming-vs-machine-learning/">GeeksforGeeks</a>'
+source: '<a href="https://www.kaggle.com/c/titanic">Kaggle: Titanic</a>'
 ---
 
 
@@ -100,4 +100,5 @@ Machine learning flips this: give the algorithm the data and the answers (who su
 When the data changes, retrain the model instead of rewriting the rules.
 The trade-off: a model is probabilistic. It is right most of the time, never all of the time, and it is harder to explain why it made a decision.
 The schematics are redrawn in the deck's own style after GeeksforGeeks (Traditional Programming vs Machine Learning).
+References: Kaggle: Titanic (https://www.kaggle.com/c/titanic). Diagrams after GeeksforGeeks (https://www.geeksforgeeks.org/machine-learning/traditional-programming-vs-machine-learning/)
 -->

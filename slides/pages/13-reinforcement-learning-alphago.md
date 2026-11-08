@@ -2,12 +2,10 @@
 tag: Timeline
 outline: 13
 timeline: boom
-source: 'Silver et al., <a href="https://www.nature.com/articles/nature16961">Mastering the game of Go</a> (Nature, 2016); <a href="https://www.youtube.com/watch?v=WXuK6gekU1Y">AlphaGo, the movie</a> (DeepMind). Photo: DeepMind, via <a href="https://www.popularmechanics.com/technology/a19844/googles-alphago-ai-wins-first-round-against-go-champion/">Popular Mechanics</a>'
 ---
 
 # AlphaGo taught itself Go and beat the world champion
 
-<div class="tbc"><span class="i-ph-warning-bold"></span> To be checked</div>
 
 <div class="grid grid-cols-2 gap-8 mt-3 items-center">
 <div>
@@ -35,7 +33,6 @@ source: 'Silver et al., <a href="https://www.nature.com/articles/nature16961">Ma
 </div>
 
 <style>
-.tbc { position: absolute; top: -1.3rem; right: 3.5rem; display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.1rem 0.7rem; border-radius: 999px; border: 1.5px dashed var(--dm-purple); color: var(--dm-purple); font-size: 0.62rem; font-weight: 700; background: #fff; }
 .rl { position: relative; width: 24rem; height: 13.4rem; margin: 0 auto; }
 .rl-svg { position: absolute; inset: 0; width: 24rem; height: 13.4rem; }
 .rl-loop { position: absolute; inset: 0; }
@@ -54,4 +51,5 @@ DeepMind's AlphaGo first learned from human games, then played millions of games
 Why it matters here: reinforcement learning returns twice in this story. ChatGPT is tuned with human feedback (RLHF), and reasoning models learn to think with RL on problems that have a checkable answer.
 TODO: The group will share links on reinforcement learning and AlphaGo.
 VERIFY: the claim about atoms in the universe (about 10^170 positions against about 10^80 atoms).
+References: Silver et al., Mastering the game of Go (https://www.nature.com/articles/nature16961) (Nature, 2016); AlphaGo, the movie (https://www.youtube.com/watch?v=WXuK6gekU1Y) (DeepMind). Photo: DeepMind, via Popular Mechanics (https://www.popularmechanics.com/technology/a19844/googles-alphago-ai-wins-first-round-against-go-champion/)
 -->

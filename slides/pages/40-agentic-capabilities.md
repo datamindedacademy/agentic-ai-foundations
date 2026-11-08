@@ -1,6 +1,6 @@
 ---
 layout: section
-outline: 42
+outline: 40
 ---
 
 

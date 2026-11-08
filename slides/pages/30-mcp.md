@@ -2,12 +2,10 @@
 tag: Timeline
 outline: 30
 timeline: mcp
-source: '<a href="https://modelcontextprotocol.io/docs/getting-started/intro">What is the Model Context Protocol?</a>, <a href="https://modelcontextprotocol.io/docs/learn/architecture">Architecture overview</a>, <a href="https://docs.databricks.com/aws/en/generative-ai/mcp/">Databricks: MCP</a>'
 ---
 
 # MCP lets a vendor build the interface once for every agent
 
-<div class="tbc"><span class="i-ph-warning-bold"></span> To be checked</div>
 
 <div class="grid grid-cols-2 gap-4 mt-2">
 <div v-click="1" class="pn">
@@ -32,7 +30,6 @@ source: '<a href="https://modelcontextprotocol.io/docs/getting-started/intro">Wh
 .chip { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.3rem 0.8rem; border-radius: 999px; background: #fff; border: 1px solid var(--dm-card-border); font-weight: 700; font-size: 0.72rem; color: var(--dm-navy); }
 .chip img { width: 1.1rem; height: 1.1rem; }
 .foot { text-align: center; font-size: 0.72rem; margin-top: 0.9rem; }
-.tbc { position: absolute; top: -0.3rem; right: 0; display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.1rem 0.7rem; border-radius: 999px; border: 1.5px dashed var(--dm-purple); color: var(--dm-purple); font-size: 0.62rem; font-weight: 700; background: #fff; }
 </style>
 
 <!--
@@ -42,4 +39,5 @@ The Model Context Protocol (MCP) is the open standard for that. Anthropic introd
 Example: GitHub, Atlassian, Notion, Databricks and Snowflake run MCP servers for their own platforms. When Databricks changes its platform, Databricks updates the server and every agent benefits. The agent only sees tools with a name, a description and an input schema, as on the tools slides.
 Caveat: every connected tool costs tokens in the context, and MCP tools run with the access of the connected user. Connect few, trusted servers.
 VERIFY: the list of companies with an official remote MCP server.
+References: What is the Model Context Protocol? (https://modelcontextprotocol.io/docs/getting-started/intro), Architecture overview (https://modelcontextprotocol.io/docs/learn/architecture), Databricks: MCP (https://docs.databricks.com/aws/en/generative-ai/mcp/)
 -->

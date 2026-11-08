@@ -2,7 +2,6 @@
 tag: Timeline
 outline: 16
 timeline: boom
-source: '<a href="https://aclanthology.org/N13-1090.pdf">Mikolov et al. (2013)</a>. <a href="https://arxiv.org/abs/1409.0473">Bahdanau, Cho, Bengio (2014)</a>. LSTM idea after <a href="http://colah.github.io/posts/2015-08-Understanding-LSTMs/">Christopher Olah</a>'
 ---
 
 # RNNs read word by word, so they forget and train slowly
@@ -80,4 +79,5 @@ Before 2017 the standard tool is the recurrent neural network (RNN), usually in 
 Problem 1, it forgets. The bars show how much of the word "cat" is still in the memory at each later word: full when the network reads "cat", a bit less after every word, almost nothing at "sofa". The memory is one fixed-size list of numbers that is overwritten at every step, and even the gates of an LSTM only slow that down. The longer the sentence, the worse it gets.
 Problem 2, it is slow. Step 5 needs the memory of step 4, so the steps cannot run at the same time. This sentence is 6 steps one after the other, a real text thousands, and GPUs, built to do thousands of things at once, sit idle.
 2014: Bahdanau and colleagues add attention: when producing a word, the model looks back at all input words and weighs them. It helps with forgetting, but the network still reads word by word.
+References: Mikolov et al. (2013) (https://aclanthology.org/N13-1090.pdf). Bahdanau, Cho, Bengio (2014) (https://arxiv.org/abs/1409.0473). LSTM idea after Christopher Olah (http://colah.github.io/posts/2015-08-Understanding-LSTMs/)
 -->

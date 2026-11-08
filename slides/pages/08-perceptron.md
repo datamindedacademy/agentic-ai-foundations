@@ -2,7 +2,7 @@
 tag: Timeline
 outline: 8
 timeline: perceptron
-source: 'Rosenblatt, <a href="https://psycnet.apa.org/record/1959-09865-001">The perceptron</a> (1958); <a href="https://en.wikipedia.org/wiki/Perceptron">Perceptron</a> (Wikipedia)'
+source: '<a href="https://en.wikipedia.org/wiki/Perceptron">Perceptron</a> (Wikipedia)'
 ---
 
 # The perceptron learned from examples back in 1958
@@ -52,4 +52,5 @@ The learning rule is the new part. Show an example. If the answer is wrong, nudg
 The press promised a machine that would walk, talk and reproduce itself. In 1969 Minsky and Papert showed that a single perceptron cannot learn something as simple as XOR, and neural networks fell out of fashion.
 Networks with several layers fix that limit, but they need far more compute and data than existed. The idea waited until 2012 for both: AlexNet, a deep network trained on gaming GPUs, won the ImageNet image competition. 54 years between idea and impact is a pattern we will see again on this timeline.
 VERIFY: the 400 photocells and the 54 years (1958 to 2012).
+References: Rosenblatt, The perceptron (https://psycnet.apa.org/record/1959-09865-001) (1958); Perceptron (https://en.wikipedia.org/wiki/Perceptron) (Wikipedia)
 -->

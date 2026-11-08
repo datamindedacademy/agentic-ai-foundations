@@ -1,7 +1,6 @@
 ---
 tag: Dataminded examples
 outline: 5
-source: 'Dataminded AI Academy repository: <code>outline.md</code>, <code>.claude/skills/academy-slides</code>. Logos: <a href="https://sli.dev">Slidev</a>, <a href="https://simpleicons.org">Simple Icons</a>'
 ---
 
 
@@ -50,4 +49,5 @@ Step 2, Claude Code builds the slides. The project skill academy-slides is the w
 Step 3, the review loop. A Python script checks that every outline section appears as one slide, in the same order and with the same title. Playwright takes screenshots of the rendered slides, so we see text that runs into the source line or a layout that breaks. We review slide by slide and give feedback in chat, for example make the title one line, put the cards under each other or swap two columns.
 What this shows: the agent does the repeatable work, a script checks it, and a person reviews it. Nothing here replaces the review. Facts such as the harness landscape on the later slides still carry a verify marker until we have checked them. The deck carries a disclaimer that AI helped to create it.
 The mosaic shows 36 of the slides.
+References: Dataminded AI Academy repository: outline.md, .claude/skills/academy-slides. Logos: Slidev (https://sli.dev), Simple Icons (https://simpleicons.org)
 -->

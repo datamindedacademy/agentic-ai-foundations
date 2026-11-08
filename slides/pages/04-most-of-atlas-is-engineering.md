@@ -1,11 +1,12 @@
 ---
 tag: Dataminded examples
 outline: 4
-source: 'Atlas case study, Dataminded (internal deck): requirements, architecture and feedback slides'
 ---
 
 
 # Most of Atlas is engineering and user feedback
+
+<div class="tbc"><span class="i-ph-warning-bold"></span> To be checked</div>
 
 <div v-click="1" class="req">
 <div class="pill"><span class="i-ph-magnifying-glass-bold ico"></span><div><b>Users</b> easily find relevant information</div></div>
@@ -54,6 +55,7 @@ source: 'Atlas case study, Dataminded (internal deck): requirements, architectur
 </div>
 
 <style>
+.tbc { position: absolute; top: -1.3rem; right: 3.5rem; display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.1rem 0.7rem; border-radius: 999px; border: 1.5px dashed var(--dm-purple); color: var(--dm-purple); font-size: 0.62rem; font-weight: 700; background: #fff; }
 .req { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 0.8rem; }
 .pill { display: flex; align-items: center; gap: 0.7rem; background: var(--dm-card); border: 1px solid var(--dm-card-border); border-radius: 12px; padding: 0.5rem 0.9rem; font-size: 0.72rem; line-height: 1.3; color: var(--dm-navy); }
 .pill .ico { flex: none; width: 2rem; height: 2rem; padding: 0.4rem; box-sizing: border-box; border-radius: 999px; background: var(--dm-purple); color: #fff; }
@@ -77,4 +79,5 @@ The solution looks simple on paper. A researcher asks a question in Microsoft Te
 The agent is the purple box, one box in the picture. Here we use the word loosely: the purple box is the LLM with its instructions and skills. Later we split the agent into the LLM and the harness around it. Everything around it is engineering: making the system scalable, secure, connected to the data platform, observable and reachable from Microsoft clients. The team's own summary: GenAI is 80% engineering.
 The second half of the work is users. Two test sessions shaped the product. In January the first session ended with "This is worse than it was in the PoC". We added HR data and improved retrieval and the agent. In March a user said "I'm pleasantly surprised". A plan for testing and a structured way to collect feedback matter as much as the model.
 VERIFY: that we may show the architecture in a training. The diagram is simplified from the full architecture slide.
+References: Atlas case study, Dataminded (internal deck): requirements, architecture and feedback slides
 -->

@@ -1,7 +1,6 @@
 ---
 tag: Dataminded examples
 outline: 3
-source: 'Dataminded Slack and Knowledge Hub (internal): External Content page'
 ---
 
 
@@ -42,4 +41,5 @@ The agent turns this stream into a curated library. It reads the channel for sha
 This is a good job for an agent. The work is reading and judging: what is this, who is it for, which two sentences matter. It repeats for every post, and a mistake is cheap to fix, because a card can be edited or removed. The same profile appeared on the business process slides.
 The building blocks are the ones in this module: tools to read Slack and fetch pages, instructions on what a good summary and a good set of tags look like, and a person who can correct a card.
 VERIFY: how the agent runs (schedule, tools, who reviews) and which types and tags it assigns. The screenshots show internal content and colleagues by name.
+References: Dataminded Slack and Knowledge Hub (internal): External Content page
 -->

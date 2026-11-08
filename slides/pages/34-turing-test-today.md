@@ -1,13 +1,12 @@
 ---
 tag: Timeline
-outline: 33
+outline: 34
 timeline: turing2
 source: 'Jones and Bergen, <a href="https://arxiv.org/abs/2503.23674">Large Language Models Pass the Turing Test</a> (2025). Diagram: Juan Alberto Sánchez Margallo (CC BY 2.5). Portrait: Elliott &amp; Fry (public domain)'
 ---
 
 # 75 years later, LLMs pass the Turing test
 
-<div class="tbc"><span class="i-ph-warning-bold"></span> To be checked</div>
 
 <div class="grid gap-6 mt-2 items-start" style="grid-template-columns: 1fr 14rem">
 <div>
@@ -40,7 +39,6 @@ source: 'Jones and Bergen, <a href="https://arxiv.org/abs/2503.23674">Large Lang
 .tt-val { text-align: right; }
 .tt-half { position: absolute; top: -0.2rem; bottom: 0; left: calc(12rem + 0.8rem + (100% - 12rem - 3rem - 1.6rem) * 0.5); border-left: 2px dashed var(--dm-navy); z-index: 2; pointer-events: none; }
 .tt-half span { position: absolute; top: -1rem; left: 0.3rem; font-size: 0.6rem; white-space: nowrap; color: var(--dm-navy); font-weight: 700; }
-.tbc { position: absolute; top: -1.3rem; right: 3.5rem; display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.1rem 0.7rem; border-radius: 999px; border: 1.5px dashed var(--dm-purple); color: var(--dm-purple); font-size: 0.62rem; font-weight: 700; background: #fff; }
 </style>
 
 <!--

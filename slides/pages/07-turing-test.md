@@ -2,12 +2,11 @@
 tag: Timeline
 outline: 7
 timeline: turing
-source: 'Turing, <a href="https://academic.oup.com/mind/article/LIX/236/433/986238">Computing Machinery and Intelligence</a> (Mind, 1950); <a href="https://en.wikipedia.org/wiki/Turing_test">Turing test</a> (Wikipedia): diagram by Juan Alberto Sánchez Margallo (CC BY 2.5), portrait by Elliott &amp; Fry (public domain)'
+source: '<a href="https://en.wikipedia.org/wiki/Turing_test">Turing test</a> (Wikipedia): diagram by Juan Alberto Sánchez Margallo (CC BY 2.5), portrait by Elliott &amp; Fry (public domain)'
 ---
 
 # Turing asked whether a machine can pass as a human
 
-<div class="tbc"><span class="i-ph-warning-bold"></span> To be checked</div>
 
 <div class="grid grid-cols-12 gap-5 mt-3 items-center">
 <div class="col-span-5 flex flex-col items-center gap-1">
@@ -28,7 +27,6 @@ source: 'Turing, <a href="https://academic.oup.com/mind/article/LIX/236/433/9862
 <div v-click="2" class="mt-3 p-3 rounded-xl text-center text-base font-bold" style="background: var(--dm-navy); color: #fff">If the interrogator cannot tell which is the machine, the machine passes.</div>
 
 <style>
-.tbc { position: absolute; top: -1.3rem; right: 3.5rem; display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.1rem 0.7rem; border-radius: 999px; border: 1.5px dashed var(--dm-purple); color: var(--dm-purple); font-size: 0.62rem; font-weight: 700; background: #fff; }
 </style>
 
 <!--
@@ -38,4 +36,5 @@ Turing's own example question: "Please write me a sonnet on the subject of the F
 The test measures behaviour, not understanding. Keep that in mind when we get to ChatGPT. In 1956 the Dartmouth workshop gives the field its name: artificial intelligence.
 TODO: The group will share resources on the Turing test.
 VERIFY: the sonnet exchange against the paper.
+References: Turing, Computing Machinery and Intelligence (https://academic.oup.com/mind/article/LIX/236/433/986238) (Mind, 1950); Turing test (https://en.wikipedia.org/wiki/Turing_test) (Wikipedia): diagram by Juan Alberto Sánchez Margallo (CC BY 2.5), portrait by Elliott & Fry (public domain)
 -->

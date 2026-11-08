@@ -163,12 +163,12 @@ outline: 32
 ---
 
 ---
-src: ./pages/33-turing-test-today.md
+src: ./pages/33-ai-task-length-doubles-about-every.md
 outline: 33
 ---
 
 ---
-src: ./pages/34-ai-task-length-doubles-about-every.md
+src: ./pages/34-turing-test-today.md
 outline: 34
 ---
 
@@ -178,12 +178,12 @@ outline: 35
 ---
 
 ---
-src: ./pages/36-ai-gets-embraced.md
+src: ./pages/36-accessing-models-and-costs.md
 outline: 36
 ---
 
 ---
-src: ./pages/37-an-agent-improves-through-tests.md
+src: ./pages/37-ai-gets-embraced.md
 outline: 37
 ---
 
@@ -193,61 +193,51 @@ outline: 38
 ---
 
 ---
-src: ./pages/39-choosing-a-model.md
+src: ./pages/39-vocabulary.md
 outline: 39
 ---
 
 ---
-src: ./pages/40-accessing-models-and-costs.md
+src: ./pages/40-agentic-capabilities.md
 outline: 40
 ---
 
 ---
-src: ./pages/41-vocabulary.md
+src: ./pages/41-3-agentic-use-cases.md
 outline: 41
 ---
 
 ---
-src: ./pages/42-agentic-capabilities.md
+src: ./pages/42-coding-agents.md
 outline: 42
 ---
 
 ---
-src: ./pages/43-3-agentic-use-cases.md
+src: ./pages/43-vibe-coding-vs-sdlc.md
 outline: 43
 ---
 
 ---
-src: ./pages/44-coding-agents.md
+src: ./pages/44-talk-to-your-data.md
 outline: 44
 ---
 
 ---
-src: ./pages/45-vibe-coding-vs-sdlc.md
+src: ./pages/45-tables-need-text-to-sql-documents.md
 outline: 45
 ---
 
 ---
-src: ./pages/46-talk-to-your-data.md
+src: ./pages/46-dark-factory.md
 outline: 46
 ---
 
 ---
-src: ./pages/47-tables-need-text-to-sql-documents.md
+src: ./pages/47-vocabulary.md
 outline: 47
 ---
 
 ---
-src: ./pages/48-dark-factory.md
+src: ./pages/48-thank.md
 outline: 48
----
-
----
-src: ./pages/49-vocabulary.md
-outline: 49
----
-
----
-src: ./pages/50-thank.md
-outline: 50
 ---
