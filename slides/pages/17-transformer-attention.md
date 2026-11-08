@@ -9,61 +9,65 @@ source: '<a href="https://en.wikipedia.org/wiki/Attention_Is_All_You_Need">Atten
 
 <div class="tbc"><span class="i-ph-warning-bold"></span> To be checked</div>
 
-<div v-click="1">
-<svg viewBox="0 0 1600 220" preserveAspectRatio="none" class="arcs">
-<path d="M1450.0 220 Q800.0 -190 150.0 220" style="fill: none; stroke: var(--dm-purple); stroke-width: 6; opacity: 1; stroke-linecap: round"/>
-<path d="M1450.0 220 Q950.0 -100.0 450.0 220" style="fill: none; stroke: var(--dm-purple); stroke-width: 2.5; opacity: 0.45; stroke-linecap: round"/>
-<path d="M1450.0 220 Q1050.0 -36.0 650.0 220" style="fill: none; stroke: var(--dm-purple); stroke-width: 2.5; opacity: 0.45; stroke-linecap: round"/>
-<path d="M1450.0 220 Q1300.0 124.0 1150.0 220" style="fill: none; stroke: var(--dm-purple); stroke-width: 2.5; opacity: 0.45; stroke-linecap: round"/>
-<path d="M1450.0 220 Q1400.0 188.0 1350.0 220" style="fill: none; stroke: var(--dm-purple); stroke-width: 2.5; opacity: 0.45; stroke-linecap: round"/>
-<path d="M1450.0 220 Q1500.0 188.0 1550.0 220" style="fill: none; stroke: var(--dm-purple); stroke-width: 2.5; opacity: 0.45; stroke-linecap: round"/>
-</svg>
+<div class="lstm-row">
+<div class="lc out" style="grid-column:1;grid-row:1"><span>cat</span></div>
+<div class="lc arr" style="grid-column:1;grid-row:2"><svg viewBox="0 0 20 24" style="width: 0.8rem; height: 1rem"><g style="fill:none;stroke:#080635;stroke-width:2"><line x1="10" y1="22" x2="10" y2="4"/><path d="M4 10 L10 3 L16 10"/></g></svg></div>
+<div class="lc arr" style="grid-column:1;grid-row:4"><svg viewBox="0 0 20 24" style="width: 0.8rem; height: 1rem"><g style="fill:none;stroke:#080635;stroke-width:2"><line x1="10" y1="22" x2="10" y2="4"/><path d="M4 10 L10 3 L16 10"/></g></svg></div>
+<div class="lc inp" style="grid-column:1;grid-row:5"><span>The</span></div>
+<div class="lc out" style="grid-column:3;grid-row:1"><span>sat</span></div>
+<div class="lc arr" style="grid-column:3;grid-row:2"><svg viewBox="0 0 20 24" style="width: 0.8rem; height: 1rem"><g style="fill:none;stroke:#080635;stroke-width:2"><line x1="10" y1="22" x2="10" y2="4"/><path d="M4 10 L10 3 L16 10"/></g></svg></div>
+<div class="lc arr" style="grid-column:3;grid-row:4"><svg viewBox="0 0 20 24" style="width: 0.8rem; height: 1rem"><g style="fill:none;stroke:#080635;stroke-width:2"><line x1="10" y1="22" x2="10" y2="4"/><path d="M4 10 L10 3 L16 10"/></g></svg></div>
+<div class="lc inp" style="grid-column:3;grid-row:5"><span>cat</span></div>
+<div class="lc out" style="grid-column:5;grid-row:1"><span>on</span></div>
+<div class="lc arr" style="grid-column:5;grid-row:2"><svg viewBox="0 0 20 24" style="width: 0.8rem; height: 1rem"><g style="fill:none;stroke:#080635;stroke-width:2"><line x1="10" y1="22" x2="10" y2="4"/><path d="M4 10 L10 3 L16 10"/></g></svg></div>
+<div class="lc arr" style="grid-column:5;grid-row:4"><svg viewBox="0 0 20 24" style="width: 0.8rem; height: 1rem"><g style="fill:none;stroke:#080635;stroke-width:2"><line x1="10" y1="22" x2="10" y2="4"/><path d="M4 10 L10 3 L16 10"/></g></svg></div>
+<div class="lc inp" style="grid-column:5;grid-row:5"><span>sat</span></div>
+<div class="lc out" style="grid-column:7;grid-row:1"><span>the</span></div>
+<div class="lc arr" style="grid-column:7;grid-row:2"><svg viewBox="0 0 20 24" style="width: 0.8rem; height: 1rem"><g style="fill:none;stroke:#080635;stroke-width:2"><line x1="10" y1="22" x2="10" y2="4"/><path d="M4 10 L10 3 L16 10"/></g></svg></div>
+<div class="lc arr" style="grid-column:7;grid-row:4"><svg viewBox="0 0 20 24" style="width: 0.8rem; height: 1rem"><g style="fill:none;stroke:#080635;stroke-width:2"><line x1="10" y1="22" x2="10" y2="4"/><path d="M4 10 L10 3 L16 10"/></g></svg></div>
+<div class="lc inp" style="grid-column:7;grid-row:5"><span>on</span></div>
+<div class="lc out" style="grid-column:9;grid-row:1"><span>sofa</span></div>
+<div class="lc arr" style="grid-column:9;grid-row:2"><svg viewBox="0 0 20 24" style="width: 0.8rem; height: 1rem"><g style="fill:none;stroke:#080635;stroke-width:2"><line x1="10" y1="22" x2="10" y2="4"/><path d="M4 10 L10 3 L16 10"/></g></svg></div>
+<div class="lc arr" style="grid-column:9;grid-row:4"><svg viewBox="0 0 20 24" style="width: 0.8rem; height: 1rem"><g style="fill:none;stroke:#080635;stroke-width:2"><line x1="10" y1="22" x2="10" y2="4"/><path d="M4 10 L10 3 L16 10"/></g></svg></div>
+<div class="lc inp" style="grid-column:9;grid-row:5"><span>the</span></div>
+<div class="lc out" style="grid-column:11;grid-row:1"><span>.</span></div>
+<div class="lc arr" style="grid-column:11;grid-row:2"><svg viewBox="0 0 20 24" style="width: 0.8rem; height: 1rem"><g style="fill:none;stroke:#080635;stroke-width:2"><line x1="10" y1="22" x2="10" y2="4"/><path d="M4 10 L10 3 L16 10"/></g></svg></div>
+<div class="lc arr" style="grid-column:11;grid-row:4"><svg viewBox="0 0 20 24" style="width: 0.8rem; height: 1rem"><g style="fill:none;stroke:#080635;stroke-width:2"><line x1="10" y1="22" x2="10" y2="4"/><path d="M4 10 L10 3 L16 10"/></g></svg></div>
+<div class="lc inp" style="grid-column:11;grid-row:5"><span>sofa</span></div>
+<div class="lc tblock" style="grid-column: 1 / 12; grid-row: 3"><span class="i-ph-brain-bold"></span></div>
+<svg v-click="1" viewBox="0 0 43 4" class="arcs17" style="grid-column: 1 / 12; grid-row: 6"><path d="M40.5 0 Q25.3 5.56 10.1 0" style="fill:none;stroke:#543EDC;stroke-width:0.3;opacity:1.0;stroke-linecap:round"/><path d="M40.5 0 Q29.1 4.42 17.7 0" style="fill:none;stroke:#543EDC;stroke-width:0.12;opacity:0.5;stroke-linecap:round"/><path d="M40.5 0 Q21.5 6.70 2.5 0" style="fill:none;stroke:#543EDC;stroke-width:0.07;opacity:0.35;stroke-linecap:round"/><path d="M40.5 0 Q32.9 3.28 25.299999999999997 0" style="fill:none;stroke:#543EDC;stroke-width:0.07;opacity:0.35;stroke-linecap:round"/><path d="M40.5 0 Q36.7 2.14 32.9 0" style="fill:none;stroke:#543EDC;stroke-width:0.07;opacity:0.35;stroke-linecap:round"/></svg>
+<div v-click="1" class="lc blbl" style="grid-column: 1 / 12; grid-row: 7"><span class="dm-purple-t">Every word looks at every other word directly: "sofa" pays most attention to "cat"</span></div>
 </div>
-<div class="chips" style="margin-top: -0.1rem">
-<span class="chip">The</span>
-<span class="chip k">keys</span>
-<span class="chip">that</span>
-<span class="chip">the</span>
-<span class="chip">man</span>
-<span class="chip">who</span>
-<span class="chip">visited</span>
-<span class="chip">us</span>
-<span class="chip">last</span>
-<span class="chip">week</span>
-<span class="chip">left</span>
-<span class="chip">on</span>
-<span class="chip">the</span>
-<span class="chip">table</span>
-<span class="chip a">are</span>
-<span class="chip">gone</span>
+
+<div v-click="2" class="grid gap-3 mt-5" style="grid-template-columns: 1fr 1fr">
+<div class="prob"><span class="n i-ph-brain-bold"></span><span><b>It remembers.</b> "sofa" connects straight to "cat", however far apart they are.</span></div>
+<div class="prob"><span class="n i-ph-lightning-bold"></span><span><b>It is fast.</b> All words at once, trained in parallel on GPUs (3.5 days on 8 GPUs).</span></div>
 </div>
-<div v-click="1" class="cap">Every word looks at every other word directly</div>
 
-<div v-click="2" class="grid gap-4 mt-3 items-stretch" style="grid-template-columns: 1fr 1fr 0.7fr">
-<Card title="Remembers" icon="i-ph-brain-bold" class="!h-auto">
-
-"are" connects straight to "keys", however far apart they are.
-</Card>
-<Card title="Fast" icon="i-ph-lightning-bold" class="!h-auto">
-
-All words at once, trained in parallel on GPUs (3.5 days on 8 GPUs).
-</Card>
-<img src="/img/attention.png" class="w-full h-full object-contain rounded-lg bg-white" alt="All words feed one attention block where every word connects to every other word">
-</div>
 
 <style>
-.chips { display: grid; grid-template-columns: repeat(16, 1fr); }
-.chips .chip { margin: 0 2px; padding: 0.3rem 0; text-align: center; border-radius: 8px; background: #fff; border: 1px solid var(--dm-card-border); color: var(--dm-navy); font-size: 0.66rem; font-weight: 600; box-shadow: 0 2px 6px rgba(8, 6, 53, 0.05); }
-.chips .chip.k, .chips .chip.a { background: var(--dm-purple); border-color: var(--dm-purple); color: #fff; }
-.arcs path { vector-effect: non-scaling-stroke; }
-.arcs { display: block; width: 100%; height: 6.4rem; margin-top: 0.3rem; overflow: visible; }
-.cap { margin-top: 0.4rem; text-align: center; font-size: 0.75rem; font-weight: 700; color: var(--dm-purple); }
+.prob { display: flex; gap: 0.6rem; align-items: center; padding: 0.5rem 0.8rem; background: var(--dm-card); border: 1px solid var(--dm-card-border); border-radius: 10px; font-size: 0.68rem; color: var(--dm-navy); }
+.prob .n { flex: none; display: inline-flex; width: 1.4rem; height: 1.4rem; align-items: center; justify-content: center; border-radius: 999px; background: var(--dm-purple); color: #fff; font-size: 0.8rem; }
+.lc.tblock { height: 2.8rem; border: 2px solid var(--dm-purple); border-radius: 12px; background: #f4f3ff; }
+.lc.tblock [class^="i-ph"] { font-size: 1.7rem; color: var(--dm-purple); }
+.arcs17 { width: 43rem; height: 4rem; margin-top: 0.1rem; overflow: visible; }
+.dm-purple-t { color: var(--dm-purple); font-weight: 700; font-size: 0.75rem; }
 .tbc { position: absolute; top: -1.3rem; right: 3.5rem; display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.1rem 0.7rem; border-radius: 999px; border: 1.5px dashed var(--dm-purple); color: var(--dm-purple); font-size: 0.62rem; font-weight: 700; background: #fff; }
+</style>
+
+<style>
+.lstm-row { display: grid; grid-template-columns: 5rem 2.6rem 5rem 2.6rem 5rem 2.6rem 5rem 2.6rem 5rem 2.6rem 5rem; justify-content: center; margin-top: 1.6rem; }
+.lc { display: flex; align-items: center; justify-content: center; }
+.lc.arr { height: 1.1rem; }
+.lc.inp span, .lc.out span { padding: 0.2rem 0; width: 3.4rem; text-align: center; border-radius: 8px; font-size: 0.72rem; font-weight: 600; }
+.lc.inp span { background: #fff; border: 1px solid var(--dm-card-border); color: var(--dm-navy); }
+.lc.out span { background: var(--dm-purple); border: 1px solid var(--dm-purple); color: #fff; }
+.lc.blbl { margin-top: 0.4rem; }
 </style>
 
 <!--
 2017: eight researchers at Google publish "Attention Is All You Need" (12 June 2017). The transformer drops the recurrence completely.
-Self-attention answers problem 1: every word looks at every other word directly, so "are" connects straight to "keys", however far apart they are. Positional encodings keep track of word order.
+Self-attention answers problem 1: every word looks at every other word directly, so "sofa" connects straight to "cat", however far apart they are. In the diagram the arcs show the attention of the last word: "sofa" pays most attention to "cat", a little to "sat" and hardly any to the rest. Positional encodings keep track of word order.
 It also answers problem 2: all words are processed at the same time, so training runs in parallel on GPUs. The big model trained in about 3.5 days on 8 Nvidia P100 GPUs and beat the state of the art in English-German and English-French translation.
 More GPUs and more data now simply give a better model. That is the door to scaling.
 The "T" in GPT stands for transformer. Every major LLM today is built on it, and the paper has over 250,000 citations. The next slide opens the box of such an LLM.

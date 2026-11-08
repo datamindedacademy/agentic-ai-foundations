@@ -5,7 +5,7 @@ timeline: tools
 ---
 
 
-# Accessing the outside world
+# How to become agentic?
 
 <div class="cb mt-1">
 <div v-click class="row"><div><div class="bub user"><img src="/avatars/person-6.png" alt="Sofie"><div><div class="who">Sofie</div>What was net revenue per region last quarter, compared to target?</div></div></div><div class="dir">→</div><div class="code"><div class="ln c">POST /v1/chat/completions</div><div class="ln ">{ "model": "gpt-4.1-mini",</div><div class="ln new">  "tools": [{ "type": "function", "function": { "name": "run_sql", "description": "Run a SQL query on the sales data", "parameters": {…} } }],</div><div class="ln ">  "messages": [</div><div class="ln ">    { "role": "system", "content": "You answer questions about sales data." },</div><div class="ln new">    { "role": "user", "content": "What was net revenue per region last quarter, compared to target?" } ] }</div></div></div>

@@ -10,8 +10,10 @@ source: '<a href="https://www.kaggle.com/c/titanic">Kaggle: Titanic</a>. Diagram
 
 <img src="/img/kaggle-titanic.jpg" class="absolute h-14 rounded shadow" style="top: -1.2rem; right: 0" alt="Kaggle Titanic competition banner">
 
-<div class="grid grid-cols-2 gap-8 mt-1">
-<Card v-click title="Exact logic: a human writes the rules">
+<div class="grid gap-2 -mt-1">
+<Card v-click="1" title="Exact logic: a human writes the rules" class="!h-auto">
+<div class="grid items-center" style="grid-template-columns: 1fr 1fr; gap: 1.2rem">
+<div>
 
 ```python
 if (sex == "female" or age < 12) and pclass in (1, 2):
@@ -19,41 +21,47 @@ if (sex == "female" or age < 12) and pclass in (1, 2):
 ```
 
 Every exception needs a new rule.
-
-<div class="flow">
-<div class="nd d"><span class="i-ph-tray-arrow-down-bold"></span><span>Input</span><small>Data provided to the program</small></div>
-<span class="op">+</span>
-<div class="nd d"><span class="i-ph-list-checks-bold"></span><span>Program</span><small>Rules and logic defined by the programmer</small></div>
-<span class="op">=</span>
-<div class="nd d"><span class="i-ph-tray-arrow-up-bold"></span><span>Output</span><small>Result produced by the program</small></div>
+</div>
+<div v-click="2" class="flow">
+<div class="nd b rel"><span class="i-ph-tray-arrow-down-bold"></span><span>Input</span></div>
+<svg viewBox="0 0 40 16" style="width: 2rem; height: 0.8rem; flex: none"><g style="fill:none;stroke:#080635;stroke-width:2"><line x1="2" y1="8" x2="36" y2="8"/><path d="M29 3 L37 8 L29 13"/></g></svg>
+<div class="nd b rel"><span class="i-ph-list-checks-bold"></span><span>Program</span></div>
+<svg viewBox="0 0 40 16" style="width: 2rem; height: 0.8rem; flex: none"><g style="fill:none;stroke:#080635;stroke-width:2"><line x1="2" y1="8" x2="36" y2="8"/><path d="M29 3 L37 8 L29 13"/></g></svg>
+<div class="nd b rel"><span class="i-ph-tray-arrow-up-bold"></span><span>Output</span></div>
+</div>
 </div>
 </Card>
-<Card v-click title="Machine learning: the algorithm learns from examples">
-
+<Card v-click="3" title="Machine learning: the algorithm learns from examples" class="!h-auto">
+<div class="grid items-center" style="grid-template-columns: 1fr 1fr; gap: 1.2rem">
+<div>
 <table class="dm-mini-table !my-1">
 <tr><th>Class</th><th>Sex</th><th>Age</th><th>Fare</th><th>Survived</th></tr>
 <tr><td>3</td><td>male</td><td>22</td><td>7.25</td><td>no</td></tr>
 <tr><td>1</td><td>female</td><td>38</td><td>71.28</td><td>yes</td></tr>
-<tr><td>3</td><td>female</td><td>26</td><td>7.93</td><td>yes</td></tr>
 </table>
-
+<div v-click="4" class="io11">
+<div class="ins11"><span>female<small>(0 or 1)</small></span><span>age</span><span>fare</span></div>
+<svg viewBox="0 0 40 16" style="width: 1.1rem; height: 0.6rem; flex: none; margin: 0"><g style="fill:none;stroke:#080635;stroke-width:2"><line x1="2" y1="8" x2="36" y2="8"/><path d="M29 3 L37 8 L29 13"/></g></svg>
+<div class="nd b rel mdl11"><span class="i-ph-brain-bold"></span><span>Model</span></div>
+<svg viewBox="0 0 40 16" style="width: 1.1rem; height: 0.6rem; flex: none; margin: 0"><g style="fill:none;stroke:#080635;stroke-width:2"><line x1="2" y1="8" x2="36" y2="8"/><path d="M29 3 L37 8 L29 13"/></g></svg>
+<div class="nd b rel out11"><span>survived</span><small>(0 or 1)</small></div>
+</div>
+</div>
+<div v-click="5" class="mlbox">
 <div class="ml">
 <svg viewBox="0 0 24 10.4" class="ml-svg"><g style="fill:none;stroke:#080635;stroke-width:0.09">
-<line x1="4.8" y1="1.3" x2="6.0" y2="1.3"/><path d="M5.7 1.05 L6.05 1.3 L5.7 1.55"/>
-<line x1="10.9" y1="1.3" x2="12.1" y2="1.3"/><path d="M11.8 1.05 L12.15 1.3 L11.8 1.55"/>
-<line x1="17.0" y1="1.3" x2="18.2" y2="1.3"/><path d="M17.9 1.05 L18.25 1.3 L17.9 1.55"/>
-<line x1="20.7" y1="2.6" x2="20.7" y2="5.1"/><path d="M20.45 4.8 L20.7 5.15 L20.95 4.8"/>
-<line x1="18.3" y1="6.5" x2="10.9" y2="6.5"/><path d="M11.2 6.25 L10.85 6.5 L11.2 6.75"/>
-<line x1="6.1" y1="6.5" x2="4.8" y2="6.5"/><path d="M5.1 6.25 L4.75 6.5 L5.1 6.75"/>
-<path d="M8.5 7.8 L8.5 8.9 Q8.5 9.2 8.8 9.2 L23.0 9.2 Q23.5 9.2 23.5 8.7 L23.5 1.8 Q23.5 1.3 23.1 1.3"/><path d="M8.25 8.1 L8.5 7.75 L8.75 8.1"/>
-</g><text x="16" y="10.2" text-anchor="middle" style="font-size:0.5px;fill:#6b6b85;font-weight:600">if accuracy is less: select another algorithm and train again</text></svg>
-<div class="nd a" style="left: 0rem; top: 0rem"><span class="i-ph-question-bold"></span><span>Problem<br>statement</span></div>
-<div class="nd a" style="left: 6.1rem; top: 0rem"><span class="i-ph-database-bold"></span><span>Data<br>collection</span></div>
-<div class="nd a" style="left: 12.2rem; top: 0rem"><span class="i-ph-funnel-bold"></span><span>Data preprocessing</span></div>
-<div class="nd a" style="left: 18.3rem; top: 0rem"><span class="i-ph-list-magnifying-glass-bold"></span><span>Select<br>algorithm</span></div>
-<div class="nd a" style="left: 18.3rem; top: 5.2rem"><span class="i-ph-brain-bold"></span><span>Training</span></div>
-<div class="nd a" style="left: 6.1rem; top: 5.2rem"><span class="i-ph-check-circle-bold"></span><span>Evaluate</span></div>
-<div class="nd a" style="left: 0rem; top: 5.2rem"><span class="i-ph-flag-checkered-bold"></span><span>Output</span></div>
+<line x1="6.2" y1="2.2" x2="8.8" y2="2.2"/><path d="M8.5 1.95 L8.85 2.2 L8.5 2.45"/>
+<line x1="15.1" y1="2.2" x2="17.7" y2="2.2"/><path d="M17.4 1.95 L17.75 2.2 L17.4 2.45"/>
+<line x1="6.2" y1="8.2" x2="8.8" y2="8.2"/><path d="M8.5 7.95 L8.85 8.2 L8.5 8.45"/>
+<line x1="12" y1="6.5" x2="12" y2="3.9"/><path d="M11.75 4.2 L12 3.85 L12.25 4.2"/>
+</g><text x="12.4" y="5.4" style="font-size:0.5px;fill:#6b6b85;font-weight:600">trained</text></svg>
+<div class="nd b " style="left: 0rem; top: 0.6rem"><span class="i-ph-tray-arrow-down-bold"></span><span>Input</span></div>
+<div class="nd b m" style="left: 8.9rem; top: 0.6rem"><span class="i-ph-brain-bold"></span><span>Model</span></div>
+<div class="nd b " style="left: 17.8rem; top: 0.6rem"><span class="i-ph-tray-arrow-up-bold"></span><span>Output</span></div>
+<div class="nd b " style="left: 0rem; top: 6.6rem"><span class="i-ph-table-bold"></span><span>Data</span></div>
+<div class="nd b " style="left: 8.9rem; top: 6.6rem"><span class="i-ph-gear-six-bold"></span><span>Training</span></div>
+</div>
+</div>
 </div>
 </Card>
 </div>
@@ -61,15 +69,26 @@ Every exception needs a new rule.
 <style>
 .dm-mini-table { font-size: 0.68rem; }
 .dm-mini-table th, .dm-mini-table td { padding: 0.15rem 0.5rem; }
-.flow { display: flex; align-items: center; justify-content: center; gap: 0.5rem; margin-top: 0.8rem; }
+.flow { display: flex; align-items: center; justify-content: center; gap: 0.3rem; margin-top: 0; }
 .op { font-size: 1.3rem; font-weight: 700; color: var(--dm-navy); }
 .nd { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.15rem; border: 2px solid var(--dm-navy); border-radius: 12px; background: #fff; font-size: 0.65rem; font-weight: 700; color: var(--dm-navy); text-align: center; line-height: 1.15; }
 .nd [class^="i-ph"] { font-size: 1.4rem; color: var(--dm-purple); }
 .nd small { font-size: 0.52rem; font-weight: 400; color: var(--dm-muted); padding: 0 0.3rem; }
-.nd.d { width: 6.6rem; height: 6.4rem; }
+.nd.b.rel { position: static; flex: none; width: 5.2rem; }
+.io11 { display: flex; align-items: center; justify-content: flex-start; gap: 0.2rem; margin-top: 0.6rem; height: 4.6rem; }
+.ins11 { display: flex; flex-direction: column; gap: 0.3rem; }
+.ins11 span { padding: 0.15rem 0.6rem; border: 2px solid var(--dm-navy); border-radius: 8px; background: #fff; font-size: 0.62rem; font-weight: 700; color: var(--dm-navy); text-align: center; white-space: nowrap; }
+.ins11 small { display: block; font-size: 0.5rem; font-weight: 400; color: var(--dm-muted); line-height: 1.1; }
+.nd.b.mdl11 { border-color: var(--dm-purple); }
+.nd.b.out11 small { font-size: 0.52rem; font-weight: 400; color: var(--dm-muted); }
+.mlbox { width: 20.4rem; height: 8.9rem; margin-left: 1.7rem; }
+.mlbox .ml { transform: scale(0.85); transform-origin: top left; margin: 0; }
 .ml { position: relative; width: 24rem; height: 10.4rem; margin: 0.8rem auto 0; }
 .ml-svg { position: absolute; inset: 0; width: 24rem; height: 10.4rem; }
 .nd.a { position: absolute; width: 4.8rem; height: 2.6rem; font-size: 0.5rem; gap: 0; border-width: 1.5px; border-radius: 8px; }
+.nd.b { position: absolute; width: 6.2rem; height: 3.2rem; font-size: 0.7rem; }
+.nd.b.m { border-color: var(--dm-purple); }
+.nd.b [class^="i-ph"] { font-size: 1.3rem; }
 .nd.a [class^="i-ph"] { font-size: 1rem; }
 </style>
 

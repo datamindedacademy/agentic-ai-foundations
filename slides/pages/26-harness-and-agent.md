@@ -9,23 +9,23 @@ timeline: tools
 
 <div class="grid mt-1" style="grid-template-columns: 1fr 18rem; gap: 1.2rem; align-items: center">
 <div class="sch s26">
-<div class="nd"><img src="/img/icon-entrypoint.png" style="height: 2.8rem" alt="Entrypoint"><span>Entrypoint</span></div>
-<div class="arr"><div class="lbl">question</div><svg viewBox="0 0 70 30" style="width: 3.4rem; height: 1.5rem"><line x1="3" y1="9" x2="65" y2="9" style="stroke:#1a1a2e;stroke-width:1.6"/><path d="M57 4 L66 9 L57 14" style="fill:none;stroke:#1a1a2e;stroke-width:1.6"/><line x1="5" y1="21" x2="67" y2="21" style="stroke:#1a1a2e;stroke-width:1.6"/><path d="M13 16 L4 21 L13 26" style="fill:none;stroke:#1a1a2e;stroke-width:1.6"/></svg><div class="lbl">answer</div></div>
+<div class="sn"><span class="i-ph-chat-circle-text-bold"></span><span>Entrypoint</span></div>
+<div class="arr"><div class="lbl">question</div><svg viewBox="0 0 70 30" style="width: 3.4rem; height: 1.5rem"><line x1="3" y1="9" x2="65" y2="9" style="stroke:#080635;stroke-width:2"/><path d="M57 4 L66 9 L57 14" style="fill:none;stroke:#080635;stroke-width:2"/><line x1="5" y1="21" x2="67" y2="21" style="stroke:#080635;stroke-width:2"/><path d="M13 16 L4 21 L13 26" style="fill:none;stroke:#080635;stroke-width:2"/></svg><div class="lbl">answer</div></div>
 <div class="grp agent">
 <div v-click="2" class="frame"><div class="grp-lbl">Agent</div></div>
 <div class="flex items-center gap-2">
 <div class="grp harness">
 <div v-click="1" class="frame"><div class="grp-lbl">Harness</div></div>
 <div class="flex flex-col items-center">
-<div class="nd"><img src="/img/icon-tools.png" style="height: 2.2rem" alt="Tools"><span>Tools</span></div>
-<div class="varr"><span class="lbl">result</span><svg viewBox="0 0 30 60" style="width: 1.3rem; height: 1.9rem"><line x1="9" y1="56" x2="9" y2="4" style="stroke:#1a1a2e;stroke-width:1.6"/><path d="M4 12 L9 3 L14 12" style="fill:none;stroke:#1a1a2e;stroke-width:1.6"/><line x1="21" y1="4" x2="21" y2="56" style="stroke:#1a1a2e;stroke-width:1.6"/><path d="M16 48 L21 57 L26 48" style="fill:none;stroke:#1a1a2e;stroke-width:1.6"/></svg><span class="lbl">call</span></div>
-<div class="nd"><img src="/img/icon-orchestration.png" style="height: 3.0rem" alt="Orchestration"><span>Orchestration</span></div>
-<div class="varr"><span class="lbl">store</span><svg viewBox="0 0 30 60" style="width: 1.3rem; height: 1.9rem"><line x1="9" y1="56" x2="9" y2="4" style="stroke:#1a1a2e;stroke-width:1.6"/><path d="M4 12 L9 3 L14 12" style="fill:none;stroke:#1a1a2e;stroke-width:1.6"/><line x1="21" y1="4" x2="21" y2="56" style="stroke:#1a1a2e;stroke-width:1.6"/><path d="M16 48 L21 57 L26 48" style="fill:none;stroke:#1a1a2e;stroke-width:1.6"/></svg><span class="lbl">load</span></div>
-<div class="nd"><img src="/img/icon-memory.png" style="height: 2.5rem" alt="Memory"><span>Memory</span></div>
+<div class="sn"><span class="i-ph-wrench-bold"></span><span>Tools</span></div>
+<div class="varr"><span class="lbl">result</span><svg viewBox="0 0 30 60" style="width: 1.3rem; height: 1.9rem"><line x1="9" y1="56" x2="9" y2="4" style="stroke:#080635;stroke-width:2"/><path d="M4 12 L9 3 L14 12" style="fill:none;stroke:#080635;stroke-width:2"/><line x1="21" y1="4" x2="21" y2="56" style="stroke:#080635;stroke-width:2"/><path d="M16 48 L21 57 L26 48" style="fill:none;stroke:#080635;stroke-width:2"/></svg><span class="lbl">call</span></div>
+<div class="sn"><span class="i-ph-flow-arrow-bold"></span><span>Orchestration</span></div>
+<div class="varr"><span class="lbl">store</span><svg viewBox="0 0 30 60" style="width: 1.3rem; height: 1.9rem"><line x1="9" y1="56" x2="9" y2="4" style="stroke:#080635;stroke-width:2"/><path d="M4 12 L9 3 L14 12" style="fill:none;stroke:#080635;stroke-width:2"/><line x1="21" y1="4" x2="21" y2="56" style="stroke:#080635;stroke-width:2"/><path d="M16 48 L21 57 L26 48" style="fill:none;stroke:#080635;stroke-width:2"/></svg><span class="lbl">load</span></div>
+<div class="sn"><span class="i-ph-database-bold"></span><span>Memory</span></div>
 </div>
 </div>
-<div class="arr"><div class="lbl">context + tools</div><svg viewBox="0 0 70 30" style="width: 3.4rem; height: 1.5rem"><line x1="3" y1="9" x2="65" y2="9" style="stroke:#1a1a2e;stroke-width:1.6"/><path d="M57 4 L66 9 L57 14" style="fill:none;stroke:#1a1a2e;stroke-width:1.6"/><line x1="5" y1="21" x2="67" y2="21" style="stroke:#1a1a2e;stroke-width:1.6"/><path d="M13 16 L4 21 L13 26" style="fill:none;stroke:#1a1a2e;stroke-width:1.6"/></svg><div class="lbl">answer or tool call</div></div>
-<div class="nd"><img src="/img/icon-llm.png" style="height: 2.8rem" alt="LLM"><span>LLM</span></div>
+<div class="arr"><div class="lbl">context + tools</div><svg viewBox="0 0 70 30" style="width: 3.4rem; height: 1.5rem"><line x1="3" y1="9" x2="65" y2="9" style="stroke:#080635;stroke-width:2"/><path d="M57 4 L66 9 L57 14" style="fill:none;stroke:#080635;stroke-width:2"/><line x1="5" y1="21" x2="67" y2="21" style="stroke:#080635;stroke-width:2"/><path d="M13 16 L4 21 L13 26" style="fill:none;stroke:#080635;stroke-width:2"/></svg><div class="lbl">answer or tool call</div></div>
+<div class="sn sm"><span class="i-ph-brain-bold"></span><span>LLM</span></div>
 </div>
 </div>
 </div>
@@ -43,8 +43,9 @@ timeline: tools
 </div>
 
 <style>
-.nd { display: flex; flex-direction: column; align-items: center; gap: 0.2rem; min-width: 5.6rem; padding: 0.4rem 0.6rem 0.3rem; border: 2px solid var(--dm-navy); border-radius: 12px; background: #fff; font-size: 0.62rem; font-weight: 700; color: var(--dm-navy); }
-.nd img { width: auto; }
+.sn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.15rem; min-width: 6rem; height: 3.6rem; padding: 0 0.6rem; border: 2px solid var(--dm-navy); border-radius: 12px; background: #fff; font-size: 0.68rem; font-weight: 700; color: var(--dm-navy); text-align: center; }
+.sn [class^="i-ph"] { font-size: 1.6rem; color: var(--dm-purple); }
+.sn.sm { border-color: var(--dm-purple); }
 .arr { display: flex; flex-direction: column; align-items: center; }
 .varr { display: flex; align-items: center; gap: 0.3rem; }
 .sch .lbl { font-size: 0.52rem; color: var(--dm-muted); text-align: center; line-height: 1.2; }

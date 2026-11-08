@@ -14,7 +14,7 @@ timeline: chatgpt
 <div v-click class="row"><div><div class="bub bot"><img src="/avatars/bot.png" alt="Chatbot"><div><div class="who">Chatbot</div>An orders data product: all webshop orders in one table, refreshed daily and owned by the sales team.</div></div></div><div class="dir response">←</div><div class="code"><div class="ln c">Response</div><div class="ln new">{ "role": "assistant", "content": "An orders data product: all webshop orders in one table, refreshed daily and owned by the sales team.",</div><div class="ln ">  "usage": { "prompt_tokens": 47, "completion_tokens": 23 } }</div></div></div>
 </div>
 
-<div v-click class="app mt-2">
+<div v-click class="app mt-8">
 <div class="node"><img src="/avatars/person-6.png" alt="Sofie"><b>Sofie</b></div>
 <div class="arr">⇄</div>
 <div class="node appn"><span class="i-ph-app-window-bold ico"></span><div><b>The application</b><br><span class="dm-muted">keeps the history, builds the request</span></div></div>

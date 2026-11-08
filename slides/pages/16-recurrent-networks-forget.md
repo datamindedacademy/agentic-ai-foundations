@@ -2,85 +2,82 @@
 tag: Timeline
 outline: 16
 timeline: boom
-source: '<a href="https://aclanthology.org/N13-1090.pdf">Mikolov et al. (2013)</a>. <a href="https://arxiv.org/abs/1409.0473">Bahdanau, Cho, Bengio (2014)</a>. RNN schema after <a href="https://www.researchgate.net/figure/Architecture-of-the-RNN-based-text-classification-models_fig1_359067185">ResearchGate</a>'
+source: '<a href="https://aclanthology.org/N13-1090.pdf">Mikolov et al. (2013)</a>. <a href="https://arxiv.org/abs/1409.0473">Bahdanau, Cho, Bengio (2014)</a>. LSTM idea after <a href="http://colah.github.io/posts/2015-08-Understanding-LSTMs/">Christopher Olah</a>'
 ---
 
 # RNNs read word by word, so they forget and train slowly
 
-<div class="chips mt-3">
-<span class="chip">The</span>
-<span class="chip k">keys</span>
-<span class="chip">that</span>
-<span class="chip">the</span>
-<span class="chip">man</span>
-<span class="chip">who</span>
-<span class="chip">visited</span>
-<span class="chip">us</span>
-<span class="chip">last</span>
-<span class="chip">week</span>
-<span class="chip">left</span>
-<span class="chip">on</span>
-<span class="chip">the</span>
-<span class="chip">table</span>
-<span class="chip a">are</span>
-<span class="chip">gone</span>
+<div class="lstm-row">
+<div class="lc out" style="grid-column:1;grid-row:1"><span>cat</span></div>
+<div class="lc arr" style="grid-column:1;grid-row:2"><svg viewBox="0 0 20 24" style="width: 0.8rem; height: 1rem"><g style="fill:none;stroke:#080635;stroke-width:2"><line x1="10" y1="22" x2="10" y2="4"/><path d="M4 10 L10 3 L16 10"/></g></svg></div>
+<div class="lc cell" style="grid-column:1;grid-row:3"><span class="i-ph-brain-bold"></span></div>
+<div class="lc arr" style="grid-column:1;grid-row:4"><svg viewBox="0 0 20 24" style="width: 0.8rem; height: 1rem"><g style="fill:none;stroke:#080635;stroke-width:2"><line x1="10" y1="22" x2="10" y2="4"/><path d="M4 10 L10 3 L16 10"/></g></svg></div>
+<div class="lc inp" style="grid-column:1;grid-row:5"><span>The</span></div>
+<div class="lc mm" style="grid-column:2;grid-row:3"><svg viewBox="0 0 40 16" style="width: 2rem; height: 0.9rem"><g style="fill:none;stroke:#080635;stroke-width:2"><line x1="2" y1="8" x2="36" y2="8"/><path d="M29 3 L37 8 L29 13"/></g></svg></div>
+<div class="lc out" style="grid-column:3;grid-row:1"><span>sat</span></div>
+<div class="lc arr" style="grid-column:3;grid-row:2"><svg viewBox="0 0 20 24" style="width: 0.8rem; height: 1rem"><g style="fill:none;stroke:#080635;stroke-width:2"><line x1="10" y1="22" x2="10" y2="4"/><path d="M4 10 L10 3 L16 10"/></g></svg></div>
+<div class="lc cell" style="grid-column:3;grid-row:3"><span class="i-ph-brain-bold"></span></div>
+<div class="lc arr" style="grid-column:3;grid-row:4"><svg viewBox="0 0 20 24" style="width: 0.8rem; height: 1rem"><g style="fill:none;stroke:#080635;stroke-width:2"><line x1="10" y1="22" x2="10" y2="4"/><path d="M4 10 L10 3 L16 10"/></g></svg></div>
+<div class="lc inp" style="grid-column:3;grid-row:5"><span>cat</span></div>
+<div class="lc mm" style="grid-column:4;grid-row:3"><svg viewBox="0 0 40 16" style="width: 2rem; height: 0.9rem"><g style="fill:none;stroke:#080635;stroke-width:2"><line x1="2" y1="8" x2="36" y2="8"/><path d="M29 3 L37 8 L29 13"/></g></svg></div>
+<div v-click="1" class="lc bcell" style="grid-column:3;grid-row:6"><div class="bar" style="height: 2.6rem"></div></div>
+<div class="lc out" style="grid-column:5;grid-row:1"><span>on</span></div>
+<div class="lc arr" style="grid-column:5;grid-row:2"><svg viewBox="0 0 20 24" style="width: 0.8rem; height: 1rem"><g style="fill:none;stroke:#080635;stroke-width:2"><line x1="10" y1="22" x2="10" y2="4"/><path d="M4 10 L10 3 L16 10"/></g></svg></div>
+<div class="lc cell" style="grid-column:5;grid-row:3"><span class="i-ph-brain-bold"></span></div>
+<div class="lc arr" style="grid-column:5;grid-row:4"><svg viewBox="0 0 20 24" style="width: 0.8rem; height: 1rem"><g style="fill:none;stroke:#080635;stroke-width:2"><line x1="10" y1="22" x2="10" y2="4"/><path d="M4 10 L10 3 L16 10"/></g></svg></div>
+<div class="lc inp" style="grid-column:5;grid-row:5"><span>sat</span></div>
+<div class="lc mm" style="grid-column:6;grid-row:3"><svg viewBox="0 0 40 16" style="width: 2rem; height: 0.9rem"><g style="fill:none;stroke:#080635;stroke-width:2"><line x1="2" y1="8" x2="36" y2="8"/><path d="M29 3 L37 8 L29 13"/></g></svg></div>
+<div v-click="1" class="lc bcell" style="grid-column:5;grid-row:6"><div class="bar" style="height: 2.0rem"></div></div>
+<div class="lc out" style="grid-column:7;grid-row:1"><span>the</span></div>
+<div class="lc arr" style="grid-column:7;grid-row:2"><svg viewBox="0 0 20 24" style="width: 0.8rem; height: 1rem"><g style="fill:none;stroke:#080635;stroke-width:2"><line x1="10" y1="22" x2="10" y2="4"/><path d="M4 10 L10 3 L16 10"/></g></svg></div>
+<div class="lc cell" style="grid-column:7;grid-row:3"><span class="i-ph-brain-bold"></span></div>
+<div class="lc arr" style="grid-column:7;grid-row:4"><svg viewBox="0 0 20 24" style="width: 0.8rem; height: 1rem"><g style="fill:none;stroke:#080635;stroke-width:2"><line x1="10" y1="22" x2="10" y2="4"/><path d="M4 10 L10 3 L16 10"/></g></svg></div>
+<div class="lc inp" style="grid-column:7;grid-row:5"><span>on</span></div>
+<div class="lc mm" style="grid-column:8;grid-row:3"><svg viewBox="0 0 40 16" style="width: 2rem; height: 0.9rem"><g style="fill:none;stroke:#080635;stroke-width:2"><line x1="2" y1="8" x2="36" y2="8"/><path d="M29 3 L37 8 L29 13"/></g></svg></div>
+<div v-click="1" class="lc bcell" style="grid-column:7;grid-row:6"><div class="bar" style="height: 1.45rem"></div></div>
+<div class="lc out" style="grid-column:9;grid-row:1"><span>sofa</span></div>
+<div class="lc arr" style="grid-column:9;grid-row:2"><svg viewBox="0 0 20 24" style="width: 0.8rem; height: 1rem"><g style="fill:none;stroke:#080635;stroke-width:2"><line x1="10" y1="22" x2="10" y2="4"/><path d="M4 10 L10 3 L16 10"/></g></svg></div>
+<div class="lc cell" style="grid-column:9;grid-row:3"><span class="i-ph-brain-bold"></span></div>
+<div class="lc arr" style="grid-column:9;grid-row:4"><svg viewBox="0 0 20 24" style="width: 0.8rem; height: 1rem"><g style="fill:none;stroke:#080635;stroke-width:2"><line x1="10" y1="22" x2="10" y2="4"/><path d="M4 10 L10 3 L16 10"/></g></svg></div>
+<div class="lc inp" style="grid-column:9;grid-row:5"><span>the</span></div>
+<div class="lc mm" style="grid-column:10;grid-row:3"><svg viewBox="0 0 40 16" style="width: 2rem; height: 0.9rem"><g style="fill:none;stroke:#080635;stroke-width:2"><line x1="2" y1="8" x2="36" y2="8"/><path d="M29 3 L37 8 L29 13"/></g></svg></div>
+<div v-click="1" class="lc bcell" style="grid-column:9;grid-row:6"><div class="bar" style="height: 0.95rem"></div></div>
+<div class="lc out" style="grid-column:11;grid-row:1"><span>.</span></div>
+<div class="lc arr" style="grid-column:11;grid-row:2"><svg viewBox="0 0 20 24" style="width: 0.8rem; height: 1rem"><g style="fill:none;stroke:#080635;stroke-width:2"><line x1="10" y1="22" x2="10" y2="4"/><path d="M4 10 L10 3 L16 10"/></g></svg></div>
+<div class="lc cell" style="grid-column:11;grid-row:3"><span class="i-ph-brain-bold"></span></div>
+<div class="lc arr" style="grid-column:11;grid-row:4"><svg viewBox="0 0 20 24" style="width: 0.8rem; height: 1rem"><g style="fill:none;stroke:#080635;stroke-width:2"><line x1="10" y1="22" x2="10" y2="4"/><path d="M4 10 L10 3 L16 10"/></g></svg></div>
+<div class="lc inp" style="grid-column:11;grid-row:5"><span>sofa</span></div>
+<div v-click="1" class="lc bcell" style="grid-column:11;grid-row:6"><div class="bar" style="height: 0.55rem"></div></div>
+<div v-click="1" class="lc blbl" style="grid-column: 1 / 12; grid-row: 7"><span class="dm-muted">how much of "cat" is still remembered when the network reaches each word</span></div>
 </div>
 
-<div v-click="1">
-<div class="walk"><div class="line"></div><span class="tip i-ph-caret-right-bold"></span><span class="lbl">reads one word at a time</span></div>
-<div class="mem">
-<div class="cell"><div class="bar" style="height: 1.43rem"></div></div>
-<div class="cell"><div class="bar" style="height: 2.60rem"></div></div>
-<div class="cell"><div class="bar" style="height: 2.29rem"></div></div>
-<div class="cell"><div class="bar" style="height: 1.98rem"></div></div>
-<div class="cell"><div class="bar" style="height: 1.72rem"></div></div>
-<div class="cell"><div class="bar" style="height: 1.48rem"></div></div>
-<div class="cell"><div class="bar" style="height: 1.25rem"></div></div>
-<div class="cell"><div class="bar" style="height: 1.04rem"></div></div>
-<div class="cell"><div class="bar" style="height: 0.86rem"></div></div>
-<div class="cell"><div class="bar" style="height: 0.70rem"></div></div>
-<div class="cell"><div class="bar" style="height: 0.55rem"></div></div>
-<div class="cell"><div class="bar" style="height: 0.42rem"></div></div>
-<div class="cell"><div class="bar" style="height: 0.31rem"></div></div>
-<div class="cell"><div class="bar" style="height: 0.23rem"></div></div>
-<div class="cell"><div class="bar" style="height: 0.16rem"></div></div>
-<div class="cell"><div class="bar" style="height: 0.13rem"></div></div>
-</div>
-<div class="memrow"><span class="dm-muted">memory of each word</span><span class="q">is or are?</span></div>
+<div v-click="2" class="grid gap-3 mt-7" style="grid-template-columns: 1fr 1fr">
+<div class="prob"><span class="n">1</span><span><b>It forgets.</b> The memory fades with every step, so "cat" is almost gone at the end.</span></div>
+<div class="prob"><span class="n">2</span><span><b>It is slow.</b> 6 words, 6 steps one after the other. GPUs sit idle.</span></div>
 </div>
 
-<div v-click="2" class="grid gap-4 mt-3 items-stretch" style="grid-template-columns: 1fr 1fr 0.7fr">
-<Card number="1" title="It forgets" class="!h-auto">
-
-One memory, overwritten at every step. By the end, the keys are gone.
-</Card>
-<Card number="2" title="It is slow" class="!h-auto">
-
-16 words, 16 steps one after the other. GPUs sit idle.
-</Card>
-<img src="/img/rnn.png" class="w-full h-full object-contain rounded-lg bg-white" alt="Each word feeds an RNN cell, the cells pass memory to the right, the last cell feeds the output">
-</div>
 
 <style>
-.chips { display: grid; grid-template-columns: repeat(16, 1fr); }
-.chips .chip { margin: 0 2px; padding: 0.3rem 0; text-align: center; border-radius: 8px; background: #fff; border: 1px solid var(--dm-card-border); color: var(--dm-navy); font-size: 0.66rem; font-weight: 600; box-shadow: 0 2px 6px rgba(8, 6, 53, 0.05); }
-.chips .chip.k, .chips .chip.a { background: var(--dm-purple); border-color: var(--dm-purple); color: #fff; }
-.walk { position: relative; height: 1.5rem; margin-top: 0.5rem; }
-.walk .line { position: absolute; left: 3%; right: 3%; top: 0.7rem; height: 3px; background: var(--dm-purple); border-radius: 2px; }
-.walk .tip { position: absolute; right: 1.5%; top: 0.1rem; font-size: 1.3rem; color: var(--dm-purple); }
-.walk .lbl { position: absolute; left: 3%; top: -0.35rem; font-size: 0.62rem; color: var(--dm-purple); font-weight: 700; background: #fff; padding-right: 0.4rem; }
-.mem { display: grid; grid-template-columns: repeat(16, 1fr); align-items: end; height: 2.7rem; margin-top: 0.2rem; }
-.mem .cell { display: flex; justify-content: center; align-items: end; height: 100%; }
-.mem .bar { width: 55%; border-radius: 4px 4px 0 0; background: var(--dm-purple); }
-.memrow { position: relative; display: flex; justify-content: space-between; align-items: center; margin-top: 0.25rem; font-size: 0.62rem; }
-.memrow .q { position: absolute; right: 0; padding: 0.1rem 0.6rem; border-radius: 999px; background: var(--dm-navy); color: #fff; font-weight: 700; }
+.lstm-row { display: grid; grid-template-columns: 5rem 2.6rem 5rem 2.6rem 5rem 2.6rem 5rem 2.6rem 5rem 2.6rem 5rem; justify-content: center; margin-top: 1.6rem; }
+.lc { display: flex; align-items: center; justify-content: center; }
+.lc.arr { height: 1.1rem; }
+.lc.cell { height: 2.8rem; border: 2px solid var(--dm-purple); border-radius: 12px; background: #f4f3ff; }
+.lc.cell [class^="i-ph"] { font-size: 1.7rem; color: var(--dm-purple); }
+.lc.inp span, .lc.out span { padding: 0.2rem 0; width: 3.4rem; text-align: center; border-radius: 8px; font-size: 0.72rem; font-weight: 600; }
+.lc.inp span { background: #fff; border: 1px solid var(--dm-card-border); color: var(--dm-navy); }
+.lc.out span { background: var(--dm-purple); border: 1px solid var(--dm-purple); color: #fff; }
+.lc.bcell { height: 2.8rem; align-items: end; margin-top: 1.6rem; }
+.lc.bcell .bar { width: 2.4rem; border-radius: 4px 4px 0 0; background: var(--dm-purple); }
+.lc.blbl { margin-top: 0.5rem; font-size: 0.65rem; }
+.prob { display: flex; gap: 0.6rem; align-items: center; padding: 0.5rem 0.8rem; background: var(--dm-card); border: 1px solid var(--dm-card-border); border-radius: 10px; font-size: 0.68rem; color: var(--dm-navy); }
+.prob .n { flex: none; display: inline-flex; width: 1.4rem; height: 1.4rem; align-items: center; justify-content: center; border-radius: 999px; background: var(--dm-purple); color: #fff; font-weight: 700; font-size: 0.75rem; }
 </style>
 
 <!--
-Text is a sequence: the meaning of a word depends on words around it, sometimes far away. Take "The keys that the man who visited us last week left on the kitchen table are gone." To pick "are" over "is", the model must still know "keys", ten words earlier.
+Text is a sequence: the meaning of a word depends on words around it, sometimes far away. Take "The cat sat on the sofa". To know who sat on the sofa, the model must still know "cat", four words earlier. In real texts the distance is often much larger.
 The previous slide showed how text becomes numbers: every word, or piece of a word, is an embedding vector. The question now is how a network reads a whole sequence of them.
-Before 2017 the standard tool is the recurrent neural network (RNN). It reads like we read aloud: one word at a time. At each step it takes the next word plus a memory of everything so far, updates the memory and passes it on.
-Problem 1, it forgets. The memory is one fixed-size list of numbers that is overwritten at every step. Every new word pushes out a bit of the old ones, so by the time the network reaches "are", "keys" is faint. The longer the sentence, the worse it gets.
-Problem 2, it is slow. Step 5 needs the memory of step 4, so the steps cannot run at the same time. A 16-word sentence is 16 steps one after the other, and GPUs, built to do thousands of things at once, sit idle.
+Before 2017 the standard tool is the recurrent neural network (RNN), usually in its improved form, the LSTM (long short-term memory, 1997). The LSTM is an RNN cell with gates: the forget gate decides what to drop from the memory, the input gate what new information to store, and the output gate what to pass on (see Christopher Olah, Understanding LSTMs, colah.github.io). The diagram at the top is the high-level view: LSTM cells in a row, each reading one word, passing its memory to the next cell and predicting the next word (The, then cat, then sat, then on, then the, then sofa). The gates make the memory last longer, but the network still reads one word at a time. It reads like we read aloud: one word at a time. At each step it takes the next word plus a memory of everything so far, updates the memory and passes it on.
+Problem 1, it forgets. The bars show how much of the word "cat" is still in the memory at each later word: full when the network reads "cat", a bit less after every word, almost nothing at "sofa". The memory is one fixed-size list of numbers that is overwritten at every step, and even the gates of an LSTM only slow that down. The longer the sentence, the worse it gets.
+Problem 2, it is slow. Step 5 needs the memory of step 4, so the steps cannot run at the same time. This sentence is 6 steps one after the other, a real text thousands, and GPUs, built to do thousands of things at once, sit idle.
 2014: Bahdanau and colleagues add attention: when producing a word, the model looks back at all input words and weighs them. It helps with forgetting, but the network still reads word by word.
 -->

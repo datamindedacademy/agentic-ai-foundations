@@ -212,12 +212,10 @@ This is a first version. Every slide below was drafted by Claude from the origin
   - When the data changes, retrain the model instead of rewriting the rules.
   - The trade-off: a model is probabilistic. It is right most of the time, never all of the time, and it is harder to explain why it made a decision.
   - The schematics are redrawn in the deck's own style after GeeksforGeeks (Traditional Programming vs Machine Learning).
-- **Visual**: Two columns, each a card, appearing one after the other (left first).
-  - Left, "Exact logic: a human writes the rules": a code block with the rule `if (sex == "female" or age < 12) and pclass in (1, 2): survives = True`, the line "Every exception needs a new rule.", and below it the jonnified diagram of the traditional approach (`img/ml-traditional-approach.png`: Study the problem → Write rules → Evaluate → Launch, with Analyze errors looping back).
-  - Right, "Machine learning: the algorithm learns from examples": a small table with three real rows from the dataset (class, sex, age, fare, survived): 3/male/22/7.25/no, 1/female/38/71.28/yes, 3/female/26/7.93/yes, and below it the jonnified diagram of the machine learning approach (`img/ml-machine-learning-approach.png`: Data feeds Train ML algorithm → Evaluate solution → Launch, with Analyze errors looping back).
-  - No survival rates or model results on the slide; those stay in the narrative.
-  - Top right, small, in the header row next to the section tag: the Kaggle Titanic competition banner (`img/kaggle-titanic.jpg`, from https://www.kaggle.com/competitions/3136/images/header).
-  - Diagrams: the GeeksforGeeks schemas with unchanged content, redrawn in HTML/CSS in the deck's schema style (navy icon boxes, arrows). Left: "Traditional Programming": Input (data provided to the program) + Program (rules and logic defined by the programmer) = Output (result produced by the program). Right: "Machine Learning Model": Problem statement → Data collection → Data preprocessing → Select algorithm → Training → Evaluate → Output, with a loop from Evaluate back to Select algorithm "if accuracy is less".
+- **Visual**: The Kaggle Titanic banner at the top right, level with the title. Two full-width cards stacked: exact logic on top, machine learning at the bottom. Click order: 1 the top card with its text, 2 its schema, 3 the bottom card with the table, 4 the inputs → model → output schema, 5 the Input/Model/Output and training schema. Each card has the explanation on the left and the schema on the right, drawn in HTML/CSS in the deck's schema style.
+  - Top card "Exact logic: a human writes the rules": left the Python rule and "Every exception needs a new rule."; right Input → Program → Output.
+  - Bottom card "Machine learning: the algorithm learns from examples": left the Titanic table (two example passengers) and, below it, a small schema: three input chips ("female (0 or 1)", "age", "fare") → a Model box with the brain icon → "survived (0 or 1)", kept close together. Right: Input → Model → Output, and below it Data → Training → Model (labelled "trained"), the Model box with a purple outline.
+  - `[verify]` The diagrams are redrawn after GeeksforGeeks (Traditional Programming vs Machine Learning).
 - **Linked content**:
   - `[added]` [Kaggle: Titanic, machine learning from disaster](https://www.kaggle.com/c/titanic)
   - `[added]` [How likely was one to survive on the Titanic?](https://hackernoon.com/how-likely-was-one-to-survive-on-the-titanic), HackerNoon: survival rates by sex and class
@@ -259,7 +257,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
   - Go is the test case. It has more possible positions than atoms in the universe, so the search with expert rules that won chess in 1997 cannot work.
   - DeepMind's AlphaGo first learned from human games, then played millions of games against itself and improved from the results. In March 2016 it beat Lee Sedol, one of the best players ever, 4-1. In game 2 it played move 37, a move no human would play and that experts first took for a mistake.
   - Why it matters here: reinforcement learning returns twice in this story. ChatGPT is tuned with human feedback (RLHF), and reasoning models learn to think with RL on problems that have a checkable answer.
-- **Visual**: Left, built up in two steps and drawn in HTML/CSS in the schema style: first the agent alone: "Board state" → Agent (AlphaGo, with a small neural network icon) → "Next move". On the first click the reinforcement learning loop appears around it: the move goes to the Environment (the Go game), which returns the new board and the reward (win or loss) to the agent. Right: on the second click the photo of the match (AlphaGo vs Lee Sedol, DeepMind) with caption, then on the third click two cards (Deep Blue 1997, AlphaGo 2016) and the Move 37 note.
+- **Visual**: Left, drawn in HTML/CSS in the schema style: the starting point is the model alone: "Board state" → Model (AlphaGo, with a small neural network icon) → "Next move". Right, also visible from the start: the photo of the match (AlphaGo vs Lee Sedol, DeepMind) with caption. On the first click the reinforcement learning (training) loop appears around the model: the move goes to the Environment (the Go game), which returns the new board and the reward (win or loss) to the model. On the second click two cards (Deep Blue 1997, AlphaGo 2016) and the Move 37 note appear.
 - **Linked content**:
   - `[added]` Silver et al., [Mastering the game of Go with deep neural networks and tree search](https://www.nature.com/articles/nature16961) (Nature, 2016)
   - `[added]` [AlphaGo, the movie](https://www.youtube.com/watch?v=WXuK6gekU1Y) (DeepMind, free on YouTube)
@@ -272,7 +270,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 - **Section**: Intermezzo
 - **Timeline**: boom
-- **Title**: Intermezzo: vocabulary
+- **Title**: Intermezzo: what is part of what
 - **Narrative**:
   - Words that are used interchangeably in the news, but mean different things. The diagram shows how they relate.
   - Artificial intelligence (AI): the broad field of making computers do tasks that normally need human intelligence. It includes the rule-based systems from the 1950s to the 1990s, such as expert systems and Deep Blue.
@@ -282,12 +280,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
   - Reinforcement learning: learning from rewards, like AlphaGo.
   - Neural network: layers of simple neurons, like the perceptron, that can be trained in any of these ways. Deep learning means many layers.
   - Generative AI creates new content, such as text, images or code. It is built on neural networks.
-- **Visual**: The vocabulary icon `img/vocabulary.png` (book with an A-Z speech bubble) at the top right, level with the title. Every vocabulary slide in the deck uses this icon, so the audience recognises them. Only a diagram, drawn in HTML/CSS as a Venn-style set diagram showing what is part of what, with short labels only (the explanations are in the speaker notes). Everything builds on clicks:
-  - Click 1: the outer rounded box "Artificial intelligence".
-  - Click 2: inside it, the box "Machine learning".
-  - Click 3: inside that, three circles side by side: "Supervised" (Titanic), "Unsupervised" (word2vec), "Reinforcement" (AlphaGo).
-  - Click 4: a wide ellipse "Neural network (deep learning)" overlapping all three circles, because a neural network can be trained in any of these ways.
-  - Click 5: inside the ellipse, a purple ellipse "Generative AI" (GPT, Claude, Gemini).
+- **Visual**: The vocabulary icon `img/vocabulary.png` (book with an A-Z speech bubble) in the top right corner of the slide. Every vocabulary slide in the deck uses this icon, so the audience recognises them. The word "vocabulary" is no longer in the title. Left: nested circles in the style of the Carpentries deep learning introduction (https://carpentries-lab.github.io/deep-learning-intro/instructor/1-introduction), drawn in HTML/CSS in the deck's colours, bottom-aligned: Artificial intelligence (navy) contains Machine learning (purple), which contains Neural network (light purple), which contains Generative AI (white with purple outline). Right: a Term / Meaning table with one row per term, plus three indented rows under machine learning (Supervised, Unsupervised, Reinforcement, with the examples Titanic and cat and dog, customer groups and word2vec, AlphaGo). Builds on clicks: 1 AI, 2 machine learning with its three types, 3 neural network, 4 generative AI; each circle appears together with its table rows.
 - **Linked content**:
   - Icon: [Flaticon, icon 8086346](https://www.flaticon.com/free-icon/8086346)
 - **TODO**: `[verify]` the Flaticon licence: the free licence requires attribution to the author.
@@ -302,11 +295,11 @@ This is a first version. Every slide below was drafted by Claude from the origin
 - **Narrative**:
   - A network cannot read letters, only numbers. So text goes through two steps before any model sees it.
   - Step 1, tokens: the text is split into tokens. A token is a piece of text, and that is not always a word. Common words such as "the" or "cat" are one token, rare or long words are split into pieces. In English a token is about three quarters of a word, so 1,000 tokens is roughly 750 words. Every token has a fixed ID in the model's vocabulary of about 200,000 tokens. Models, prices and context windows all count tokens, not words. The IDs on the slide are real (OpenAI o200k tokenizer).
-  - Step 2, embeddings: each token ID is looked up in a table and replaced by a vector, a list of hundreds or thousands of numbers. The numbers on the slide are illustrative.
-  - Step 3, meaning becomes position: the numbers are chosen so that tokens with a similar meaning get similar vectors. Picture the vectors as points on a map: cat, dog and kitten sit close together, car and truck sit in another corner, and spreadsheet is far from all of them.
+  - Step 2, embeddings: each token ID is looked up in a table and replaced by a vector, a list of hundreds or thousands of numbers. Every token gets its own vector, also the pieces "Data" and "minded". The numbers on the slide are illustrative.
+  - Step 3, meaning becomes position: the numbers are chosen so that tokens with a similar meaning get similar vectors. Picture the vectors as points on a map: "teaches", "explains" and "trains" sit close together, "AI" and "machine learning" sit in another corner, and "banana" is far from all of them. The map is a conceptual 2D sketch.
   - Where do the numbers come from? From training. word2vec, from Google in 2013 (Mikolov and colleagues), learns them by reading lots of text: words used in similar contexts get similar numbers. The famous example: take the numbers of "king", subtract those of "man" and add those of "woman", and the closest word is "queen". Meaning becomes something a computer can calculate with.
   - These embeddings are the input of every model that follows: the RNN on the next slide, the transformer and today's LLMs.
-- **Visual**: Three cards in a row, each on its own click, then a navy band, all with short text only (the explanations are in the speaker notes). Card 1 "Tokens": five chips for "The cat sat on a" with their IDs (976, 9059, 10139, 402, 261), then a second row showing one word split into pieces ("token" + "ization"), and the line "A token is a piece of text, not always a word." Card 2 "Embeddings": three example vectors (cat, dog, spreadsheet) and "Each token becomes a list of numbers." Card 3 "Meaning becomes position": the 2D map (cat, dog, kitten close together; car, truck elsewhere; spreadsheet far away) and "Similar meaning, similar numbers." Navy band: "The numbers come from training (word2vec, 2013): king − man + woman ≈ queen".
+- **Visual**: Three cards in a row, each on its own click, then a navy band, all with short text only (the explanations are in the speaker notes). Card 1 "Tokens": the sentence as words on top ("Dataminded", "teaches", "AI"), an arrow "split into tokens", and below it the tokens "Data" and "minded" (the two pieces of "Dataminded", in purple), "teaches" and "AI", without token numbers, then the line "A token is a piece of text, not always a word." The split is simplified for the slide (a real tokenizer cuts "Dataminded" into "Dat" + "am" + "inded"). Card 2 "Embeddings": four example vectors, one per token (Data, minded, teaches, AI; illustrative numbers) and "Each token becomes a list of numbers." Card 3 "Meaning becomes position": the 2D map (teaches, explains, trains close together; AI and machine learning in another cluster; banana far away) and "Similar meaning, similar numbers." Navy band: "The numbers come from training (word2vec, 2013): king − man + woman ≈ queen".
 - **Linked content**:
   - `[added]` Mikolov et al., [Linguistic Regularities in Continuous Space Word Representations](https://aclanthology.org/N13-1090.pdf) (2013)
   - `[added]` [OpenAI Tokenizer](https://platform.openai.com/tokenizer): try tokenizing text live
@@ -319,16 +312,16 @@ This is a first version. Every slide below was drafted by Claude from the origin
 - **Timeline**: boom
 - **Title**: RNNs read word by word, so they forget and train slowly
 - **Narrative**:
-  - Text is a sequence: the meaning of a word depends on words around it, sometimes far away. Take "The keys that the man who visited us last week left on the kitchen table are gone." To pick "are" over "is", the model must still know "keys", ten words earlier.
+  - Text is a sequence: the meaning of a word depends on words around it, sometimes far away. Take "The cat sat on the sofa". To know who sat on the sofa, the model must still know "cat", four words earlier. In real texts the distance is often much larger.
   - The previous slide showed how text becomes numbers: every word, or piece of a word, is an embedding vector. The question now is how a network reads a whole sequence of them.
   - Before 2017 the standard tool is the recurrent neural network (RNN). It reads like we read aloud: one word at a time. At each step it takes the next word plus a memory of everything so far, updates the memory and passes it on.
   - Problem 1, it forgets. The memory is one fixed-size list of numbers that is overwritten at every step. Every new word pushes out a bit of the old ones, so by the time the network reaches "are", "keys" is faint. The longer the sentence, the worse it gets.
   - Problem 2, it is slow. Step 5 needs the memory of step 4, so the steps cannot run at the same time. A 16-word sentence is 16 steps one after the other, and GPUs, built to do thousands of things at once, sit idle.
   - 2014: Bahdanau and colleagues add attention: when producing a word, the model looks back at all input words and weighs them. It helps with forgetting, but the network still reads word by word.
-- **Visual**: The sentence "The keys that the man who visited us last week left on the table are gone" as a row of word chips. Click 1: the reading order is shown with an arrow walking over the words from left to right, and under the words a memory bar per word that fades from full at "keys" to almost empty at "are", with the question "is or are?". Click 2: two cards under the sentence. "1. It forgets: one memory, overwritten at every step. By the end, the keys are gone." "2. It is slow: 16 words, 16 steps one after the other. GPUs sit idle." The RNN picture `img/rnn.png` is small on the right or left of the cards.
+- **Visual**: One diagram with one example sentence, "The cat sat on the sofa",, without a caption. Six cells in a row, each a box with the brain icon (no text), connected by arrows (the memory). Under each cell the input word (The, cat, sat, on, the, sofa) in a box, above each cell the predicted next word in purple (cat, sat, on, the, sofa, "."), joined to the cell by arrows. No text cards at the top. Click 1: under the cells a row of bars that shrink from full at "cat" to almost nothing at "sofa", labelled "how much of "cat" is still remembered when the network reaches each word". Click 2: two cards: 1 "It forgets. The memory fades with every step, so "cat" is almost gone at the end." and 2 "It is slow. 6 words, 6 steps one after the other. GPUs sit idle."
 - **Linked content**:
   - `[added]` Bahdanau, Cho, Bengio, [Neural Machine Translation by Jointly Learning to Align and Translate](https://arxiv.org/abs/1409.0473) (2014)
-  - [Architecture of RNN-based text classification models](https://www.researchgate.net/figure/Architecture-of-the-RNN-based-text-classification-models_fig1_359067185), ResearchGate: the unrolled RNN diagram the RNN picture is based on
+  - `[added]` [Understanding LSTM Networks](http://colah.github.io/posts/2015-08-Understanding-LSTMs/), Christopher Olah (2015): the LSTM idea (cells with gates and a memory line) is based on this
 
 ---
 
@@ -339,11 +332,11 @@ This is a first version. Every slide below was drafted by Claude from the origin
 - **Title**: The transformer lets every word look at every other word
 - **Narrative**:
   - 2017: eight researchers at Google publish "Attention Is All You Need" (12 June 2017). The transformer drops the recurrence completely.
-  - Self-attention answers problem 1: every word looks at every other word directly, so "are" connects straight to "keys", however far apart they are. Positional encodings keep track of word order.
+  - Self-attention answers problem 1: every word looks at every other word directly, so "sofa" connects straight to "cat", however far apart they are. Positional encodings keep track of word order.
   - It also answers problem 2: all words are processed at the same time, so training runs in parallel on GPUs. The big model trained in about 3.5 days on 8 Nvidia P100 GPUs and beat the state of the art in English-German and English-French translation.
   - More GPUs and more data now simply give a better model. That is the door to scaling.
   - The "T" in GPT stands for transformer. Every major LLM today is built on it, and the paper has over 250,000 citations. The next slide opens the box of such an LLM.
-- **Visual**: A dashed label "To be checked" in the header row. The same sentence as on the previous slide as word chips. Click 1: arcs from "are" to "keys" (thick, purple) and thinner arcs to a few other words, caption "Every word looks at every other word directly". Click 2: two cards "Remembers: 'are' connects straight to 'keys', however far apart" and "Fast: all words at once, trained in parallel on GPUs (3.5 days on 8 GPUs)". The attention picture `img/attention.png` is small next to the cards.
+- **Visual**: A dashed label "To be checked" in the header row. The same example sentence as on the previous slide, "The cat sat on the sofa", in the same style. Top, very high level: the input words in boxes along the bottom, one wide box with the brain icon above them (the transformer: all words go in at once, in parallel), and above it the predicted next words in purple (cat, sat, on, the, sofa, "."), joined by arrows. Click 1: below the input words, arcs from "sofa" to the other words, thick for "cat", thinner for "sat" and the rest, with the caption "Every word looks at every other word directly: "sofa" pays most attention to "cat"". Click 2: two compact cards, each with a round icon: "It remembers. "sofa" connects straight to "cat", however far apart they are." and "It is fast. All words at once, trained in parallel on GPUs (3.5 days on 8 GPUs)."
 - **Linked content**:
   - `[added]` [Attention Is All You Need](https://en.wikipedia.org/wiki/Attention_Is_All_You_Need), Wikipedia
   - Vaswani et al., [Attention is all you need](https://arxiv.org/abs/1706.03762) (2017)
@@ -493,7 +486,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
   - This one cannot act yet; tools come on the next two slides.
   - The next slides add the other building blocks of the schema: tools and internal knowledge.
 - **Visual**: No source line. The parts appear one after the other: first the entrypoint, then the orchestration with the memory, then the LLM, then the card "The context grows every turn", and last the card "Resume a session". Two columns.
-  - Left: the schema as boxes with a thick outline, each with the cartoon icon cut out of the original pictures (`img/icon-entrypoint.png`, `icon-orchestration.png`, `icon-memory.png`, `icon-llm.png`) and its name below. Arrows: Entrypoint ⇄ Orchestration ("question", "answer"), Orchestration ⇄ LLM ("full context", "answer"), and below the orchestration Orchestration ⇄ Memory ("store", "load").
+  - Left: the schema as boxes with a thick outline, each with a Phosphor icon in purple and its name below, in the same style as the other schemas (Entrypoint: chat bubble, Orchestration: flow arrow, Memory: database, LLM: brain; the LLM box has a purple outline). Arrows: Entrypoint ⇄ Orchestration ("question", "answer"), Orchestration ⇄ LLM ("full context", "answer"), and below the orchestration Orchestration ⇄ Memory ("store", "load").
   - Right: a panel "The context grows every turn" with three stacks of message chips (system, user, assistant) for turn 1 (2 messages), turn 2 (4) and turn 3 (6), and the line "After every turn the orchestration stores the full list in memory, one record per session." Below, a second panel in the same style, with an icon: "Resume a session: load the stored context from memory, add the new question and send it all to the LLM again."
 - **Linked content**:
   - [PXL deck "Agentic AI in Production", "Enterprise Agentic AI is more than just the LLM"](https://docs.google.com/presentation/d/16OnOb5z-AYa88YFkt09z9he3psj45-l61xJ3wVDB-AA/edit?slide=id.g3dbd90609e5_1_16#slide=id.g3dbd90609e5_1_16): the full schema with internal knowledge, memory and monitoring
@@ -504,7 +497,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 - **Section**: From LLM to agent
 - **Timeline**: tools
-- **Title**: Accessing the outside world
+- **Title**: How to become agentic?
 - **Narrative**:
   - Back to Sofie's question from the talk to your data module: net revenue per region last quarter. A bare LLM cannot know this (see the chatbot slide). With a tool it can.
   - Step 1: the harness sends her question as before, plus a list of tools the model may use. Here one tool: run_sql, with a name, a description and a JSON schema of its parameters. The model only sees this description, never the database itself.
@@ -537,7 +530,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
   - Tools give the agent eyes and hands. Eyes to read the world: query a database, search the web, read files. Hands to change it: send an email, update a record, create a ticket, run code.
   - That is what makes an agent agentic: it no longer only talks about the world, it looks things up and acts in it. The next slides show the loop this creates and how tools are connected in a standard way (MCP).
 - **Visual**: No source line. Two columns.
-  - Left: the schema of the components slide with the same icon boxes (entrypoint, orchestration, memory, LLM) and the new Tools box (`img/icon-tools.png`, an eye and a hand) on top of the orchestration. Arrows: Entrypoint ⇄ Orchestration ("question", "answer"), Tools ⇄ Orchestration ("call", "result"), Orchestration ⇄ Memory ("store", "load"), Orchestration ⇄ LLM ("context + tools", "answer or tool call"). The dashed groups "Harness" (tools, orchestration, memory) and "Agent" (harness + LLM) appear one by one: Harness on the first click, Agent on the second.
+  - Left: the schema of the components slide with the same icon boxes (entrypoint, orchestration, memory, LLM) and the new Tools box (wrench icon) on top of the orchestration. Arrows: Entrypoint ⇄ Orchestration ("question", "answer"), Tools ⇄ Orchestration ("call", "result"), Orchestration ⇄ Memory ("store", "load"), Orchestration ⇄ LLM ("context + tools", "answer or tool call"). The dashed groups "Harness" (tools, orchestration, memory) and "Agent" (harness + LLM) appear one by one: Harness on the first click, Agent on the second.
   - Right: three stacked panels, each on its own click after the Agent frame: "Eyes: read the world. Query a database, search the web, read files and documents." "Hands: change the world. Send an email, update a CRM record, create a ticket, run code." A navy panel: "Tools make the agent agentic: it no longer only talks, it looks things up and acts."
 - **Linked content**:
   - [PXL deck "Agentic AI in Production", "Enterprise Agentic AI is more than just the LLM"](https://docs.google.com/presentation/d/16OnOb5z-AYa88YFkt09z9he3psj45-l61xJ3wVDB-AA/edit?slide=id.g3dbd90609e5_1_16#slide=id.g3dbd90609e5_1_16): the full schema
