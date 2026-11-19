@@ -7,11 +7,11 @@
 .slidev-layout .dm-card.navy .dm-card-badge { background: #fff; color: var(--dm-navy); }
 
 /* Image still to be added: <div class="todo-img"><b>TODO: image</b>what it shows</div> */
-.todo-img { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.3rem; padding: 1rem; border: 2px dashed var(--dm-purple); border-radius: 12px; background: var(--dm-card); color: var(--dm-muted); text-align: center; font-size: 0.68rem; line-height: 1.35; }
-.todo-img b { color: var(--dm-purple); font-size: 0.75rem; }
+.todo-img { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.3rem; padding: 1rem; border: 2px dashed var(--dm-purple); border-radius: 12px; background: var(--dm-card); color: var(--dm-muted); text-align: center; font-size: 0.95rem; line-height: 1.35; }
+.todo-img b { color: var(--dm-purple); font-size: 1rem; }
 
 /* Navy callout, as on the foundations deck */
-.callout { padding: 0.6rem 1rem; background: var(--dm-navy); color: #fff; border-radius: 12px; font-size: 0.8rem; line-height: 1.4; }
+.callout { padding: 0.6rem 1rem; background: var(--dm-navy); color: #fff; border-radius: 12px; font-size: 1rem; line-height: 1.4; }
 .callout strong { color: var(--dm-lavender); }
 
 /* The theme shrinks inline code to 0.8em; keep code blocks at the size set on .slidev-code */
@@ -20,30 +20,55 @@
 /* Flow of boxes (terminal → harness → proxy → model): <div class="flow"><div class="sn navy">…</div><div class="step"><div class="arr">→</div><div class="sn">…</div></div></div> */
 .flow { display: flex; align-items: center; }
 .flow .step { display: flex; align-items: center; flex: 1; }
-.flow .arr { padding: 0 0.4rem; color: var(--dm-navy); font-size: 1.2rem; }
-.flow .sn { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.1rem; height: 5.4rem; padding: 0 0.6rem; border: 1.5px solid var(--dm-navy); border-radius: 12px; background: #fff; font-size: 0.8rem; color: var(--dm-navy); text-align: center; }
-.flow > .sn { flex: 0 0 8.5rem; }
+.flow .arr { padding: 0 0.3rem; color: var(--dm-navy); font-size: 1.3rem; }
+.flow .sn { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.1rem; height: 6rem; padding: 0 0.5rem; border: 1.5px solid var(--dm-navy); border-radius: 12px; background: #fff; font-size: 1.05rem; line-height: 1.25; color: var(--dm-navy); text-align: center; }
+.flow > .sn { flex: 0 0 9rem; }
 .flow .sn [class^="i-ph"] { font-size: 1.6rem; color: var(--dm-purple); }
-.flow .sn .sub { font-size: 0.6rem; color: var(--dm-muted); line-height: 1.25; }
+.flow .sn .sub { font-size: 0.85rem; color: var(--dm-muted); line-height: 1.25; }
 .flow .sn.navy { background: var(--dm-navy); color: #fff; }
 .flow .sn.navy [class^="i-ph"], .flow .sn.navy .sub { color: var(--dm-lavender); }
 .flow .sn b { color: inherit; }
-.flow.small .sn { height: 4.2rem; font-size: 0.72rem; }
+.flow.small .sn { height: 5rem; font-size: 1rem; }
 .flow.small .sn [class^="i-ph"] { font-size: 1.25rem; }
 
 /* Lab slides: goal, numbered steps, done when, in the proxy */
-.lab-meta { display: flex; align-items: center; gap: 0.7rem; margin: -0.2rem 0 0.7rem; font-size: 0.68rem; }
+.lab-meta { display: flex; align-items: center; gap: 0.7rem; margin: -0.4rem 0 0.7rem; font-size: 0.95rem; }
 .lab-meta .pill { padding: 0.15rem 0.7rem; border-radius: 999px; background: var(--dm-purple); color: #fff; font-weight: 700; }
 .lab-meta code { color: var(--dm-purple); }
-.lab-grid { display: grid; grid-template-columns: 1fr 15rem; gap: 1.4rem; align-items: start; }
-.lab-goal { font-size: 0.85rem; font-weight: 700; color: var(--dm-navy); margin-bottom: 0.6rem; }
-.lab-goal span { color: var(--dm-purple); text-transform: uppercase; font-size: 0.62rem; letter-spacing: 0.05em; margin-right: 0.4rem; }
-.lab-steps { list-style: none; counter-reset: st; padding: 0 !important; margin: 0 !important; display: flex; flex-direction: column; gap: 0.38rem; }
-.lab-steps li { counter-increment: st; position: relative; display: block; padding: 0.38rem 0.8rem 0.38rem 2.5rem; background: var(--dm-card); border: 1px solid var(--dm-card-border); border-radius: 10px; font-size: 0.72rem; line-height: 1.4; margin: 0 !important; }
-.lab-steps li::before { content: counter(st); position: absolute; left: 0.7rem; top: 0.36rem; width: 1.35rem; height: 1.35rem; border-radius: 999px; background: var(--dm-purple); color: #fff; font-weight: 700; font-size: 0.7rem; display: flex; align-items: center; justify-content: center; }
+.lab-grid { display: grid; grid-template-columns: 1fr 17rem; gap: 1.2rem; align-items: start; }
+.lab-goal { font-size: 1.15rem; font-weight: 700; color: var(--dm-navy); margin-bottom: 0.6rem; }
+.lab-goal span { color: var(--dm-purple); text-transform: uppercase; font-size: 0.85rem; letter-spacing: 0.05em; margin-right: 0.5rem; }
+.lab-steps { list-style: none; counter-reset: st; padding: 0 !important; margin: 0 !important; display: flex; flex-direction: column; gap: 0.4rem; }
+.lab-steps li { counter-increment: st; position: relative; display: block; padding: 0.4rem 0.8rem 0.4rem 2.6rem; background: var(--dm-card); border: 1px solid var(--dm-card-border); border-radius: 10px; font-size: 1.05rem; line-height: 1.35; margin: 0 !important; }
+.lab-steps li::before { content: counter(st); position: absolute; left: 0.65rem; top: 0.45rem; width: 1.4rem; height: 1.4rem; border-radius: 999px; background: var(--dm-purple); color: #fff; font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; justify-content: center; }
 .lab-steps li.stretch::before { content: "+"; background: #fff; color: var(--dm-purple); border: 1.5px solid var(--dm-purple); }
-.lab-side { display: flex; flex-direction: column; gap: 0.8rem; }
-.lab-side .lbl { font-size: 0.6rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.25rem; }
+.lab-side { display: flex; flex-direction: column; gap: 0.7rem; }
+.lab-side .lbl { font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.25rem; }
 .lab-side .callout .lbl { color: var(--dm-lavender); }
-.lab-proxy { padding: 0.6rem 0.9rem; border: 1.5px dashed var(--dm-purple); border-radius: 12px; font-size: 0.72rem; line-height: 1.4; color: var(--dm-navy); }
+.lab-proxy { padding: 0.6rem 0.9rem; border: 1.5px dashed var(--dm-purple); border-radius: 12px; font-size: 1rem; line-height: 1.35; color: var(--dm-navy); }
 .lab-proxy .lbl { color: var(--dm-purple); display: flex; align-items: center; gap: 0.3rem; }
+
+/* Readable from the back of the room (TV): nothing below 0.85rem, body text at 1rem.
+   These override small sizes in Stefan's theme without editing it. */
+.slidev-layout :not(pre) > code { font-size: 0.9em; }
+/* Default code size: beats the theme (0.72rem); scoped page styles still set their own size */
+html .slidev-layout .slidev-code { font-size: 1rem !important; }
+.slidev-layout.dm-default .dm-default-footer { font-size: 0.85rem; }
+.slidev-layout.dm-default .dm-default-tag { font-size: 0.85rem; }
+.slidev-layout.dm-cover .dm-cover-date, .slidev-layout.dm-cover .dm-cover-disclaimer, .slidev-layout.dm-cover .dm-cover-footer { font-size: 0.85rem; }
+.slidev-layout .dm-card .dm-card-title { font-size: 1.15rem; }
+.slidev-layout .dm-card .dm-card-body { font-size: 1rem; line-height: 1.4; }
+.slidev-layout table { font-size: 1rem; }
+.slidev-layout.dm-default .dm-default-source { max-width: 100%; line-height: 1.3; }
+
+/* Demo moment: <div class="demo-badge"><span class="i-ph-presentation-chart-bold"></span>Demo</div> right after the title */
+.slidev-layout .demo-badge { position: absolute; top: 0.45rem; right: 0; display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.15rem 0.75rem; border-radius: 999px; background: var(--dm-purple); color: #fff; font-size: 0.9rem; font-weight: 700; }
+.slidev-layout .demo-badge [class^="i-ph"] { font-size: 1.05rem; }
+
+/* Difficulty labels on exercise slides: <span class="lvl easy">Easy</span> (easy, core, medium, advanced, take-home) */
+.lvl { display: inline-block; padding: 0.15rem 0.7rem; border-radius: 999px; font-weight: 700; line-height: 1.3; }
+.lvl.easy { background: #8fdb3d; color: var(--dm-navy); }
+.lvl.core { background: var(--dm-navy); color: #fff; }
+.lvl.medium { background: #fc6b51; color: var(--dm-navy); }
+.lvl.advanced { background: #e0489a; color: #fff; }
+.lvl.take-home { background: #fff; color: var(--dm-purple); border: 1.5px solid var(--dm-purple); }

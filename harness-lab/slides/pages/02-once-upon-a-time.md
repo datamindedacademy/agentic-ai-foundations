@@ -15,7 +15,7 @@ outline: 2
 </div>
 
 <style>
-.story > div { display: flex; align-items: center; gap: 0.7rem; font-size: 1rem; color: var(--dm-navy); }
+.story > div { display: flex; align-items: center; gap: 0.7rem; font-size: 1.15rem; color: var(--dm-navy); }
 .story [class^="i-ph"] { font-size: 1.6rem; color: var(--dm-purple); flex: none; }
 .story .q { font-weight: 700; }
 </style>

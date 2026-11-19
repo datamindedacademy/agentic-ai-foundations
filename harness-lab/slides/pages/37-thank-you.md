@@ -10,7 +10,7 @@ outline: 37
 Thanks for hacking along · Jonny Daenen · Dataminded
 
 <style>
-.repo { display: inline-block; margin-bottom: 0.6rem; padding: 0.35rem 0.9rem; border-radius: 8px; background: #fff; color: var(--dm-navy); font-size: 0.85rem; font-weight: 700; }
+.repo { display: inline-block; margin-bottom: 0.6rem; padding: 0.35rem 0.9rem; border-radius: 8px; background: #fff; color: var(--dm-navy); font-size: 1.05rem; font-weight: 700; }
 </style>
 
 <!--

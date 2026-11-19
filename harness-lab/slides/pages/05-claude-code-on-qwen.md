@@ -26,7 +26,7 @@ claude --model qwen/qwen3.5-9b
 </div>
 
 <style>
-.cmd .slidev-code { font-size: 0.95rem !important; line-height: 1.6 !important; padding: 0.8rem 1.2rem !important; }
+.cmd .slidev-code { font-size: 1.05rem !important; line-height: 1.6 !important; padding: 0.8rem 1.2rem !important; }
 </style>
 
 <!--

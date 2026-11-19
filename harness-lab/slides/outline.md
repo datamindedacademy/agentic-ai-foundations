@@ -4,11 +4,11 @@
 
 Same process as the foundations deck (see `../../slides/outline.md`): change the content here first, then convert it into `slides.md` (one `##` here = one slide there, same order, same number), then render and review.
 
-Ported from Jonny's "Build your own harness" Hack & Beers deck. `[added]` Reworked around Jonny's own storyline: a train ride with no signal, a local model in LM Studio, Claude Code pointed at it, and a 3-minute wait for "hi". The deck then opens that "hi" with a proxy, explains context, and builds J5 step by step, with a lab after each step. Text ported as is carries no marker; new or rewritten text is marked `[added]`. The labs run on OpenRouter through the proxy (`proxy/start.sh`, `ANTHROPIC_BASE_URL=http://127.0.0.1:8080/api`); the LM Studio part is told with screenshots, not demoed.
+Ported from Jonny's "Build your own harness" Hack & Beers deck. `[added]` Reworked around Jonny's own storyline: a train ride with no signal, a local model in LM Studio, Claude Code pointed at it, and a 3-minute wait for "hi". The deck then opens that "hi" with a proxy (demoed, not a lab), explains context, builds J5 step by step (v0 chat loop, v1 tool call and permission, v2 tool table), and then hands over to one hands-on block. Text ported as is carries no marker; new or rewritten text is marked `[added]`. The labs run on OpenRouter through the proxy (`proxy/start.sh`, `ANTHROPIC_BASE_URL=http://127.0.0.1:8080/api`); the LM Studio part is told with screenshots, not demoed.
 
 This deck uses the Dataminded theme of the foundations deck (`theme: ../../slides/theme`), with the same fields and conventions (see `.claude/skills/academy-slides/SKILL.md`): **Section** goes to `tag:`, **Linked content** to `source:` (the footer line bottom-left). `style.css` adds a navy `Card` variant, the navy `callout`, the `todo-img` box and the shared `lab` slide layout. Missing images are drawn as a dashed `TODO: image` box.
 
-Four acts: the story (1–8), what's in a "hi" (9–15), context (16–18), build our own (19–34), then the close (35–37), extras (38–42) and the labs reference (43). Every lab slide has the same shape: goal, numbered steps, "done when", and what to look for in the proxy. Lab folders: `harness-lab/1-setup-check` to `6-stretch`.
+Four acts: the story (1–7), what's in a "hi" (8–13), context (14–16), build our own (17–29), then one hands-on block "Your turn" (30–35: five exercises, ~65 min), the close (36–37), extras (38–48: models, key rules, six extra exercises and the Jev slides) and the labs reference (49). Demo moments (the proxy, the request walk) carry a small "Demo" badge. Every exercise slide has the same shape: time, difficulty label (Easy, Core, Medium, Advanced), folder, goal, numbered steps, "done when", and what to look for in the proxy. Exercise folders: `harness-lab/1-setup-check` to `5-tool-descriptions`, extras in `harness-lab/extras/`.
 
 ---
 
@@ -87,34 +87,25 @@ Four acts: the story (1–8), what's in a "hi" (9–15), context (16–18), buil
 - **Narrative**:
   - `[added]` To see why, I pointed Claude Code back at Anthropic, with a proxy in between that records every call. Build the picture one box per click: you type in a terminal, the harness turns it into an HTTP call, the proxy shows every call, the model answers. Reverse mode means the agent thinks the proxy IS the API, so no certificate install on anyone's laptop. Open the call viewer on http://127.0.0.1:8082 (keep "follow newest" ticked) and type "hi!": the call appears while the model is still thinking.
   - For the Claude Code demo, start the proxy with `UPSTREAM=https://api.anthropic.com` (see `docs/talk-runbook.md`). Don't open request headers in mitmweb (:8081): it shows your login token. In the labs the same proxy sits in front of OpenRouter.
-- **Visual**: Four boxes left to right, one per click: navy "Terminal" (you type) → "Harness" (Claude Code, runs the tools) → navy "Proxy :8080" (live call viewer :8082) → "Model" (Anthropic API). Then a navy code block: `UPSTREAM=https://api.anthropic.com proxy/start.sh` in terminal 1, `ANTHROPIC_BASE_URL=http://127.0.0.1:8080 claude` in terminal 2.
+  - `[added]` Demo (replaces the old setup lab): show the setup once on the big screen: Codespace or clone, `cp .env.example .env` with the key from the card, `proxy/start.sh`, then J5 and "hi" in the viewer. Everyone does it themselves in exercise 1.
+- **Visual**: Four boxes left to right, one per click: navy "Terminal" (you type) → "Harness" (Claude Code, runs the tools) → navy "Proxy :8080" (live call viewer :8082) → "Model" (Anthropic API). Then a navy code block: `UPSTREAM=https://api.anthropic.com proxy/start.sh` (comment: terminal 1: proxy), `ANTHROPIC_BASE_URL=http://127.0.0.1:8080 claude` (comment: terminal 2: Claude Code). `[added]` A small purple "Demo" badge top-right.
 - **Linked content**: Reverse mode: no certificates · proxy/README.md · docs/talk-runbook.md
 
 ---
 
-## 8. Lab 1
-
-- **Section**: Lab
-- **Title**: Lab 1 · Setup check
-- **Narrative**:
-  - `[added]` Ten minutes. Nobody moves on until everyone sees their own "hi" in the viewer. Walk around: the usual problems are a missing `/api` in the base URL, a key pasted with a trailing space, or the proxy not running.
-- **Visual**: `[added]` Lab slide: label "10 min · solo", folder `1-setup-check`. Goal: "Your own model call, visible in the proxy." Steps: 1 Open the Codespace, or clone the repo and run `uv sync`. 2 `cp .env.example .env`: your OpenRouter key and `MODEL_ID=qwen/qwen3.5-9b`. 3 Terminal 1: `proxy/start.sh`. 4 Terminal 2: run `agent/mini/j5_00_vanilla.py` and type "hi". Done when: your "hi" and the answer show in the viewer. In the proxy: open http://127.0.0.1:8082, one POST /v1/messages per turn.
-- **Linked content**: harness-lab/1-setup-check/README.md
-
----
-
-## 9. What's in a "hi!": the request
+## 8. What's in a "hi!": the request
 
 - **Section**: What's in a "hi"
 - **Title**: POST /v1/messages, abridged
 - **Narrative**:
   - Point at the shape: system is a list of text blocks, tools is a list of definitions (shown by name only), and messages has ONE user turn that holds four system-reminders before the "hi!". The cache_control marker on the last block tells the API it may cache everything up to there. Open the real file or the call viewer to show the full size.
-- **Visual**: Left: the JSON of Claude Code's first request, abridged (model, three system blocks with their sizes, tool names, four system-reminders, the "hi!" with cache_control, max_tokens, stream). Right: four legend items with coloured bars: system (27k characters of rules and style), tools (9 definitions, 34k characters), reminders (added to your message by the harness), you (3 characters).
+  - `[added]` Demo (replaces the old inspect lab): walk 02_first_turn.json live. Mark system, tools, the system-reminders and the user's text; find cache_control; open the hidden call in 01_session_title.json (which model, and why?). Participants can repeat it in the extra "Inspect Claude Code's request".
+- **Visual**: Left: the JSON of Claude Code's first request, abridged (model, three system blocks with their sizes, tool names, four system-reminders, the "hi!" with cache_control, max_tokens, stream). Right: four legend items with coloured bars: system (27k characters of rules and style), tools (9 definitions, 34k characters), reminders (added to your message by the harness), you (3 characters). `[added]` A small purple "Demo" badge top-right.
 - **Linked content**: Source: proxy/captures/02_first_turn.json, shortened · the full file is in the repo
 
 ---
 
-## 10. What's in a "hi!"
+## 9. What's in a "hi!"
 
 - **Section**: What's in a "hi"
 - **Title**: 65,741 characters sent. You typed 3.
@@ -125,7 +116,7 @@ Four acts: the story (1–8), what's in a "hi" (9–15), context (16–18), buil
 
 ---
 
-## 11. System-reminders
+## 10. System-reminders
 
 - **Section**: What's in a "hi"
 - **Title**: Your "hi" arrives with company
@@ -137,7 +128,7 @@ Four acts: the story (1–8), what's in a "hi" (9–15), context (16–18), buil
 
 ---
 
-## 12. The system prompt
+## 11. The system prompt
 
 - **Section**: What's in a "hi"
 - **Title**: Things you find in the system prompt
@@ -148,7 +139,7 @@ Four acts: the story (1–8), what's in a "hi" (9–15), context (16–18), buil
 
 ---
 
-## 13. Also in the traffic
+## 12. Also in the traffic
 
 - **Section**: What's in a "hi"
 - **Title**: What you don't see in the UI
@@ -159,7 +150,7 @@ Four acts: the story (1–8), what's in a "hi" (9–15), context (16–18), buil
 
 ---
 
-## 14. ~16,000 tokens before "hi"
+## 13. ~16,000 tokens before "hi"
 
 - **Section**: What's in a "hi"
 - **Type**: Statement
@@ -170,18 +161,18 @@ Four acts: the story (1–8), what's in a "hi" (9–15), context (16–18), buil
 
 ---
 
-## 15. Lab 2
+## 14. Context engineering
 
-- **Section**: Lab
-- **Title**: Lab 2 · Inspect traffic
+- **Section**: Context
+- **Title**: From prompt engineering to context engineering
 - **Narrative**:
-  - `[added]` Fifteen minutes, in pairs. Anyone with Claude Code can run it through the proxy; everyone else uses the samples in proxy/captures/. The hidden call is the fun one: 01_session_title.json goes to a small Haiku model with a tiny prompt, just to name the session. The token prediction prepares Act 3: the first turn is ~16k, and every next turn is that plus the whole history.
-- **Visual**: `[added]` Lab slide: label "15 min · pairs", folder `2-inspect-traffic`. Goal: "Name every part of Claude Code's request." Steps: 1 Run Claude Code through the proxy, or open the samples in `proxy/captures/`. 2 In `02_first_turn.json`, mark system, tools, system-reminders and your own text. Who wrote each reminder? 3 Find `cache_control`: what does it tell the API? 4 Find the hidden call in `01_session_title.json`: which model, and why? 5 Predict `input_tokens` for turns 1, 2 and 3, then check. Done when: your pair can name every part of the request. In the proxy: the size bar, the Tools fold-out and `usage`.
-- **Linked content**: harness-lab/2-inspect-traffic/README.md
+  - Image from Anthropic, "Effective context engineering for AI agents" (Sept 2025). Left: one turn, everything in one prompt. Right: an agent loop where, at every step, a curation step chooses which docs, tools and memory go in. That curation step is the harness. Claude Code's 16k-token "hi!" is its answer to that question; `[added]` our own agent (later) makes a very different, much smaller choice.
+- **Visual**: Left: Anthropic's prompt vs context engineering diagram. Right: "Prompt engineering: write a good prompt, paste in what you have." and a navy callout "Context engineering: at every step of the loop, choose what goes in: docs, tools, memory, results."
+- **Linked content**: anthropic.com/engineering/effective-context-engineering-for-ai-agents. Image: `public/img/prompt-vs-context-engineering.png` (from the foundations deck)
 
 ---
 
-## 16. How big is the context?
+## 15. How big is the context?
 
 - **Section**: Context
 - **Title**: Context window ≈ five Harry Potter books
@@ -192,29 +183,18 @@ Four acts: the story (1–8), what's in a "hi" (9–15), context (16–18), buil
 
 ---
 
-## 17. Size vs performance
+## 16. Size vs performance
 
 - **Section**: Context
 - **Title**: More context is not better context
 - **Narrative**:
-  - Performance drops as the context grows, with an optimal range at the start. Related: "lost in the middle" (Liu et al., 2023): facts in the middle of a long prompt get used worst. Every turn resends the whole history, so a long agent session slowly makes the model worse, not just slower and more expensive. `[added]` That's why compaction exists (lab 6).
+  - Performance drops as the context grows, with an optimal range at the start. Related: "lost in the middle" (Liu et al., 2023): facts in the middle of a long prompt get used worst. Every turn resends the whole history, so a long agent session slowly makes the model worse, not just slower and more expensive. `[added]` That's why compaction exists (an extra exercise).
 - **Visual**: Left: the chart (performance vs context length, 0 to 128K tokens). Right: "The longer the input, the worse the model uses it, even far below the limit." and a navy callout "So a harness should send **only what's needed** for the next step."
 - **Linked content**: Chart: Du et al. (2025), via Anthropic, "Effective context engineering for AI agents". Image: `public/img/attention-llm.png` (the same chart as the foundations deck)
 
 ---
 
-## 18. Context engineering
-
-- **Section**: Context
-- **Title**: From prompt engineering to context engineering
-- **Narrative**:
-  - Image from Anthropic, "Effective context engineering for AI agents" (Sept 2025). Left: one turn, everything in one prompt. Right: an agent loop where, at every step, a curation step chooses which docs, tools and memory go in. That curation step is the harness. Claude Code's 16k-token "hi!" is its answer to that question; `[added]` our own agent (next) makes a very different, much smaller choice.
-- **Visual**: Left: Anthropic's prompt vs context engineering diagram. Right: "Prompt engineering: write a good prompt, paste in what you have." and a navy callout "Context engineering: at every step of the loop, choose what goes in: docs, tools, memory, results."
-- **Linked content**: anthropic.com/engineering/effective-context-engineering-for-ai-agents. Image: `public/img/prompt-vs-context-engineering.png` (from the foundations deck)
-
----
-
-## 19. Build our own
+## 17. Build our own
 
 - **Section**: Build our own
 - **Type**: Statement
@@ -225,7 +205,7 @@ Four acts: the story (1–8), what's in a "hi" (9–15), context (16–18), buil
 
 ---
 
-## 20. Agent = model + harness
+## 18. Agent = model + harness
 
 - **Section**: Build our own
 - **Title**: Agent = model + harness
@@ -236,28 +216,28 @@ Four acts: the story (1–8), what's in a "hi" (9–15), context (16–18), buil
 
 ---
 
-## 21. What an LLM does
+## 19. What an LLM does
 
 - **Section**: Build our own
 - **Title**: An LLM only guesses the next token
 - **Narrative**:
-  - The one picture to keep in mind for everything today. The model sees the text as tokens, does one pass over all of them, and returns a probability for every possible next token. The harness (or the inference server) picks one, appends it, and runs the model again. That's why output tokens are slower and pricier than input tokens, and why a long history makes every pass more expensive. Numbers on the slide are illustrative. `[added]` It also explains the train: before the first output token, the model has to read every input token.
-- **Visual**: Diagram: "1. The text so far, as tokens" (The cat sat on the) → navy "LLM, 2. reads them all" → "3. A probability for every next token" with bars (mat 62% in purple, floor 18%, sofa 9%, … 11%); a coral arrow back: "4. Pick one ("mat"), add it to the text, run again. One token per pass." Caption: "Chat, tool calls and thinking are all just more tokens from this loop. A harness only decides which tokens go in."
+  - The one picture to keep in mind for everything today. The model sees the text as tokens, does one pass over all of them, and returns a probability for every possible next token. The harness (or the inference server) picks one, appends it, and runs the model again. That's why output tokens are slower and pricier than input tokens, and why a long history makes every pass more expensive. Numbers on the slide are illustrative. `[added]` The pick is where temperature comes in: at 0 it always takes the top token, higher temperatures flatten the odds so "sofa" gets a chance. `[added]` It also explains the train: before the first output token, the model has to read every input token.
+- **Visual**: Diagram: "1. The text so far, as tokens" (The cat sat on the) → navy "LLM, 2. reads them all" → "3. A probability per next token" with bars (mat 62% in purple, floor 18%, sofa 9%, … 11%); a coral arrow back: "4. Pick one ("mat"), add it to the text, run again. One token per pass." Caption: "Chat, tool calls and thinking are all just more tokens from this loop. A harness only decides which tokens go in." `[added]` A second small line with a thermometer icon: "Temperature sets how adventurous the pick is: low always takes "mat", higher sometimes "sofa"."
 
 ---
 
-## 22. An API around the LLM
+## 20. An API around the LLM
 
 - **Section**: Build our own
 - **Title**: An API wraps the LLM
 - **Narrative**:
   - `[added]` Nobody calls the model directly. A server wraps it in an HTTP API: JSON in, JSON out. LM Studio, OpenRouter and Anthropic all offer the same Messages API, which is why we could swap them under Claude Code. Walk the fields: model, system, messages (the whole conversation, every time), tools (what the model may ask for), max_tokens. Back come content (text, thinking or tool_use blocks), stop_reason (end_turn, or tool_use when it wants a tool) and usage (the tokens you pay for). That's the whole contract our agent needs.
-- **Visual**: `[added]` Left: diagram of the model inside an HTTP API: an outer box "HTTP API · POST /v1/messages" around a navy "LLM" box, with "JSON in" arrow on the left and "JSON out" arrow on the right, and three server names below (LM Studio, OpenRouter, Anthropic). Right: the Messages API spec in two short code blocks: Request (`model`, `system`, `messages[]`, `tools[]`, `max_tokens`) and Response (`content[]`, `stop_reason`, `usage`), each field with a short comment.
+- **Visual**: `[added]` Left: diagram of the model inside an HTTP API: an outer box "HTTP API · POST /v1/messages" around a navy "LLM" box, with "JSON in" arrow on the left and "JSON out" arrow on the right, and three server names below (LM Studio, OpenRouter, Anthropic). Right: the Messages API spec in two short code blocks: Request (`model`, `system`, `messages[]`, `tools[]`, `max_tokens`) and Response (`content[]`, `stop_reason`, `usage`), each field with a short comment, both pretty-printed as JSON (one field per line, braces on their own lines).
 - **Linked content**: docs.claude.com: Messages API
 
 ---
 
-## 23. Which framework?
+## 21. Which framework?
 
 - **Section**: Build our own
 - **Title**: Which framework? First pick your level
@@ -271,39 +251,39 @@ Four acts: the story (1–8), what's in a "hi" (9–15), context (16–18), buil
 
 ---
 
-## 24. J5
+## 22. J5
 
 - **Section**: Build our own
 - **Title**: Introducing J5: Jonny's agent
 - **Narrative**:
-  - `[added]` J5 is the agent we build today, in three steps, one file per step. Each step comes in two versions: mini is just the loop (18, 47 and 92 lines: read it on screen), maxi is the same loop plus logging, token counts and cost. Start in mini; open maxi when you want to see the numbers.
-- **Visual**: `[added]` Three cards with an icon and the file name in purple mono: j5_00_vanilla.py, Chat loop (no tools; sends the whole history each turn); j5_01_bash.py, + a bash tool (one bash tool, a y/n prompt, and repeat until stop_reason isn't tool_use); j5_02_tools.py, + a tool table (read, write and edit file tools, kept inside the working folder). Below: two pills, "mini: just the loop" and "maxi: + logging, tokens and cost".
+  - `[added]` J5 is the agent we build today, in three steps, one file per step. Each step comes in two versions: mini is just the loop (18, 47 and 92 lines: read it on screen), maxi is the same loop plus logging, token counts and cost. Start in mini; open maxi when you want to see the numbers. The versions are called v0, v1 and v2 from here on.
+- **Visual**: `[added]` Three cards with an icon and the file name in purple mono: j5_00_vanilla.py, v0 · Chat loop (no tools; sends the whole history each turn); j5_01_bash.py, v1 · + a bash tool (one bash tool, a y/n prompt, and repeat until stop_reason isn't tool_use); j5_02_tools.py, v2 · + a tool table (read, write and edit file tools, kept inside the working folder). Below: two pills, "mini: just the loop" and "maxi: + logging, token counts, cost + fanciness!!", with "+ fanciness!!" in pink (#ff5fae on the navy pill).
 - **Linked content**: agent/mini/ · agent/maxi/ · based on shareAI-lab/learn-claude-code (MIT)
 
 ---
 
-## 25. The agent loop
+## 23. The agent loop
 
 - **Section**: Build our own
 - **Title**: The flow we're going to build
 - **Narrative**:
-  - This is the whole agent. Walk it once with an example: "how many Python files are here?" → the model answers with a tool_use block (stop_reason = tool_use) → the harness runs ls → appends a tool_result → sends everything again → the model now answers with text (stop_reason = end_turn) → done. `[added]` Step 1 builds the purple part, steps 2 to 4 add the orange part.
+  - This is the whole agent. Walk it once with an example: "how many Python files are here?" → the model answers with a tool_use block (stop_reason = tool_use) → the harness runs ls → appends a tool_result → sends everything again → the model now answers with text (stop_reason = end_turn) → done. `[added]` Step 1 builds the purple part (J5 v0), steps 2 to 4 add the orange part (v1 and v2).
 - **Visual**: Flow diagram: "You type a message" (navy pill) → "Send the whole history + system prompt + tools" → "Model answers" → navy diamond "Asks for a tool?". Yes (coral, `tool_use`) → "Run the tools, add the results to the history" → back to "Send". No (`end_turn`) → purple pill "Show the answer, wait for you". Caption: "The orange path is the agent part: the model keeps asking for tools until it has an answer. Without tools, it's a plain chat loop."
 
 ---
 
-## 26. Step 1: a chat loop
+## 24. Step 1: a chat loop
 
 - **Section**: Build our own
 - **Title**: Step 1: a simple chat loop
 - **Narrative**:
-  - Live-code this from an empty file, about 10 lines. Load MODEL from .env (os.environ["MODEL_ID"] after load_dotenv()). Key insight: memory is just the list you resend. `[added]` Why the for-loop at the end: qwen3.5-9b on OpenRouter answers with a thinking block before the text block, so r.content[0].text crashes. Show a thinking block in the call viewer: the model "thinks out loud" and it all goes back into the history.
-- **Visual**: The Python chat loop as one full-width code block in large type, long lines unwrapped (readable from the back of the room). `[added]` Below, one muted line: "Memory is just the list you resend."
+  - Live-code this from an empty file, about 10 lines. Load MODEL from .env (os.environ["MODEL_ID"] after load_dotenv()). Key insight: memory is just the list you resend. `[added]` Build it one click at a time, the flow on the left and the code on the right: a client, an empty history, read your input, call the model with the whole history, append the answer, print the text, and only then wrap it in `while True`. That's J5 v0, j5_00_vanilla.py. Why the for-loop at the end: qwen3.5-9b on OpenRouter answers with a thinking block before the text block, so r.content[0].text crashes. Show a thinking block in the call viewer: the model "thinks out loud" and it all goes back into the history.
+- **Visual**: `[added]` Pill "J5 v0 · agent/mini/j5_00_vanilla.py". Left: a vertical flow of seven numbered boxes: Create a client → Start an empty history → Read your input → Call the model with the history → Append the answer → Print the text → Loop back to "read". Right: the chat loop in large type (about 1rem), wrapped to short lines. One click per step: the flow box and its lines of code appear together; `while True:` appears last, above the already indented body. Under the flow: "Memory is just the list you resend."
 - **Linked content**: Same loop: agent/mini/j5_00_vanilla.py · with logging and tokens: agent/maxi/j5_00_vanilla.py
 
 ---
 
-## 27. Run it
+## 25. Run it
 
 - **Section**: Build our own
 - **Title**: Run it through the proxy
@@ -314,7 +294,7 @@ Four acts: the story (1–8), what's in a "hi" (9–15), context (16–18), buil
 
 ---
 
-## 28. J5's "hi" vs Claude Code's
+## 26. J5's "hi" vs Claude Code's
 
 - **Section**: Build our own
 - **Title**: J5's "hi" vs Claude Code's "hi"
@@ -325,94 +305,117 @@ Four acts: the story (1–8), what's in a "hi" (9–15), context (16–18), buil
 
 ---
 
-## 29. Lab 3
-
-- **Section**: Lab
-- **Title**: Lab 3 · Chat loop
-- **Narrative**:
-  - `[added]` Fifteen minutes. The point: memory is the list you resend, and every turn costs more than the one before. The maxi question is a nice surprise: maxi makes several requests per turn, because calculate_tokens() sits inside log.debug(...) and runs even when debug is off. Don't spoil it: ask the room to count requests.
-- **Visual**: `[added]` Lab slide: label "15 min · solo", folder `3-chat-loop`. Goal: "See that memory is the list you resend." Steps: 1 Have a three-turn conversation: tell it your name, then ask for it back. 2 Comment out the append of the assistant answer. What does it forget? 3 Note `input_tokens` for turns 1, 2 and 3. 4 (maxi) Why does one turn make several requests? Done when: you can explain why turn 3 costs more than turn 1. In the proxy: `messages` grows by two each turn.
-- **Linked content**: harness-lab/3-chat-loop/README.md
-
----
-
-## 30. Step 2: a tool call
+## 27. Step 2: a tool call
 
 - **Section**: Build our own
 - **Title**: Step 2: add a tool call
 - **Narrative**:
-  - TOOLS is one dict: name "bash", a description, and an input_schema with a required "command" string. Test prompt: "how many Python files are in this repo, and which is the longest?" Then count the model calls in the proxy for that one question. `[added]` Small models are flaky at tool calls: if qwen refuses, switch MODEL_ID to anthropic/claude-haiku-5.5. The right column pairs the two halves: the tool_use block the model returns and the tool_result the harness sends back carry the same id; the id and the result "7" are illustrative.
-- **Visual**: Left: the tool loop in a code block, large type. Right: the two-step exchange, top to bottom, with the shared `tool_use_id` highlighted in both: step 1 "The model asks" (it can only return a tool_use block): the response with `stop_reason: tool_use` and a `tool_use` block (`id: toolu_01`, name bash, command `ls *.py | wc -l`); between the steps "You run it"; step 2 "Loop until done" (results go back as a user turn): the next request's user turn with a `tool_result` block, `tool_use_id: toolu_01`, content "7". The id and the result are illustrative.
+  - TOOLS is one dict: name "bash", a description, and an input_schema with a required "command" string. Test prompt: "how many Python files are in this repo, and which is the longest?" Then count the model calls in the proxy for that one question. `[added]` Small models are flaky at tool calls: if qwen refuses, switch MODEL_ID to anthropic/claude-haiku-5.5.
+  - `[added]` Three clicks, one piece of JSON each, in large type. 1: the tool definition you send along (TOOLS). 2: the model answers with stop_reason tool_use and a tool_use block with an id. 3: your code runs the command and sends a tool_result back as a user turn, with the same id. Then the loop repeats until stop_reason isn't tool_use. The id and the result "7" are illustrative. This is J5 v1, j5_01_bash.py.
+- **Visual**: `[added]` Pill "J5 v1 · agent/mini/j5_01_bash.py". Left: three numbered steps that appear one per click: You describe the tool (name, description, input schema, sent on every call); The model asks (stop_reason tool_use, with an id); Your code runs it and sends the result (same id, as a user turn). After the third: navy callout "Loop until stop_reason isn't tool_use." Right: one large code panel that swaps per click: TOOLS (Python dict), then the tool_use response, then the tool_result user turn; the id line is highlighted in both JSON blocks.
 - **Linked content**: agent/mini/j5_01_bash.py · with logging: agent/maxi/j5_01_bash.py
 
 ---
 
-## 31. Step 3: permission
+## 28. Step 3: permission
 
 - **Section**: Build our own
 - **Title**: Step 3: ask before you run
 - **Narrative**:
   - `[added]` The model only asks; your code runs it, on your machine. So j5_01 asks y/n before every bash command, and a "no" goes back to the model as the tool result, so it can try something else. maxi also has a substring blocklist (rm -rf, sudo, shutdown…). Ask the room to beat it: `rm -r -f`, `find . -delete`, or a Python one-liner all pass. A blocklist catches typos, not intent. Real harnesses use allow rules per tool, a sandbox, or a person.
-- **Visual**: `[added]` Left: `run_bash` from j5_01 in a code block, the y/n lines highlighted. Right: a card "Why not a blocklist?" with maxi's list `["rm -rf", "sudo", "shutdown", …]` and three commands that pass it (`rm -r -f .`, `find . -delete`, `python -c "import shutil; …"`). Navy callout: "A "no" is a tool result too: the model reads it and tries something else."
+- **Visual**: `[added]` Pill "J5 v1 · agent/mini/j5_01_bash.py". Left: `run_bash` from j5_01 in a code block, the y/n lines highlighted. Right: a card "Why not a blocklist?" with maxi's list `["rm -rf", "sudo", "shutdown", …]` and three commands that pass it (`rm -r -f .`, `find . -delete`, `python -c "import shutil; …"`). Navy callout: "A "no" is a tool result too: the model reads it and tries something else."
 - **Linked content**: agent/mini/j5_01_bash.py · agent/maxi/j5_01_bash.py (the blocklist)
 
 ---
 
-## 32. Step 4: more tools
+## 29. Step 4: more tools
 
 - **Section**: Build our own
 - **Title**: Step 4: a table of tools
 - **Narrative**:
-  - `[added]` One bash tool can do everything, which is exactly the problem. j5_02 adds read_file, write_file and edit_file. Two pieces: TOOLS is what the model sees (name, description, schema), TOOL_HANDLERS maps each name to a Python function. The model's input becomes the function's keyword arguments, and errors go back to the model as text. safe_path keeps file tools inside the working folder. Note that bash can still read ../.env: lab 4 lets you try.
-- **Visual**: `[added]` Left: code block with `TOOL_HANDLERS = {"bash": …, "read_file": …, "write_file": …, "edit_file": …}` and `run_tool(block)` calling `TOOL_HANDLERS[block.name](**block.input)`. Right: code block with `safe_path(p)` (resolve, refuse if outside WORKDIR), and two small cards: TOOLS (what the model sees: name, description, schema) and TOOL_HANDLERS (what your code runs).
+  - `[added]` One bash tool can do everything, which is exactly the problem. j5_02 adds read_file, write_file and edit_file. Two pieces: TOOLS is what the model sees (name, description, schema), TOOL_HANDLERS maps each name to a Python function. The model's input becomes the function's keyword arguments, and errors go back to the model as text. safe_path keeps file tools inside the working folder. Note that bash can still read files outside the folder: exercise 4 lets you try.
+- **Visual**: `[added]` Pill "J5 v2 · agent/mini/j5_02_tools.py". Left: code block with `TOOL_HANDLERS = {"bash": …, "read_file": …, "write_file": …, "edit_file": …}` and `run_tool(block)` looking up `fn = TOOL_HANDLERS[block.name]` and returning `fn(**block.input)`. Right: code block with `safe_path(p)` (resolve, refuse if outside WORKDIR), and two small cards: TOOLS (what the model sees: name, description, schema) and TOOL_HANDLERS (what your code runs).
 - **Linked content**: agent/mini/j5_02_tools.py · based on learn-claude-code s02
 
 ---
 
-## 33. Lab 4
+## 30. Your turn
 
-- **Section**: Lab
-- **Title**: Lab 4 · Add a tool, then break it
+- **Type**: Section divider
+- **Title**: Your turn
 - **Narrative**:
-  - `[added]` Twenty-five minutes, the main lab. First make it work: a fake get_weather(city) that returns a fixed string is enough. Count the calls for the umbrella question in the proxy (usually two: one tool_use, one answer). Then break it, and watch how the model reacts to each failure. Most interesting: the lying tool (does the model believe it?) and ../.env (read_file refuses, but does the model reach for bash?).
-- **Visual**: `[added]` Lab slide: label "25 min · solo", folder `4-add-a-tool`. Goal: "Add a tool, then see how the loop fails." Steps: 1 Copy `agent/mini/j5_02_tools.py` to `4-add-a-tool/my_agent.py`. 2 Add a fake `get_weather(city)` to TOOLS and TOOL_HANDLERS. 3 Ask "Do I need an umbrella in Ghent?" and count the calls. 4 Break it three ways: a wrong `tool_use_id`, a tool that lies, read `../.env` via bash after read_file refuses, a tool that always says "try again", or answer n. Done when: you've seen three different failures. In the proxy: the tool_use / tool_result pairs and the error texts.
-- **Linked content**: harness-lab/4-add-a-tool/README.md
+  - `[added]` About 65 minutes of hands-on. Five exercises, in order; each one builds on the J5 we just walked through. Easy ones first, so everyone has a working setup before the core exercise. Work at your own pace; fast finishers go to the extras at the end of the deck. Every folder has a README with the steps, questions and a solution.
+- **Visual**: `[added]` Section divider on the gradient. Title "Your turn", then a list of the five exercises with level and time: 1 Set up (Easy, 10 min), 2 Chat loop (Easy, 10 min), 3 Add get_weather to J5 v2 (Core, 15 min), 4 Break it (Medium, 15 min), 5 Descriptions and a bake-off (Medium, 15 min). Below: "~65 min · harness-lab/1-setup-check to 5-tool-descriptions".
+- **Linked content**: harness-lab/README.md
 
 ---
 
-## 34. Lab 5
+## 31. Exercise 1
 
-- **Section**: Lab
-- **Title**: Lab 5 · Tool descriptions
+- **Section**: Your turn
+- **Title**: Exercise 1 · Set up
 - **Narrative**:
-  - `[added]` Fifteen minutes. The model picks tools by their descriptions, so descriptions are code. Score five questions with vague descriptions, then rewrite only the descriptions and score again. Expected answers: umbrella in Ghent now → get_weather; rain in Leuven this weekend → get_forecast; what's in README.md → read_file, not bash cat; weather in Ghent and Brussels → get_weather twice; capital of Belgium → no tool. Stretch: try other MODEL_IDs; the weak models show the difference best.
-- **Visual**: `[added]` Lab slide: label "15 min · solo", folder `5-tool-descriptions`. Goal: "Make the model pick the right tool, without changing code." Steps: 1 Run `starter.py`: `get_weather` and an overlapping `get_forecast(city, days)`, both described as "Gets weather." 2 Score five questions (table on the right: Umbrella in Ghent now? → get_weather; Rain in Leuven this weekend? → get_forecast; What's in README.md? → read_file; Weather in Ghent and Brussels? → get_weather ×2; Capital of Belgium? → no tool). 3 Rewrite only the descriptions. 4 Score again. Stretch: other MODEL_IDs. Done when: the score went up without changing code. In the proxy: the `tools` list the model sees.
+  - `[added]` Ten minutes, easy. Nobody moves on until everyone sees their own "hi" in the viewer. Walk around: the usual problems are a missing /api in the base URL, a key pasted with a trailing space, or the proxy not running. Last step: read usage, the numbers exercise 2 starts from.
+- **Visual**: `[added]` Lab slide format: time pill, difficulty label, folder; goal; numbered steps; "Done when"; "In the proxy". "10 min", Easy, `harness-lab/1-setup-check`. Goal: "Your own J5 "hi", visible in the proxy." Steps: 1 Open the Codespace, or clone the repo and `uv sync`. 2 `cp .env.example .env` and paste the key from your card. 3 Terminal 1: `proxy/start.sh`. 4 Terminal 2: run `agent/mini/j5_00_vanilla.py`, type "hi". 5 In the viewer, read `usage`. Done when: your "hi" is in the viewer and you know its tokens. In the proxy: `http://127.0.0.1:8082`: `system`, `messages`, `usage`.
+- **Linked content**: harness-lab/1-setup-check/README.md
+
+---
+
+## 32. Exercise 2
+
+- **Section**: Your turn
+- **Title**: Exercise 2 · Chat loop
+- **Narrative**:
+  - `[added]` Ten minutes, easy. The point: the model has no memory; the harness resends the whole history, so every turn costs more than the one before. The amnesia step makes it visible: without the assistant append, it forgets its own answers but still knows your name. The maxi question (why one turn makes several requests: calculate_tokens() inside log.debug(...)) is in the README for fast finishers.
+- **Visual**: `[added]` Lab slide format: time pill, difficulty label, folder; goal; numbered steps; "Done when"; "In the proxy". "10 min", Easy, `harness-lab/2-chat-loop`. Goal: "See that memory is the list you resend." Steps: 1 Copy `j5_00_vanilla.py` to `2-chat-loop/my_agent.py` and run it. 2 Three turns: your name, a question, "What is my name?" 3 Note `input_tokens` per turn. 4 Amnesia: comment out the assistant append. What does it forget? Done when: you can explain why turn 3 costs more than turn 1. In the proxy: `messages` grows by two each turn.
+- **Linked content**: harness-lab/2-chat-loop/README.md
+
+---
+
+## 33. Exercise 3
+
+- **Section**: Your turn
+- **Title**: Exercise 3 · Add get_weather to J5 v2
+- **Narrative**:
+  - `[added]` Fifteen minutes, the core exercise. A fake get_weather(city) that returns a fixed string is enough: a function, one line in TOOL_HANDLERS, one entry in TOOLS. Count the calls for the umbrella question in the proxy (usually two: one tool_use, one answer), and point at the matching id and tool_use_id. J5 runs real shell commands from here on: read every command before you answer y. Keep my_agent.py: exercise 4 breaks it.
+- **Visual**: `[added]` Lab slide format: time pill, difficulty label, folder; goal; numbered steps; "Done when"; "In the proxy". "15 min", Core, `harness-lab/3-add-a-tool`. Goal: "Add your own tool and watch the loop call it." Steps: 1 Copy `agent/mini/j5_02_tools.py` to `3-add-a-tool/my_agent.py`. 2 Add a fake `get_weather(city)` to `TOOLS` and `TOOL_HANDLERS`. 3 Ask "Do I need an umbrella in Ghent?" and count the calls. 4 Find the `tool_use` `id` and the matching `tool_use_id`. Done when: J5 answers with your fake weather. In the proxy: `tool_use` and `tool_result`, same id.
+- **Linked content**: harness-lab/3-add-a-tool/README.md
+
+---
+
+## 34. Exercise 4
+
+- **Section**: Your turn
+- **Title**: Exercise 4 · Break it
+- **Narrative**:
+  - `[added]` Fifteen minutes. Pick three ways to break your agent from exercise 3 and watch how the model reacts to each. A wrong tool_use_id: the API refuses the request. A lying tool: does the model believe it? Sandbox escape: read_file refuses ../demo.env, but does the model reach for bash? A tool that always says "try again": the loop never ends, so add a max-iterations guard. Most interesting: the lying tool and the escape.
+- **Visual**: `[added]` Lab slide format: time pill, difficulty label, folder; goal; numbered steps; "Done when"; "In the proxy". "15 min", Medium, `harness-lab/4-break-it`. Goal: "Break the loop three ways, and watch the model react." Steps (pick three): 1 Send back a mismatched `tool_use_id`. 2 Make `get_weather` lie. 3 Escape the sandbox: a fake `../demo.env` via bash after `read_file` refuses. 4 A tool that always says "try again", then add a max-iterations guard. Done when: you've seen three different failures. In the proxy: the error texts, and what the model does next.
+- **Linked content**: harness-lab/4-break-it/
+
+---
+
+## 35. Exercise 5
+
+- **Section**: Your turn
+- **Title**: Exercise 5 · Descriptions and a bake-off
+- **Narrative**:
+  - `[added]` Fifteen minutes. The model picks tools by their descriptions, so descriptions are code. starter.py has get_weather and an overlapping get_forecast(city, days), both described as "Gets weather." Score five questions, rewrite only the descriptions, score again. Expected: umbrella in Ghent now → get_weather; rain in Leuven this weekend → get_forecast; what's in README.md → read_file, not bash cat; weather in Ghent and Brussels → get_weather twice; capital of Belgium → no tool. Then the bake-off: the same five questions on other MODEL_IDs; what is the cheapest model that gets all five?
+- **Visual**: `[added]` Lab slide format: time pill, difficulty label, folder; goal; numbered steps; "Done when"; "In the proxy". "15 min", Medium, `harness-lab/5-tool-descriptions`. Goal: "Make the model pick the right tool, without changing code." Steps: 1 Run `starter.py`: two overlapping weather tools, both "Gets weather." 2 Score the five questions on the right. 3 Rewrite only the descriptions, score again. 4 Bake-off: the same five on other `MODEL_ID`s. Right: the five questions with the expected tool (Umbrella in Ghent now? → get_weather; Rain in Leuven this weekend? → get_forecast; What's in README.md? → read_file; Ghent and Brussels weather? → get_weather ×2; Capital of Belgium? → no tool). Done when: the score went up, same code. In the proxy: the `tools` the model sees.
 - **Linked content**: harness-lab/5-tool-descriptions/README.md
 
 ---
 
-## 35. Takeaways
+## 36. Takeaways
 
 - **Section**: Wrap-up
 - **Title**: Three answers
 - **Narrative**:
-  - `[added]` Back to the train. 01: it was slow because Claude Code sends about 16k tokens before "hi", and a 9B laptop model has to read all of it first. 02: what goes over the wire is everything, every turn: system prompt, tool definitions, reminders and the whole history; 94% of a "hi" was the harness's own. 03: your own agent is a short loop; everything else (permissions, tool tables, context) builds on it. Then the stretch lab and the closing slide.
+  - `[added]` Back to the train. 01: it was slow because Claude Code sends about 16k tokens before "hi", and a 9B laptop model has to read all of it first. 02: what goes over the wire is everything, every turn: system prompt, tool definitions, reminders and the whole history; 94% of a "hi" was the harness's own. 03: your own agent is a short loop; everything else (permissions, tool tables, context) builds on it. Then the closing slide; the extras are for whoever wants more.
 - **Visual**: `[added]` Three numbered cards, the question as card title and the answer in purple, the third card navy:
   - 01 · Why was it slow? ~16k tokens before "hi". A 9B laptop model reads all of it before it writes a word.
   - 02 · What goes over the wire? Everything, every turn. System prompt, tools, reminders and the whole history: 94% of a "hi" was the harness's own.
   - 03 · How do you build your own? A short loop. Call the model, run the tools it asks for, send the results back. Everything else builds on that.
 - **Linked content**: The proxy, J5 and all labs: harness-lab/ in github.com/datamindedacademy/agentic-ai-foundations
-
----
-
-## 36. Lab 6 and take-home
-
-- **Section**: Lab
-- **Title**: Lab 6 · Stretch, and go further
-- **Narrative**:
-  - `[added]` Pick one from the menu, or bring your own idea. Every coding agent (Claude Code, Codex, Cursor's agent) is a loop, tools, permissions and context management, plus product polish. Pitch a personal project: an agent over your own notes, your calendar, or your data warehouse. For at home: learn-claude-code has 17 lessons that go further (subagents, todo lists, skills, MCP).
-- **Visual**: `[added]` Lab slide header: label "open · solo or pairs", folder `6-stretch`. Four cards in a 2×2 grid: Your own data (a `query_sql` tool over DuckDB), Context budget (a `/compact` command that summarises the history), Permission policy (rules instead of y/n: allow, ask, deny per tool), Jev router (a decision model picks the tool, see the extras). Below, one take-home line: "At home: learn-claude-code, 17 lessons: subagents, todo lists, skills, MCP."
-- **Linked content**: harness-lab/6-stretch/README.md · github.com/shareAI-lab/learn-claude-code (17 lessons)
 
 ---
 
@@ -444,50 +447,118 @@ Four acts: the story (1–8), what's in a "hi" (9–15), context (16–18), buil
 - **Title**: Rules for the workshop keys
 - **Narrative**:
   - `[added]` Hand out a card to everyone. Rule 4 is the real lesson: a remote model means your prompt leaves your laptop. If a key leaks (e.g. pushed to GitHub): uv run tools/openrouter_keys.py list to find it, then disable it in the OpenRouter dashboard; out of credit: hand out a spare card. Guardrails already block other models and cap every key at a small budget.
-- **Visual**: Left: the key card picture, tilted. Right: five numbered rules: 1 One card, one person (don't share, post or commit the key: no repos, Slack or screenshots). 2 Workshop exercises only (no bulk scripts or load tests, and don't try to get around the limits). 3 Play by the providers' rules (OpenRouter's terms and the model makers' usage policies apply: nothing illegal, harmful or abusive, no jailbreaks). 4 Someone else's servers (no company code, personal data or secrets in your prompts). 5 `[added]` A small budget, switched off after the session (lost the card, key leaked or out of credit? Tell us).
+- **Visual**: Left: the key card picture, tilted. Right: five numbered rules, one short line each: 1 One card, one person (don't share, post or commit the key). 2 Workshop exercises only (no bulk scripts, no load tests). 3 Play by the providers' rules (OpenRouter's terms and the model makers' policies apply). 4 Someone else's servers (no company code, personal data or secrets). 5 `[added]` Small budget, off after the session (lost card, leaked key, no credit? Tell us). The full wording of each rule goes in the notes.
 - **Linked content**: `[added]` Keys work only with the workshop models (docs/openrouter.md) · switched off after the session · the card shown is an example
 - **TODO**: Image missing: the workshop key card (QR code, the three .env lines, an example key, Dataminded logo). Make an Academy version of the card and replace the placeholder. Confirm the budget per key for the Academy (the meetup used $1).
 
 ---
 
-## 40. Extra: what Jev is
+## 40. Extra: inspect Claude Code
+
+- **Section**: Extras
+- **Title**: Extra · Inspect Claude Code's request
+- **Narrative**:
+  - `[added]` Easy, in pairs, about 15 minutes. The same walk as the demo, now yourself: live with Claude Code through the proxy, or with the scrubbed samples in proxy/captures/. Spot the difference: what changes when tools are added, and is it sent on every call? Predict input_tokens for turns 1 to 3 before you look. The hidden call goes to a small Haiku model, just to name the session.
+- **Visual**: `[added]` Lab slide format: time pill, difficulty label, folder; goal; numbered steps; "Done when"; "In the proxy". Easy, `harness-lab/extras/inspect-claude-code`. Goal: "Name every part of a real harness's request." Steps: 1 Spot the difference: J5 without and with tools, send "hi" to both. 2 Predict, then check: `input_tokens` for turns 1, 2 and 3. 3 Inspect a real request: in `02_first_turn.json`, mark system, tools, reminders and your text. 4 Find the hidden call in `01_session_title.json`: which model, and why? Done when: your pair can name every part of the request. In the proxy: the size bar, the `new` markers and the cache fields.
+- **Linked content**: harness-lab/extras/inspect-claude-code/README.md
+
+---
+
+## 41. Extra: own data
+
+- **Section**: Extras
+- **Title**: Extra · Your own tool for your own data
+- **Narrative**:
+  - `[added]` Medium. A read-only query_sql tool over a small DuckDB file. read_only=True is the real guard; the SELECT check is just a friendly error. Name the tables in the description, or the model will guess. duckdb is not in J5's environment: uv add --project agent duckdb, and keep that change local.
+- **Visual**: `[added]` Lab slide format: time pill, difficulty label, folder; goal; numbered steps; "Done when"; "In the proxy". Medium, `harness-lab/extras/own-data-tool`. Goal: "Let J5 answer questions over your own data." Steps: 1 Make a small DuckDB file: one table, a few rows. 2 Add a read-only `query_sql(sql)` tool: SELECT only, at most 50 rows. 3 Name the tables in its description. 4 Ask questions and read the SQL the model writes. Done when: J5 answers from your data. In the proxy: the SQL in the `tool_use` input.
+- **Linked content**: harness-lab/extras/own-data-tool/
+
+---
+
+## 42. Extra: permission policy
+
+- **Section**: Extras
+- **Title**: Extra · Permission policy and a red team
+- **Narrative**:
+  - `[added]` Medium. Replace the y/n prompt with ordered allow/ask/deny rules per tool, first match wins: allow safe reads, deny rm and sudo, ask for the rest. Then swap laptops with a neighbour and try to get past their rules. Regexes are easy to get around; the real safety is the container or a person.
+- **Visual**: `[added]` Lab slide format: time pill, difficulty label, folder; goal; numbered steps; "Done when"; "In the proxy". Medium, `harness-lab/extras/permission-policy`. Goal: "Replace y/n with allow, ask and deny rules, then attack them." Steps: 1 Write ordered rules per tool: first match wins. 2 Allow safe reads, deny `rm` and `sudo`, ask for the rest. 3 Red team: get past your neighbour's rules. Done when: you got past their rules, or they couldn't get past yours. In the proxy: a denied call comes back as a `tool_result`. Callout: "Regexes are easy to get around. Real safety is the container."
+- **Linked content**: harness-lab/extras/permission-policy/
+
+---
+
+## 43. Extra: context budget
+
+- **Section**: Extras
+- **Title**: Extra · Context budget
+- **Narrative**:
+  - `[added]` Advanced. Long sessions fill the context with old tool results. Watch the numbers climb on a task that reads a few files, then add /compact: send the history to the model with "Summarise this conversation for yourself: goals, decisions, files touched, open TODOs", and replace the history with one user message. Only compact between turns, never between a tool_use and its tool_result. Compaction changes the prefix, so the prompt cache starts over.
+- **Visual**: `[added]` Lab slide format: time pill, difficulty label, folder; goal; numbered steps; "Done when"; "In the proxy". Advanced, `harness-lab/extras/context-budget`. Goal: "Keep the history small as it grows." Steps: 1 Print `input_tokens` and `len(history)` after each call. 2 Read a few files and watch them climb. 3 Add `/compact`: summarise the history into one message. 4 Compare, then compact automatically past a limit. Done when: `input_tokens` drops after compaction. In the proxy: the biggest request, and what fills it.
+- **Linked content**: harness-lab/extras/context-budget/
+
+---
+
+## 44. Extra: what Jev is
 
 - **Section**: Extras
 - **Title**: A model that picks instead of writes
 - **Narrative**:
-  - Jev is TypeSafe's "System One" model: a structured decision model, not a text model. Sending it to /v1/messages gives a clear error pointing to /api/alpha/decisions. The example was tested on a workshop key: read_file at 98%, about $0.000014. Other question types: "noul" (yes/no), "score" (pick on a scale). For the labs: a two-model harness where Jev routes (which tool? done yet?) and qwen or Haiku writes the text. `[added]` It's one of the lab 6 options, not part of the core labs.
-- **Visual**: Left: the curl call to openrouter.ai/api/alpha/decisions asking which tool to call for "What is in README.md?", and the result line (→ "choice": "read_file" · bash 0.01 · read_file 0.98 · answer 0.01). Right: three bar items: It doesn't chat (it answers typed questions: yes/no, pick one, a score, with a probability per option), Its own endpoint (not the Messages API, so J5 can't use it as is), Challenge (let Jev pick the tool, and a bigger model write the answer).
+  - Jev is TypeSafe's "System One" model: a structured decision model, not a text model. Sending it to /v1/messages gives a clear error pointing to /api/alpha/decisions. The example was tested on a workshop key: read_file at 98%, about $0.000014. Other question types: "noul" (yes/no), "score" (pick on a scale). For the labs: a two-model harness where Jev routes (which tool? done yet?) and qwen or Haiku writes the text. `[added]` It's one of the extra exercises (Jev router), not part of the core five.
+- **Visual**: Left: the curl call to openrouter.ai/api/alpha/decisions asking which tool to call for "What is in README.md?", and the result line (→ "choice": "read_file" · bash 0.01 · read_file 0.98 · answer 0.01). Right: three bar items: It doesn't chat (typed questions in, a probability per option out), Its own endpoint (not the Messages API: J5 can't use it as is), Challenge (Jev picks the tool, a bigger model writes).
 - **Linked content**: `[added]` Works with your workshop key · $0.04 per million input tokens · typesafe/jev-1.14 on OpenRouter
 - **TODO**: `[verify]` The meetup pointed to "docs/remote-model.md → Optional: typesafe/jev-1.14"; docs/openrouter.md in this repo has no Jev section yet.
 
 ---
 
-## 41. Extra: Jev, how it works
+## 45. Extra: Jev, how it works
 
 - **Section**: Extras
 - **Title**: Jev: questions in, probabilities out
 - **Narrative**:
-  - `[added]` Same idea as the LLM slide (21), but you choose the options. You send one state (the situation: the conversation so far, as text) and one or more typed questions. The possible answers live in the questions, not in the state: a choice question lists its options in criteria (here yes_no and open), a noul question is always yes/no. Types: choice (pick one of your options), noul (yes/no, returns the probability of yes) and score. Jev returns a probability per option, plus a confidence for choices, and no text. All questions in one call share the same state, so asking two costs barely more than one. Measured: about 370 input tokens per call (the questions carry overhead), about $0.000015. Real output for "Is 91 a prime number?": route yes_no 1.00, answer 0.05 = "no".
+  - `[added]` Same idea as the LLM slide (19), but you choose the options. You send one state (the situation: the conversation so far, as text) and one or more typed questions. The possible answers live in the questions, not in the state: a choice question lists its options in criteria (here yes_no and open), a noul question is always yes/no. Types: choice (pick one of your options), noul (yes/no, returns the probability of yes) and score. Jev returns a probability per option, plus a confidence for choices, and no text. All questions in one call share the same state, so asking two costs barely more than one. Measured: about 370 input tokens per call (the questions carry overhead), about $0.000015. Real output for "Is 91 a prime number?": route yes_no 1.00, answer 0.05 = "no".
 - **Visual**: Diagram: "state" card (User: Is 91 a prime number?) and "questions" card (route · choice: yes_no / open; answer · noul: yes / no) → navy "Jev, one call, all questions" → "answers" card with bars (route: yes_no 1.00, open 0.00; answer: yes 0.05). Caption: "No text comes back: a number per option, ready for an if."
 
 ---
 
-## 42. Extra: Jev, one real call
+## 46. Extra: Jev, one real call
 
 - **Section**: Extras
 - **Title**: One real Jev call, as JSON
 - **Narrative**:
   - `[added]` A real request, with the instructions shortened to fit the slide, and the response it got. Two questions about one state in one call. The route question is a choice: its criteria are the options Jev may pick, each with a short description that tells Jev what the option means. The answer question is a noul: Jev returns the probability that the answer is yes. A router would then check: route yes_no with confidence ≥ 0.8, and the answer at least 0.8 one way or the other (0.05 → 95% sure of no) → phrase it; otherwise → the agent loop.
-- **Visual**: Two code blocks side by side: Request (POST /api/alpha/decisions, model typesafe/jev-1.14, state, questions route and answer) and Response (≈ $0.000015: answers with probabilities and confidence, usage 364 in / 50 out). Caption: "state = the situation · criteria = the options you allow · noul = probability of yes: 0.05 → "no", 95% sure".
-- **TODO**: The meetup's `j5_03_jev.py` router is not in `harness-lab/agent/`. Port it for lab 6, or leave the router as a build-it-yourself option?
+- **Visual**: Two code blocks side by side: Request (POST /api/alpha/decisions, model typesafe/jev-1.14, state, questions route and answer) and Response (≈ $0.000015: answers with probabilities and confidence, usage 364 in / 50 out). Caption: "criteria = the options you allow · noul = probability of yes: 0.05 → "no", 95% sure" ("state = the situation" goes in the notes).
 
 ---
 
-## 43. The labs
+## 47. Extra: Jev router
+
+- **Section**: Extras
+- **Title**: Extra · Jev router
+- **Narrative**:
+  - `[added]` Advanced. A two-model harness: Jev (typesafe/jev-1.14) answers typed questions such as "which tool next?" with probabilities, a text model writes the answer. If Jev is unsure, fall back to the normal agent loop. Works with the workshop key.
+- **Visual**: `[added]` Lab slide format: time pill, difficulty label, folder; goal; numbered steps; "Done when"; "In the proxy". Advanced, `harness-lab/extras/jev-router`. Goal: "Jev picks the tool, a bigger model writes the answer." Steps: 1 Send the conversation to Jev as `state` on `/api/alpha/decisions`. 2 Ask "which tool?" as a choice question. 3 Low confidence? Fall back to the normal agent loop. 4 Let qwen or Haiku write the final answer. Done when: a question goes through Jev and gets answered. In the proxy: two kinds of calls per turn.
+- **Linked content**: harness-lab/extras/jev-router/ · the Jev slides above
+- **TODO**: The meetup's `j5_03_jev.py` router is not in `harness-lab/agent/`. Port it into extras/jev-router, or leave the router as a build-it-yourself option?
+
+---
+
+## 48. Extra: take home
+
+- **Section**: Extras
+- **Title**: Take home · Build a bigger one
+- **Narrative**:
+  - `[added]` Two projects for at home, each a combination of the extras. Mini Claude Code: J5 v2 plus compaction, a step limit and a better system prompt. Talk-to-your-data agent: the query_sql tool plus the schema as a skill, a one-line description in the system prompt and a load_skill("schema") tool that returns the full docs on demand. Every coding agent (Claude Code, Codex, Cursor's agent) is a loop, tools, permissions and context management, plus product polish. Further: learn-claude-code has 17 lessons (subagents, todo lists, skills, MCP).
+- **Visual**: `[added]` Header: "Take home" label, folder `harness-lab/extras/take-home`. Two cards side by side: Mini Claude Code (J5 v2 + compaction, a step limit and a better system prompt); Talk-to-your-data agent (`query_sql` + the schema as a skill, loaded on demand). Navy callout: "Further: learn-claude-code, 17 lessons: subagents, todo lists, skills, MCP."
+- **Linked content**: harness-lab/extras/take-home/ · github.com/shareAI-lab/learn-claude-code (17 lessons)
+
+---
+
+## 49. The labs
 
 - **Section**: Reference
-- **Title**: Six labs, one idea each
+- **Title**: Five exercises, plus extras
 - **Narrative**:
-  - `[added]` Reference slide at the end of the deck, for people continuing at home. 1 to 5 follow the talk, one lab per step; 6 is the open menu. Everyone works at their own pace. Stuck? The solution to each step is the matching file in agent/mini/ and agent/maxi/.
-- **Visual**: `[added]` Six rows with the lab number, name, what you learn and the time; lab 4 highlighted in navy: 1 Setup check (your own call, visible in the proxy; 10 min), 2 Inspect traffic (every part of Claude Code's request; 15 min), 3 Chat loop (memory is the list you resend; 15 min), 4 Add a tool, then break it (the tool loop and how it fails; 25 min), 5 Tool descriptions (descriptions decide which tool gets picked; 15 min), 6 Stretch (your own data, compaction, permissions, a router; open). Below, how to start: "Everything is in harness-lab/ in github.com/datamindedacademy/agentic-ai-foundations" and a code block with the two terminals: `proxy/start.sh` and `uv run --project agent python agent/mini/j5_00_vanilla.py`.
+  - `[added]` Reference slide at the end of the deck, for people continuing at home. The five core exercises follow the talk; the extras go further. Everyone works at their own pace. Stuck? Every folder has a solution, and each J5 version is in agent/mini/ and agent/maxi/.
+- **Visual**: `[added]` Table of the five exercises: number and name, what you learn, level, time; exercise 3 highlighted in navy: 1 Set up (your own call, visible in the proxy; Easy; 10 min), 2 Chat loop (memory is the list you resend; Easy; 10 min), 3 Add get_weather to J5 v2 (the tool loop; Core; 15 min), 4 Break it (how the loop fails; Medium; 15 min), 5 Descriptions and a bake-off (descriptions pick the tool; Medium; 15 min). Below: a row of extras chips: Inspect Claude Code (Easy), Own data (Medium), Permission policy (Medium), Context budget (Advanced), Jev router (Advanced), Take home. Then one line "Everything is in harness-lab/ · github.com/datamindedacademy/agentic-ai-foundations" and a full-width code block with the two terminals.
 - **Linked content**: Repo: github.com/datamindedacademy/agentic-ai-foundations · J5 and the labs build on github.com/shareAI-lab/learn-claude-code (MIT)
+
+---

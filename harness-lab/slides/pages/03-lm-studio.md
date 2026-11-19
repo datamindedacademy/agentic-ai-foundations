@@ -16,8 +16,8 @@ outline: 3
 </div>
 
 <style>
-.lab-steps li { font-size: 0.9rem; padding: 0.7rem 1rem 0.7rem 2.8rem; }
-.lab-steps li::before { top: 0.68rem; }
+.lab-steps li { font-size: 1.15rem; padding: 0.7rem 1rem 0.7rem 2.8rem; }
+.lab-steps li::before { top: 0.75rem; }
 </style>
 
 <!--

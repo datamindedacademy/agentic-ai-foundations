@@ -9,8 +9,8 @@ outline: 4
 <div class="grid mt-4" style="grid-template-columns: 1fr 17rem; gap: 2rem; align-items: center">
 <div class="todo-img" style="height: 19rem"><b>TODO: image</b>Screenshot: LM Studio developer tab, server running on 127.0.0.1:1234</div>
 <div class="flex flex-col gap-4">
-<div class="callout" style="font-size: 0.95rem">It speaks the Anthropic API: <code>POST /v1/messages</code></div>
-<p class="dm-muted text-sm">Same endpoint Claude Code talks to.</p>
+<div class="callout" style="font-size: 1.15rem">It speaks the Anthropic API: <code>POST /v1/messages</code></div>
+<p class="dm-muted" style="font-size: 1.05rem">Same endpoint Claude Code talks to.</p>
 </div>
 </div>
 

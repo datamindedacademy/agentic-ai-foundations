@@ -38,26 +38,36 @@ uv run --project agent python agent/maxi/j5_00_vanilla.py # terminal 2: J5
 
 Say hi, and watch the call appear in the viewer at <http://127.0.0.1:8082>. Details on the key and the models: [docs/openrouter.md](docs/openrouter.md).
 
-> ⚠️ From lab 4 on, J5 runs real shell commands. Read what you approve, or work in a Codespace.
+> ⚠️ From lab 3 on, J5 runs real shell commands. Read what you approve, or work in a Codespace.
 
 ## The labs
 
-Do them in order. Each lab has a goal, numbered steps, questions, what to look for in the proxy, and a collapsed solution for the walkthrough afterwards.
+One hands-on block after the build demo. Do the five core labs in order; fast finishers pick an extra. Each lab has a goal, numbered steps, questions, what to look for in the proxy, and a collapsed solution for the walkthrough afterwards.
 
-| Folder | Lab | You'll learn | Time |
+| Folder | Lab | You'll learn | Level | Time |
+|---|---|---|---|---|
+| [`1-setup-check`](1-setup-check/) | Setup check | Everything is wired up: your own `hi` in the viewer, and where the cost of a call shows | Easy | 10 min |
+| [`2-chat-loop`](2-chat-loop/) | The chat loop | The model is stateless; the harness resends the history every turn | Easy | 10 min |
+| [`3-add-a-tool`](3-add-a-tool/) | Add a tool | The agent loop: `tool_use` → run → `tool_result` → repeat | Core | 15 min |
+| [`4-break-it`](4-break-it/) | Break it | Wrong ids, lying tools, sandbox escapes, endless loops, and a max-iterations guard | Medium | 15 min |
+| [`5-tool-descriptions`](5-tool-descriptions/) | Tool descriptions | Descriptions are prompts; scoring tool choice is a mini eval; a model bake-off | Medium | 15 min |
+
+### Extras
+
+| Folder | Extra | What you build | Difficulty |
 |---|---|---|---|
-| [`1-setup-check`](1-setup-check/) | Setup check | Everything is wired up, and where the cost of a call shows | 10 min |
-| [`2-inspect-traffic`](2-inspect-traffic/) | Inspect the traffic (pairs) | What a real harness sends: system prompt, tools, reminders, hidden calls | 15 min |
-| [`3-chat-loop`](3-chat-loop/) | The chat loop | The model is stateless; the harness resends the history every turn | 15 min |
-| [`4-add-a-tool`](4-add-a-tool/) | Add a tool | The agent loop: `tool_use` → run → `tool_result` → repeat, and how it breaks | 25 min |
-| [`5-tool-descriptions`](5-tool-descriptions/) | Tool descriptions | Descriptions are prompts; scoring tool choice is a mini eval | 15 min |
-| [`6-stretch`](6-stretch/) | Stretch menu | Your own data, context budget, permissions, routing | at home |
+| [`extras/inspect-claude-code`](extras/inspect-claude-code/) | Inspect Claude Code's traffic | Name every part of a real harness's request: system prompt, tools, reminders, the hidden call | Easy |
+| [`extras/own-data-tool`](extras/own-data-tool/) | A tool on your own data | A read-only `query_sql` tool on a small DuckDB file | Medium |
+| [`extras/permission-policy`](extras/permission-policy/) | A permission policy | allow / ask / deny rules instead of y/n, then red-team your neighbour's rules | Medium |
+| [`extras/context-budget`](extras/context-budget/) | A context budget | `/compact`, or drop old tool results past a token limit | Advanced |
+| [`extras/jev-router`](extras/jev-router/) | A Jev router | A small decision model picks the tool, a bigger model writes the answer (idea and sketch) | Advanced |
+| [`extras/take-home`](extras/take-home/) | Take-home projects | A mini Claude Code, a talk-to-your-data agent, and the learn-claude-code lessons | Take home |
 
 Labs that change code start from a copy inside the lab folder, run from `harness-lab/` so `.env` is found:
 
 ```bash
-cp agent/mini/j5_02_tools.py 4-add-a-tool/my_agent.py
-uv run --project agent python 4-add-a-tool/my_agent.py
+cp agent/mini/j5_02_tools.py 3-add-a-tool/my_agent.py
+uv run --project agent python 3-add-a-tool/my_agent.py
 ```
 
 ## Troubleshooting
@@ -70,6 +80,7 @@ uv run --project agent python 4-add-a-tool/my_agent.py
 | `404` on every call | `ANTHROPIC_BASE_URL` must end in `/api` (`http://127.0.0.1:8080/api`). A 404 on only `count_tokens` is normal |
 | `401` | `ANTHROPIC_API_KEY` is missing or wrong |
 | `402` | Your key reached its spending limit. Ask the trainer for a new one |
+| `ModuleNotFoundError: No module named 'duckdb'` | Only the [own-data-tool](extras/own-data-tool/) extra needs it: `uv add --project agent duckdb` |
 | The model never calls tools | Small models are unreliable at tool use. Try `MODEL_ID=anthropic/claude-haiku-5.5` |
 
 ## Credits

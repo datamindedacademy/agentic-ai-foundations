@@ -18,4 +18,4 @@ An agent is a model plus a harness: put a proxy on the wire, read every call, th
 
 ## Labs
 
-`1-setup-check/`, `2-inspect-traffic/`, `3-chat-loop/`, `4-add-a-tool/`, `5-tool-descriptions/` and `6-stretch/` in `harness-lab/`, with J5 in `agent/` and the proxy in `proxy/`.
+One hands-on block of about 65 minutes after the build-up: `1-setup-check/`, `2-chat-loop/`, `3-add-a-tool/`, `4-break-it/` and `5-tool-descriptions/` in `harness-lab/`, plus extras in `harness-lab/extras/` (inspect-claude-code, own-data-tool, permission-policy, context-budget, jev-router, take-home). J5 lives in `agent/`, the proxy in `proxy/`.

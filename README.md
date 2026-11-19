@@ -37,7 +37,7 @@ The outline is the source of truth: change `slides/outline.md` first, then ask C
 
 ## Build your own harness (lab)
 
-Everything for the hands-on part lives in [`harness-lab/`](harness-lab/): its own slides, the J5 agent, the proxy and labs `1-setup-check` to `6-stretch`. Start with [harness-lab/README.md](harness-lab/README.md).
+Everything for the hands-on part lives in [`harness-lab/`](harness-lab/): its own slides, the J5 agent, the proxy, five core labs (`1-setup-check` to `5-tool-descriptions`) and extras in `harness-lab/extras/`. Start with [harness-lab/README.md](harness-lab/README.md).
 
 ## License
 

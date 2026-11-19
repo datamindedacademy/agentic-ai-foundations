@@ -31,13 +31,13 @@ proxy/start.sh
 | `qwen/qwen3.5-9b` | **Default.** Small and cheap, good enough for the labs | $0.10 / $0.15 |
 | `anthropic/claude-haiku-5.5` | Compare with a Claude model | $0.10 / $0.50 |
 | `google/gemma-4-26b-a4b-it` | A mid-size open model | $0.09 / $0.30 |
-| `mistralai/ministral-3b-2512` | A weak model: watch it get tool calls wrong (labs 4 and 5) | $0.10 / $0.10 |
+| `mistralai/ministral-3b-2512` | A weak model: watch it get tool calls wrong (labs 3 to 5) | $0.10 / $0.10 |
 | `deepseek/deepseek-v4.1-flash` | A strong open-weights model that isn't Claude, through the same Messages API | $0.15 / $0.60 |
 
 A full session of labs costs a few cents per person with any of them. Two things you'll notice in the proxy:
 
 - `count_tokens` calls come back as **404**: OpenRouter doesn't offer that endpoint. J5 ignores the error.
-- J5's cost summary is far too high: it calculates with Sonnet prices. Compare it with the real `usage` in the responses (lab 3).
+- J5's cost summary is far too high: it calculates with Sonnet prices. Compare it with the real `usage` in the responses (lab 2).
 
 ## Keep your key safe
 

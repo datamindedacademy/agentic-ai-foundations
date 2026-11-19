@@ -28,8 +28,9 @@ One message goes from J5 through the proxy to OpenRouter and back, and you can s
    uv run --project agent python agent/mini/j5_00_vanilla.py
    ```
 6. Type `hi` and press Enter. You get a short answer.
-7. Open the call viewer at <http://127.0.0.1:8082> (Codespaces: **Ports** tab, port 8082). Click the newest call.
-8. Quit J5 with Ctrl-C.
+7. Open the call viewer at <http://127.0.0.1:8082> (Codespaces: **Ports** tab, port 8082). Click the newest call: that is your own `hi` request, sent by J5.
+8. Scroll to the response and read `usage`. Write down `input_tokens` and `output_tokens`; lab 2 starts from these numbers.
+9. Quit J5 with Ctrl-C.
 
 ## Questions
 
@@ -43,7 +44,7 @@ One message goes from J5 through the proxy to OpenRouter and back, and you can s
 
 ## Done when
 
-Your `hi` and the model's answer both show in the viewer.
+Your own `hi` request and the model's answer show in the viewer, and you know your `input_tokens` and `output_tokens` for that call.
 
 Not working? See [troubleshooting](../README.md#troubleshooting).
 

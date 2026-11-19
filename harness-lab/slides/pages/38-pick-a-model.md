@@ -6,7 +6,7 @@ outline: 38
 
 # One key, five models
 
-<div class="grid" style="grid-template-columns: 25rem 1fr; gap: 1.6rem; align-items: start">
+<div class="grid" style="grid-template-columns: 27.5rem minmax(0, 1fr); gap: 1rem; align-items: start">
 <div class="env">
 
 ```bash
@@ -16,7 +16,7 @@ ANTHROPIC_API_KEY=sk-or-v1-...
 MODEL_ID=qwen/qwen3.5-9b
 ```
 
-<p class="text-xs dm-muted mt-3">Keep the <code>/api</code>: OpenRouter's Messages API lives under <code>openrouter.ai/api</code>.</p>
+<p class="dm-muted mt-3" style="font-size: 1rem">Keep the <code>/api</code>: OpenRouter's Messages API lives under <code>openrouter.ai/api</code>.</p>
 </div>
 <div class="dm-compare models">
 <table>
@@ -33,9 +33,10 @@ MODEL_ID=qwen/qwen3.5-9b
 </div>
 
 <style>
-.env .slidev-code { font-size: 0.8rem !important; line-height: 1.55 !important; }
-.models table { font-size: 0.72rem; }
-.models td:first-child { width: 14rem; font-family: monospace; font-size: 0.66rem; vertical-align: middle; }
+.env .slidev-code { font-size: 0.9rem !important; line-height: 1.55 !important; padding: 0.6rem 0.8rem !important; }
+.models table { font-size: 0.95rem; }
+.models td, .models th { padding: 0.35rem 0.6rem; vertical-align: middle; line-height: 1.25; }
+.models.dm-compare td:first-child { width: auto; font-family: monospace; font-size: 0.85rem; vertical-align: middle; white-space: nowrap; }
 .models tr.hi td:not(:first-child) { background: var(--dm-navy) !important; color: #fff; }
 </style>
 
