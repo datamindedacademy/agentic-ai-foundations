@@ -1,0 +1,49 @@
+/* Harness deck: small helpers on top of the Dataminded theme (../../slides/theme) */
+
+/* Navy variant of the theme's <Card>: <Card class="navy" ...> */
+.slidev-layout .dm-card.navy { background: var(--dm-navy); border-color: var(--dm-navy); }
+.slidev-layout .dm-card.navy .dm-card-title, .slidev-layout .dm-card.navy strong { color: #fff; }
+.slidev-layout .dm-card.navy .dm-card-body { color: #e5e6ff; }
+.slidev-layout .dm-card.navy .dm-card-badge { background: #fff; color: var(--dm-navy); }
+
+/* Image still to be added: <div class="todo-img"><b>TODO: image</b>what it shows</div> */
+.todo-img { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.3rem; padding: 1rem; border: 2px dashed var(--dm-purple); border-radius: 12px; background: var(--dm-card); color: var(--dm-muted); text-align: center; font-size: 0.68rem; line-height: 1.35; }
+.todo-img b { color: var(--dm-purple); font-size: 0.75rem; }
+
+/* Navy callout, as on the foundations deck */
+.callout { padding: 0.6rem 1rem; background: var(--dm-navy); color: #fff; border-radius: 12px; font-size: 0.8rem; line-height: 1.4; }
+.callout strong { color: var(--dm-lavender); }
+
+/* The theme shrinks inline code to 0.8em; keep code blocks at the size set on .slidev-code */
+.slidev-layout .slidev-code code { font-size: inherit; }
+
+/* Flow of boxes (terminal → harness → proxy → model): <div class="flow"><div class="sn navy">…</div><div class="step"><div class="arr">→</div><div class="sn">…</div></div></div> */
+.flow { display: flex; align-items: center; }
+.flow .step { display: flex; align-items: center; flex: 1; }
+.flow .arr { padding: 0 0.4rem; color: var(--dm-navy); font-size: 1.2rem; }
+.flow .sn { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.1rem; height: 5.4rem; padding: 0 0.6rem; border: 1.5px solid var(--dm-navy); border-radius: 12px; background: #fff; font-size: 0.8rem; color: var(--dm-navy); text-align: center; }
+.flow > .sn { flex: 0 0 8.5rem; }
+.flow .sn [class^="i-ph"] { font-size: 1.6rem; color: var(--dm-purple); }
+.flow .sn .sub { font-size: 0.6rem; color: var(--dm-muted); line-height: 1.25; }
+.flow .sn.navy { background: var(--dm-navy); color: #fff; }
+.flow .sn.navy [class^="i-ph"], .flow .sn.navy .sub { color: var(--dm-lavender); }
+.flow .sn b { color: inherit; }
+.flow.small .sn { height: 4.2rem; font-size: 0.72rem; }
+.flow.small .sn [class^="i-ph"] { font-size: 1.25rem; }
+
+/* Lab slides: goal, numbered steps, done when, in the proxy */
+.lab-meta { display: flex; align-items: center; gap: 0.7rem; margin: -0.2rem 0 0.7rem; font-size: 0.68rem; }
+.lab-meta .pill { padding: 0.15rem 0.7rem; border-radius: 999px; background: var(--dm-purple); color: #fff; font-weight: 700; }
+.lab-meta code { color: var(--dm-purple); }
+.lab-grid { display: grid; grid-template-columns: 1fr 15rem; gap: 1.4rem; align-items: start; }
+.lab-goal { font-size: 0.85rem; font-weight: 700; color: var(--dm-navy); margin-bottom: 0.6rem; }
+.lab-goal span { color: var(--dm-purple); text-transform: uppercase; font-size: 0.62rem; letter-spacing: 0.05em; margin-right: 0.4rem; }
+.lab-steps { list-style: none; counter-reset: st; padding: 0 !important; margin: 0 !important; display: flex; flex-direction: column; gap: 0.38rem; }
+.lab-steps li { counter-increment: st; position: relative; display: block; padding: 0.38rem 0.8rem 0.38rem 2.5rem; background: var(--dm-card); border: 1px solid var(--dm-card-border); border-radius: 10px; font-size: 0.72rem; line-height: 1.4; margin: 0 !important; }
+.lab-steps li::before { content: counter(st); position: absolute; left: 0.7rem; top: 0.36rem; width: 1.35rem; height: 1.35rem; border-radius: 999px; background: var(--dm-purple); color: #fff; font-weight: 700; font-size: 0.7rem; display: flex; align-items: center; justify-content: center; }
+.lab-steps li.stretch::before { content: "+"; background: #fff; color: var(--dm-purple); border: 1.5px solid var(--dm-purple); }
+.lab-side { display: flex; flex-direction: column; gap: 0.8rem; }
+.lab-side .lbl { font-size: 0.6rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.25rem; }
+.lab-side .callout .lbl { color: var(--dm-lavender); }
+.lab-proxy { padding: 0.6rem 0.9rem; border: 1.5px dashed var(--dm-purple); border-radius: 12px; font-size: 0.72rem; line-height: 1.4; color: var(--dm-navy); }
+.lab-proxy .lbl { color: var(--dm-purple); display: flex; align-items: center; gap: 0.3rem; }

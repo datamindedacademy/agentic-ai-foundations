@@ -4,7 +4,14 @@
   "features": {
     "ghcr.io/va-h/devcontainers-features/uv:1": {}
   },
-  "postCreateCommand": "uv sync",
+  // Root project, plus the two environments of the harness lab: J5 (harness-lab/agent) and mitmproxy (harness-lab/proxy).
+  "postCreateCommand": "uv sync && uv sync --project harness-lab/agent && uv sync --project harness-lab/proxy && ([ -f harness-lab/.env ] || cp harness-lab/.env.example harness-lab/.env)",
+  // 8080: the proxy the agent talks to. 8082: the live call viewer.
+  "forwardPorts": [8080, 8082],
+  "portsAttributes": {
+    "8080": { "label": "proxy", "onAutoForward": "silent" },
+    "8082": { "label": "call viewer", "onAutoForward": "openBrowser" }
+  },
   "customizations": {
     "vscode": {
       "extensions": ["ms-python.python", "ms-toolsai.jupyter", "charliermarsh.ruff"]
