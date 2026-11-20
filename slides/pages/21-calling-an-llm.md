@@ -34,8 +34,9 @@ timeline: chatgpt
 
 ```json
 // Response (first of three answers)
-{ "choices": [{ "message": { "content": "Fresh from our oven to your table." },
-                "finish_reason": "stop" }, ...],
+{ "choices": [{
+    "message": { "content": "Fresh from our oven to your table." },
+    "finish_reason": "stop" }, ...],
   "usage": { "prompt_tokens": 15, "completion_tokens": 27 } }
 ```
 
@@ -59,7 +60,9 @@ timeline: chatgpt
 
 <style>
 .api-call .slidev-code { font-size: 0.6rem !important; line-height: 1.3 !important; }
-.api-call .dm-compare td:first-child { width: 9.5rem; }
+.slidev-layout .api-call .dm-compare table { font-size: 0.6rem; width: 100%; }
+.slidev-layout .api-call .dm-compare th, .slidev-layout .api-call .dm-compare td { padding: 0.2rem 0.5rem; line-height: 1.3; }
+.slidev-layout .api-call .dm-compare td:first-child { width: 7.5rem; white-space: nowrap; }
 </style>
 
 <!--

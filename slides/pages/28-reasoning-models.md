@@ -6,8 +6,6 @@ timeline: reasoning
 
 # Reasoning models think before they answer
 
-<div class="tbc"><span class="i-ph-warning-bold"></span> To be checked</div>
-
 <div class="rsn mt-1">
 <div class="q">“A bat and a ball cost $1.10. The bat costs $1 more than the ball. How much is the ball?”</div>
 <div v-click class="row"><span class="lbl">Direct answer</span><span class="arrow">→</span><span class="ans bad"><span class="i-ph-x-circle-bold"></span> $0.10</span></div>
@@ -20,7 +18,6 @@ timeline: reasoning
 </div>
 
 <style>
-.tbc { position: absolute; top: -0.85rem; right: 0; display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.1rem 0.7rem; border-radius: 999px; border: 1.5px dashed var(--dm-purple); color: var(--dm-purple); font-size: 0.62rem; font-weight: 700; background: #fff; }
 .rsn { font-size: 0.78rem; }
 .rsn .q { font-weight: 700; margin-bottom: 0.9rem; font-size: 0.9rem; }
 .rsn .row { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.9rem; }
