@@ -8,236 +8,221 @@ outline: 1
 ---
 
 ---
-src: ./pages/02-four-agreements-make-this-session-work.md
+src: ./pages/02-an-agent-turns-slack-shares-into.md
 outline: 2
 ---
 
 ---
-src: ./pages/03-an-agent-turns-slack-shares-into.md
+src: ./pages/03-agentic-ai-in-production-meet-the-knowledge-agent.md
 outline: 3
 ---
 
 ---
-src: ./pages/04-most-of-atlas-is-engineering.md
+src: ./pages/04-we-built-this-deck-with-claude.md
 outline: 4
 ---
 
 ---
-src: ./pages/05-we-built-this-deck-with-claude.md
+src: ./pages/05-a-timeline-of-ai.md
 outline: 5
 ---
 
 ---
-src: ./pages/06-a-timeline-of-ai.md
+src: ./pages/06-turing-test.md
 outline: 6
 ---
 
 ---
-src: ./pages/07-turing-test.md
+src: ./pages/07-perceptron.md
 outline: 7
 ---
 
 ---
-src: ./pages/08-perceptron.md
+src: ./pages/08-deep-blue.md
 outline: 8
 ---
 
 ---
-src: ./pages/09-deep-blue.md
+src: ./pages/09-the-deep-learning-revolution.md
 outline: 9
 ---
 
 ---
-src: ./pages/10-the-deep-learning-revolution.md
+src: ./pages/10-deterministic-logic-vs-machine-learning.md
 outline: 10
 ---
 
 ---
-src: ./pages/11-deterministic-logic-vs-machine-learning.md
+src: ./pages/11-new-possibilities.md
 outline: 11
 ---
 
 ---
-src: ./pages/12-new-possibilities.md
+src: ./pages/12-reinforcement-learning-alphago.md
 outline: 12
 ---
 
 ---
-src: ./pages/13-reinforcement-learning-alphago.md
+src: ./pages/13-how-ai-reads-text.md
 outline: 13
 ---
 
 ---
-src: ./pages/14-vocabulary.md
+src: ./pages/14-recurrent-networks-forget.md
 outline: 14
 ---
 
 ---
-src: ./pages/15-how-ai-reads-text.md
+src: ./pages/15-transformer-attention.md
 outline: 15
 ---
 
 ---
-src: ./pages/16-recurrent-networks-forget.md
+src: ./pages/16-llm-architecture.md
 outline: 16
 ---
 
 ---
-src: ./pages/17-transformer-attention.md
+src: ./pages/17-training-llms.md
 outline: 17
 ---
 
 ---
-src: ./pages/18-llm-architecture.md
+src: ./pages/18-the-new-kid-on-the-block.md
 outline: 18
 ---
 
 ---
-src: ./pages/19-training-llms.md
+src: ./pages/19-slide.md
 outline: 19
 ---
 
 ---
-src: ./pages/20-the-new-kid-on-the-block.md
+src: ./pages/20-calling-an-llm.md
 outline: 20
 ---
 
 ---
-src: ./pages/21-slide.md
+src: ./pages/21-from-llm-to-chatbot.md
 outline: 21
 ---
 
 ---
-src: ./pages/22-calling-an-llm.md
+src: ./pages/22-components-of-a-chatbot.md
 outline: 22
 ---
 
 ---
-src: ./pages/23-from-llm-to-chatbot.md
+src: ./pages/23-accessing-the-outside-world.md
 outline: 23
 ---
 
 ---
-src: ./pages/24-components-of-a-chatbot.md
+src: ./pages/24-harness-and-agent.md
 outline: 24
 ---
 
 ---
-src: ./pages/25-accessing-the-outside-world.md
+src: ./pages/25-agentic-flow.md
 outline: 25
 ---
 
 ---
-src: ./pages/26-harness-and-agent.md
+src: ./pages/26-tool-types.md
 outline: 26
 ---
 
 ---
-src: ./pages/27-agentic-flow.md
+src: ./pages/27-reasoning-models.md
 outline: 27
 ---
 
 ---
-src: ./pages/28-tool-types.md
+src: ./pages/28-mcp.md
 outline: 28
 ---
 
 ---
-src: ./pages/29-reasoning-models.md
+src: ./pages/29-workflows-and-agents.md
 outline: 29
 ---
 
 ---
-src: ./pages/30-mcp.md
+src: ./pages/30-context-engineering.md
 outline: 30
 ---
 
 ---
-src: ./pages/31-workflows-and-agents.md
+src: ./pages/31-ai-task-length-doubles-about-every.md
 outline: 31
 ---
 
 ---
-src: ./pages/32-context-engineering.md
+src: ./pages/32-turing-test-today.md
 outline: 32
 ---
 
 ---
-src: ./pages/33-ai-task-length-doubles-about-every.md
+src: ./pages/33-harnesses-differ-in-how-much.md
 outline: 33
 ---
 
 ---
-src: ./pages/34-turing-test-today.md
+src: ./pages/34-accessing-models-and-costs.md
 outline: 34
 ---
 
 ---
-src: ./pages/35-harnesses-differ-in-how-much.md
+src: ./pages/35-ai-gets-embraced.md
 outline: 35
 ---
 
 ---
-src: ./pages/36-accessing-models-and-costs.md
+src: ./pages/36-specialised-models.md
 outline: 36
 ---
 
 ---
-src: ./pages/37-ai-gets-embraced.md
+src: ./pages/37-agentic-capabilities.md
 outline: 37
 ---
 
 ---
-src: ./pages/38-specialised-models.md
+src: ./pages/38-3-agentic-use-cases.md
 outline: 38
 ---
 
 ---
-src: ./pages/39-vocabulary.md
+src: ./pages/39-coding-agents.md
 outline: 39
 ---
 
 ---
-src: ./pages/40-agentic-capabilities.md
+src: ./pages/40-vibe-coding-vs-sdlc.md
 outline: 40
 ---
 
 ---
-src: ./pages/41-3-agentic-use-cases.md
+src: ./pages/41-talk-to-your-data.md
 outline: 41
 ---
 
 ---
-src: ./pages/42-coding-agents.md
+src: ./pages/42-tables-need-text-to-sql-documents.md
 outline: 42
 ---
 
 ---
-src: ./pages/43-vibe-coding-vs-sdlc.md
+src: ./pages/43-dark-factory.md
 outline: 43
 ---
 
 ---
-src: ./pages/44-talk-to-your-data.md
+src: ./pages/44-the-week.md
 outline: 44
 ---
 
 ---
-src: ./pages/45-tables-need-text-to-sql-documents.md
+src: ./pages/45-thank.md
 outline: 45
----
-
----
-src: ./pages/46-dark-factory.md
-outline: 46
----
-
----
-src: ./pages/47-vocabulary.md
-outline: 47
----
-
----
-src: ./pages/48-thank.md
-outline: 48
 ---
