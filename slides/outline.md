@@ -39,7 +39,25 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 2. Example 1: Slack shares to Knowledge Hub
+## 2. The week
+
+- **Section**: Introduction
+- **Title**: The week: where each topic gets its depth
+- **Narrative**:
+  - Overview of the week: where the topics of this session come back in depth. The same slide returns near the end. Today is the morning of day one. We start with the foundations and build a small harness of our own.
+  - Monday afternoon and Tuesday morning: context engineering, including RAG and building with MCP and skills. This is where the context window, tools and MCP from this session get hands-on.
+  - Tuesday afternoon: Talk to your data, with the roles and the difficulties we just touched on.
+  - Wednesday: agent evaluation in the morning, agents in production in the afternoon: tracing, cost, security and gateways.
+  - Thursday morning: agentic SDLC, the coding agents and the software life cycle from the last section. Thursday afternoon and Friday morning: the capstone, where you build your own agent. Friday afternoon: outlook and hot topics.
+- **Visual**: A dashed label "To be checked" in the header row. A week grid: columns Mon to Fri, rows Morning and Afternoon. Monday morning "Agentic AI foundations and your own harness" is highlighted in navy with the label "You are here". Cells: Mon afternoon Context engineering and RAG; Tue morning Context engineering: MCP and skills; Tue afternoon Talk to your data; Wed morning Agent evaluation; Wed afternoon Agents in production; Thu morning Agentic SDLC; Thu afternoon and Fri morning Capstone (purple outline); Fri afternoon Outlook and hot topics. Below, a muted line: "Context engineering runs from Monday afternoon to Tuesday morning. The capstone runs from Thursday afternoon to Friday morning."
+- **Linked content**:
+  - [Agentic AI Engineering Bootcamp](https://www.dataminded.com/academy/agentic-ai-bootcamp), dataminded.com
+  - Notion: AI Engineering School, Modules (older draft of the week) and the logbook entry "AI Academy: week schedule and module planning" (3 November 2026)
+- **TODO**: `[verify]` the exact slots. The grid follows the module team meeting of 3 November (hours per module, capstone Thursday afternoon to Friday morning, outlook on Friday afternoon). The older draft in Notion has the capstone on Friday and hot topics on Thursday afternoon. The public page lists five days, 30 November to 4 December 2026 in Leuven, without a day-by-day schedule.
+
+---
+
+## 3. Example 1: Slack shares to Knowledge Hub
 
 - **Section**: Dataminded examples
 - **Title**: An agent turns Slack shares into curated knowledge
@@ -56,7 +74,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 3. Example 2: the knowledge agent
+## 4. Example 2: the knowledge agent
 
 - **Section**: Dataminded examples
 - **Title**: Agentic AI in production: meet the knowledge agent
@@ -72,7 +90,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 4. How this deck is generated
+## 5. How this deck is generated
 
 - **Section**: Dataminded examples
 - **Title**: We built this deck with Claude Code, Slidev and a skill
@@ -89,7 +107,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 5. A timeline of AI
+## 6. A timeline of AI
 
 - **Section**: Timeline
 - **Type**: Section divider
@@ -100,7 +118,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 6. The Turing test
+## 7. The Turing test
 
 - **Section**: Timeline
 - **Timeline**: turing
@@ -119,7 +137,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 7. The perceptron
+## 8. The perceptron
 
 - **Section**: Timeline
 - **Timeline**: perceptron
@@ -138,7 +156,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 8. Deep Blue
+## 9. Deep Blue
 
 - **Section**: Timeline
 - **Timeline**: deepblue
@@ -159,7 +177,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 9. What enabled machine learning
+## 10. What enabled machine learning
 
 - **Section**: History
 - **Timeline**: boom
@@ -188,7 +206,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 10. What is machine learning?
+## 11. What is machine learning?
 
 - **Section**: History
 - **Timeline**: boom
@@ -213,7 +231,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 11. Machine learning solves new problems
+## 12. Machine learning solves new problems
 
 - **Section**: History
 - **Timeline**: boom
@@ -236,7 +254,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 12. Reinforcement learning and AlphaGo
+## 13. Reinforcement learning and AlphaGo
 
 - **Section**: Timeline
 - **Timeline**: boom
@@ -255,7 +273,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 13. How AI reads text
+## 14. How AI reads text
 
 - **Section**: Timeline
 - **Timeline**: boom
@@ -274,7 +292,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 14. The problem with recurrent networks
+## 15. The problem with recurrent networks
 
 - **Section**: Timeline
 - **Timeline**: boom
@@ -293,7 +311,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 15. Attention is all you need
+## 16. Attention is all you need
 
 - **Section**: Timeline
 - **Timeline**: transformer
@@ -312,7 +330,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 16. LLMs are neural networks
+## 17. LLMs are neural networks
 
 - **Section**: The LLM
 - **Timeline**: transformer
@@ -339,7 +357,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 17. Pre-training and limitations
+## 18. Pre-training and limitations
 
 - **Section**: The LLM
 - **Timeline**: gpt3
@@ -359,7 +377,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 18. The service that shook the world
+## 19. The service that shook the world
 
 - **Section**: History
 - **Timeline**: chatgpt
@@ -376,7 +394,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 19. A rollercoaster ride
+## 20. A rollercoaster ride
 
 - **Section**: History
 - **Timeline**: chatgpt
@@ -393,7 +411,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 20. Calling an LLM
+## 21. Calling an LLM
 
 - **Section**: The LLM
 - **Timeline**: chatgpt
@@ -417,7 +435,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 21. Chatbot: an LLM in a loop
+## 22. Chatbot: an LLM in a loop
 
 - **Section**: From LLM to agent
 - **Timeline**: chatgpt
@@ -440,7 +458,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 22. The building blocks of a chatbot
+## 23. The building blocks of a chatbot
 
 - **Section**: From LLM to agent
 - **Timeline**: chatgpt
@@ -461,7 +479,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 23. A chatbot with a tool
+## 24. A chatbot with a tool
 
 - **Section**: From LLM to agent
 - **Timeline**: tools
@@ -485,7 +503,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 24. Tools in the schema
+## 25. Tools in the schema
 
 - **Section**: From LLM to agent
 - **Timeline**: tools
@@ -505,7 +523,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 25. The agent loop
+## 26. The agent loop
 
 - **Section**: From LLM to agent
 - **Timeline**: tools
@@ -522,7 +540,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 26. Types of tools
+## 27. Types of tools
 
 - **Section**: From LLM to agent
 - **Timeline**: tools
@@ -544,7 +562,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 27. Reasoning models
+## 28. Reasoning models
 
 - **Section**: Timeline
 - **Timeline**: reasoning
@@ -568,7 +586,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 28. MCP servers
+## 29. MCP servers
 
 - **Section**: Timeline
 - **Timeline**: mcp
@@ -588,7 +606,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 29. Workflows and agents
+## 30. Workflows and agents
 
 - **Section**: Timeline
 - **Timeline**: workflows
@@ -606,7 +624,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 30. Context engineering
+## 31. Context engineering
 
 - **Section**: Timeline
 - **Timeline**: context
@@ -627,7 +645,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 31. AI completes ever longer tasks
+## 32. AI completes ever longer tasks
 
 - **Section**: History
 - **Timeline**: agents
@@ -646,7 +664,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 32. The Turing test today
+## 33. The Turing test today
 
 - **Section**: Timeline
 - **Timeline**: turing2
@@ -663,7 +681,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 33. The harness landscape
+## 34. The harness landscape
 
 - **Section**: From LLM to agent
 - **Timeline**: agents
@@ -690,7 +708,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 34. Accessing the models and what it costs
+## 35. Accessing the models and what it costs
 
 - **Section**: Timeline
 - **Timeline**: agents
@@ -715,7 +733,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 35. AI in systems
+## 36. AI in systems
 
 - **Section**: History
 - **Timeline**: agents
@@ -746,7 +764,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 36. Models beyond text
+## 37. Models beyond text
 
 - **Section**: Timeline
 - **Timeline**: agents
@@ -766,7 +784,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 37. Agentic capabilities
+## 38. Agentic capabilities
 
 - **Section**: Agentic capabilities
 - **Type**: Section divider
@@ -774,7 +792,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 38. Three areas
+## 39. Three areas
 
 - **Section**: Agentic capabilities
 - **Title**: 3 agentic use cases
@@ -788,7 +806,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 39. Why agentic software delivery is a hot topic
+## 40. Why agentic software delivery is a hot topic
 
 - **Section**: Agentic software delivery
 - **Title**: Coding agents
@@ -808,7 +826,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 40. Vibe coding vs full SDLC
+## 41. Vibe coding vs full SDLC
 
 - **Section**: Agentic software delivery
 - **Title**: Vibe coding vs SDLC
@@ -829,7 +847,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 41. What makes talk to your data hard
+## 42. What makes talk to your data hard
 
 - **Section**: Talk to your data
 - **Title**: Talk to your data
@@ -845,7 +863,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 42. Text-to-SQL and RAG
+## 43. Text-to-SQL and RAG
 
 - **Section**: Talk to your data
 - **Title**: Tables need text-to-SQL, documents need RAG
@@ -864,7 +882,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 43. Automate business processes
+## 44. Automate business processes
 
 - **Section**: Business processes
 - **Title**: Dark factory
@@ -882,7 +900,25 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 44. Build your own harness
+## 45. The week
+
+- **Section**: Intermezzo
+- **Title**: The week: where each topic gets its depth
+- **Narrative**:
+  - Between the two parts: the foundations are done, next we build a small harness of our own. Where the topics come back in depth during the week. Today is the morning of day one.
+  - Monday afternoon and Tuesday morning: context engineering, including RAG and building with MCP and skills. This is where the context window, tools and MCP from this session get hands-on.
+  - Tuesday afternoon: Talk to your data, with the roles and the difficulties we just touched on.
+  - Wednesday: agent evaluation in the morning, agents in production in the afternoon: tracing, cost, security and gateways.
+  - Thursday morning: agentic SDLC, the coding agents and the software life cycle from the last section. Thursday afternoon and Friday morning: the capstone, where you build your own agent. Friday afternoon: outlook and hot topics.
+- **Visual**: A dashed label "To be checked" in the header row. A week grid: columns Mon to Fri, rows Morning and Afternoon. Monday morning "Agentic AI foundations and your own harness" is highlighted in navy with the label "You are here". Cells: Mon afternoon Context engineering and RAG; Tue morning Context engineering: MCP and skills; Tue afternoon Talk to your data; Wed morning Agent evaluation; Wed afternoon Agents in production; Thu morning Agentic SDLC; Thu afternoon and Fri morning Capstone (purple outline); Fri afternoon Outlook and hot topics. Below, a muted line: "Context engineering runs from Monday afternoon to Tuesday morning. The capstone runs from Thursday afternoon to Friday morning."
+- **Linked content**:
+  - [Agentic AI Engineering Bootcamp](https://www.dataminded.com/academy/agentic-ai-bootcamp), dataminded.com
+  - Notion: AI Engineering School, Modules (older draft of the week) and the logbook entry "AI Academy: week schedule and module planning" (3 November 2026)
+- **TODO**: `[verify]` the exact slots. The grid follows the module team meeting of 3 November (hours per module, capstone Thursday afternoon to Friday morning, outlook on Friday afternoon). The older draft in Notion has the capstone on Friday and hot topics on Thursday afternoon. The public page lists five days, 30 November to 4 December 2026 in Leuven, without a day-by-day schedule.
+
+---
+
+## 46. Build your own harness
 
 - **Type**: Section divider
 - **Title**: Build your own harness
@@ -892,7 +928,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 45. Once upon a time
+## 47. Once upon a time
 
 - **Section**: The story
 - **Title**: Once upon a time, on a train…
@@ -903,7 +939,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 46. LM Studio
+## 48. LM Studio
 
 - **Section**: The story
 - **Title**: LM Studio, Qwen, and a chat
@@ -915,7 +951,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 47. A local server
+## 49. A local server
 
 - **Section**: The story
 - **Title**: Developer mode has a server
@@ -927,7 +963,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 48. Claude Code on Qwen
+## 50. Claude Code on Qwen
 
 - **Section**: The story
 - **Title**: So I pointed Claude Code at it
@@ -938,7 +974,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 49. The wait
+## 51. The wait
 
 - **Section**: The story
 - **Type**: Statement
@@ -950,7 +986,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 50. The proxy
+## 52. The proxy
 
 - **Section**: The story
 - **Title**: So I put a proxy in the middle
@@ -963,7 +999,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 51. What's in a "hi!": the request
+## 53. What's in a "hi!": the request
 
 - **Section**: What's in a "hi"
 - **Title**: POST /v1/messages, abridged
@@ -975,7 +1011,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 52. What's in a "hi!"
+## 54. What's in a "hi!"
 
 - **Section**: What's in a "hi"
 - **Title**: 65,741 characters sent. You typed 3.
@@ -986,7 +1022,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 53. System-reminders
+## 55. System-reminders
 
 - **Section**: What's in a "hi"
 - **Title**: Your "hi" arrives with company
@@ -998,7 +1034,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 54. The system prompt
+## 56. The system prompt
 
 - **Section**: What's in a "hi"
 - **Title**: Things you find in the system prompt
@@ -1009,7 +1045,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 55. Also in the traffic
+## 57. Also in the traffic
 
 - **Section**: What's in a "hi"
 - **Title**: What you don't see in the UI
@@ -1020,7 +1056,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 56. ~16,000 tokens before "hi"
+## 58. ~16,000 tokens before "hi"
 
 - **Section**: What's in a "hi"
 - **Type**: Statement
@@ -1031,7 +1067,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 57. Context engineering
+## 59. Context engineering
 
 - **Section**: Context
 - **Title**: From prompt engineering to context engineering
@@ -1042,7 +1078,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 58. How big is the context?
+## 60. How big is the context?
 
 - **Section**: Context
 - **Title**: Context window ≈ five Harry Potter books
@@ -1053,7 +1089,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 59. Size vs performance
+## 61. Size vs performance
 
 - **Section**: Context
 - **Title**: More context is not better context
@@ -1064,7 +1100,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 60. Build our own
+## 62. Build our own
 
 - **Section**: Build our own
 - **Type**: Statement
@@ -1075,7 +1111,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 61. Agent = model + harness
+## 63. Agent = model + harness
 
 - **Section**: Build our own
 - **Title**: Agent = model + harness
@@ -1086,7 +1122,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 62. What an LLM does
+## 64. What an LLM does
 
 - **Section**: Build our own
 - **Title**: An LLM only guesses the next token
@@ -1096,7 +1132,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 63. An API around the LLM
+## 65. An API around the LLM
 
 - **Section**: Build our own
 - **Title**: An API wraps the LLM
@@ -1107,7 +1143,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 64. Which framework?
+## 66. Which framework?
 
 - **Section**: Build our own
 - **Title**: Which framework? First pick your level
@@ -1121,7 +1157,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 65. J5
+## 67. J5
 
 - **Section**: Build our own
 - **Title**: Introducing J5: Jonny's agent
@@ -1132,7 +1168,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 66. The agent loop
+## 68. The agent loop
 
 - **Section**: Build our own
 - **Title**: The flow we're going to build
@@ -1142,7 +1178,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 67. The chat loop flow
+## 69. The chat loop flow
 
 - **Section**: Build our own
 - **Title**: Start without tools: a chat loop
@@ -1152,7 +1188,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 68. One API call
+## 70. One API call
 
 - **Section**: Build our own
 - **Title**: One call to the API
@@ -1163,7 +1199,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 69. Step 1: a chat loop
+## 71. Step 1: a chat loop
 
 - **Section**: Build our own
 - **Title**: Step 1: a simple chat loop
@@ -1174,7 +1210,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 70. Run it
+## 72. Run it
 
 - **Section**: Build our own
 - **Title**: Run it through the proxy
@@ -1185,7 +1221,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 71. J5's "hi" vs Claude Code's
+## 73. J5's "hi" vs Claude Code's
 
 - **Section**: Build our own
 - **Title**: J5's "hi" vs Claude Code's "hi"
@@ -1196,7 +1232,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 72. Flow: step 2
+## 74. Flow: step 2
 
 - **Section**: Build our own
 - **Title**: Step 2 adds: the model can ask for a tool
@@ -1206,7 +1242,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 73. Step 2: a tool call
+## 75. Step 2: a tool call
 
 - **Section**: Build our own
 - **Title**: Step 2: add a tool call
@@ -1218,7 +1254,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 74. Flow: step 3
+## 76. Flow: step 3
 
 - **Section**: Build our own
 - **Title**: Step 3 adds: ask before you run
@@ -1228,7 +1264,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 75. Step 3: permission
+## 77. Step 3: permission
 
 - **Section**: Build our own
 - **Title**: Step 3: ask before you run
@@ -1239,7 +1275,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 76. Flow: step 4
+## 78. Flow: step 4
 
 - **Section**: Build our own
 - **Title**: Step 4 adds: a table of tools
@@ -1249,7 +1285,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 77. Step 4: more tools
+## 79. Step 4: more tools
 
 - **Section**: Build our own
 - **Title**: Step 4: a table of tools
@@ -1260,7 +1296,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 78. Your turn
+## 80. Your turn
 
 - **Type**: Section divider
 - **Title**: Your turn
@@ -1271,7 +1307,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 79. Exercise 1
+## 81. Exercise 1
 
 - **Section**: Your turn
 - **Title**: Exercise 1 · Set up
@@ -1282,7 +1318,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 80. Exercise 2
+## 82. Exercise 2
 
 - **Section**: Your turn
 - **Title**: Exercise 2 · Chat loop
@@ -1293,7 +1329,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 81. Exercise 3
+## 83. Exercise 3
 
 - **Section**: Your turn
 - **Title**: Exercise 3 · Add get_weather to J5 v2
@@ -1304,7 +1340,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 82. Exercise 4
+## 84. Exercise 4
 
 - **Section**: Your turn
 - **Title**: Exercise 4 · Break it
@@ -1315,7 +1351,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 83. Exercise 5
+## 85. Exercise 5
 
 - **Section**: Your turn
 - **Title**: Exercise 5 · Descriptions and a bake-off
@@ -1326,7 +1362,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 84. Takeaways
+## 86. Takeaways
 
 - **Section**: Wrap-up
 - **Title**: Three answers
@@ -1340,25 +1376,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 85. The week
-
-- **Section**: Intermezzo
-- **Title**: The week: where each topic gets its depth
-- **Narrative**:
-  - Closing slide of the session: where the topics of this session come back in depth during the week. Today is the morning of day one. We start with the foundations and build a small harness of our own.
-  - Monday afternoon and Tuesday morning: context engineering, including RAG and building with MCP and skills. This is where the context window, tools and MCP from this session get hands-on.
-  - Tuesday afternoon: Talk to your data, with the roles and the difficulties we just touched on.
-  - Wednesday: agent evaluation in the morning, agents in production in the afternoon: tracing, cost, security and gateways.
-  - Thursday morning: agentic SDLC, the coding agents and the software life cycle from the last section. Thursday afternoon and Friday morning: the capstone, where you build your own agent. Friday afternoon: outlook and hot topics.
-- **Visual**: A dashed label "To be checked" in the header row. A week grid: columns Mon to Fri, rows Morning and Afternoon. Monday morning "Agentic AI foundations and your own harness" is highlighted in navy with the label "You are here". Cells: Mon afternoon Context engineering and RAG; Tue morning Context engineering: MCP and skills; Tue afternoon Talk to your data; Wed morning Agent evaluation; Wed afternoon Agents in production; Thu morning Agentic SDLC; Thu afternoon and Fri morning Capstone (purple outline); Fri afternoon Outlook and hot topics. Below, a muted line: "Context engineering runs from Monday afternoon to Tuesday morning. The capstone runs from Thursday afternoon to Friday morning."
-- **Linked content**:
-  - [Agentic AI Engineering Bootcamp](https://www.dataminded.com/academy/agentic-ai-bootcamp), dataminded.com
-  - Notion: AI Engineering School, Modules (older draft of the week) and the logbook entry "AI Academy: week schedule and module planning" (3 November 2026)
-- **TODO**: `[verify]` the exact slots. The grid follows the module team meeting of 3 November (hours per module, capstone Thursday afternoon to Friday morning, outlook on Friday afternoon). The older draft in Notion has the capstone on Friday and hot topics on Thursday afternoon. The public page lists five days, 30 November to 4 December 2026 in Leuven, without a day-by-day schedule.
-
----
-
-## 86. Thank you
+## 87. Thank you
 
 - **Type**: End
 - **Title**: Thank you
@@ -1368,7 +1386,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 87. Extra: pick a model
+## 88. Extra: pick a model
 
 - **Section**: Extras
 - **Title**: One key, five models
@@ -1379,7 +1397,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 88. Extra: workshop keys
+## 89. Extra: workshop keys
 
 - **Section**: Extras
 - **Title**: Rules for the workshop keys
@@ -1391,7 +1409,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 89. Extra: inspect Claude Code
+## 90. Extra: inspect Claude Code
 
 - **Section**: Extras
 - **Title**: Extra · Inspect Claude Code's request
@@ -1402,7 +1420,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 90. Extra: own data
+## 91. Extra: own data
 
 - **Section**: Extras
 - **Title**: Extra · Your own tool for your own data
@@ -1413,7 +1431,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 91. Extra: permission policy
+## 92. Extra: permission policy
 
 - **Section**: Extras
 - **Title**: Extra · Permission policy and a red team
@@ -1424,7 +1442,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 92. Extra: context budget
+## 93. Extra: context budget
 
 - **Section**: Extras
 - **Title**: Extra · Context budget
@@ -1435,7 +1453,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 93. Extra: what Jev is
+## 94. Extra: what Jev is
 
 - **Section**: Extras
 - **Title**: A model that picks instead of writes
@@ -1447,7 +1465,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 94. Extra: Jev, how it works
+## 95. Extra: Jev, how it works
 
 - **Section**: Extras
 - **Title**: Jev: questions in, probabilities out
@@ -1457,7 +1475,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 95. Extra: Jev, one real call
+## 96. Extra: Jev, one real call
 
 - **Section**: Extras
 - **Title**: One real Jev call, as JSON
@@ -1467,7 +1485,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 96. Extra: Jev router
+## 97. Extra: Jev router
 
 - **Section**: Extras
 - **Title**: Extra · Jev router
@@ -1479,7 +1497,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 97. Extra: take home
+## 98. Extra: take home
 
 - **Section**: Extras
 - **Title**: Take home · Build a bigger one
@@ -1490,7 +1508,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 98. The labs
+## 99. The labs
 
 - **Section**: Reference
 - **Title**: Five exercises, plus extras
