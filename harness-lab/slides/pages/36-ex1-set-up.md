@@ -1,7 +1,7 @@
 ---
 tag: Your turn
 source: 'harness-lab/1-setup-check/README.md'
-outline: 31
+outline: 36
 ---
 
 # Exercise 1 · Set up

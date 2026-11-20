@@ -1,7 +1,7 @@
 ---
 tag: Extras
 source: 'cp .env.example .env · docs/openrouter.md'
-outline: 38
+outline: 43
 ---
 
 # One key, five models

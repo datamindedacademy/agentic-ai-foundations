@@ -1,7 +1,7 @@
 ---
 tag: Extras
 source: 'harness-lab/extras/permission-policy/'
-outline: 42
+outline: 47
 ---
 
 # Extra · Permission policy and a red team

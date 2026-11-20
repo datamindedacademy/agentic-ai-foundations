@@ -267,23 +267,44 @@ Four acts: the story (1–7), what's in a "hi" (8–13), context (14–16), buil
 - **Section**: Build our own
 - **Title**: The flow we're going to build
 - **Narrative**:
-  - This is the whole agent. Walk it once with an example: "how many Python files are here?" → the model answers with a tool_use block (stop_reason = tool_use) → the harness runs ls → appends a tool_result → sends everything again → the model now answers with text (stop_reason = end_turn) → done. `[added]` Step 1 builds the purple part (J5 v0), steps 2 to 4 add the orange part (v1 and v2).
-- **Visual**: Flow diagram: "You type a message" (navy pill) → "Send the whole history + system prompt + tools" → "Model answers" → navy diamond "Asks for a tool?". Yes (coral, `tool_use`) → "Run the tools, add the results to the history" → back to "Send". No (`end_turn`) → purple pill "Show the answer, wait for you". Caption: "The orange path is the agent part: the model keeps asking for tools until it has an answer. Without tools, it's a plain chat loop."
+  - This is the whole agent. Walk it once with an example: "how many Python files are here?" → the model answers with a tool_use block (stop_reason = tool_use) → the harness runs ls → appends a tool_result → sends everything again → the model now answers with text (stop_reason = end_turn) → done. `[added]` We won't build it in one go: the next slides strip it down to the chat loop and add one piece per step.
+- **Visual**: `[added]` Drawn with the AgentFlow component (components/AgentFlow.vue), full flow, no highlight. Flow diagram: "You type a message" (navy pill) → "Send the whole history + system prompt + tools" → "Model answers" → navy diamond "Asks for a tool?". Yes (coral, `tool_use`) → "Run the tools, add the results to the history" → back to "Send". No (`end_turn`) → purple pill "Show the answer, wait for you". Caption: "The orange path is the agent part: the model keeps asking for tools until it has an answer. Without tools, it's a plain chat loop."
 
 ---
 
-## 24. Step 1: a chat loop
+## 24. The chat loop flow
+
+- **Section**: Build our own
+- **Title**: Start without tools: a chat loop
+- **Narrative**:
+  - `[added]` Strip the flow down to what step 1 builds: you type, the harness sends the whole history plus the system prompt, the model answers, you see the answer, and the next message goes around again. No diamond, no tools. Each step after this adds one piece to this picture.
+- **Visual**: `[added]` The AgentFlow component (components/AgentFlow.vue) at step 1: You type → Send the whole history + system prompt → Model answers → purple arrow straight to "Show the answer, wait for you"; a grey dashed line back to "You type" labelled "next message: back to the top". Same positions as the full flow, so the picture grows in place. Caption: "No tools yet: the model answers, you read it, you type again. That's step 1, J5 v0."
+
+---
+
+## 25. One API call
+
+- **Section**: Build our own
+- **Title**: One call to the API
+- **Narrative**:
+  - `[added]` What "send the whole history" means on the wire. One POST with model, system, messages and max_tokens. The system prompt is not a message: in the Anthropic API it's a separate top-level `system` field (OpenAI puts it in the messages as a system or developer role). J5 has one: "You are J5, a coding agent. Be brief." Two roles, user and assistant, taking turns. No memory, so to ask "what's my name?" you resend the earlier turns. The response is one assistant message: content is a list of blocks, stop_reason says why it stopped, usage counts tokens. Numbers are illustrative.
+- **Visual**: `[added]` Left (wider): the request JSON: model, system "You are J5. Be brief.", messages user "Hi, I'm Ana." / assistant "Hi Ana!" / user "What's my name?", max_tokens 1000. Click 1 highlights system, click 2 the messages. Right, on click 3: the response JSON (role assistant, content with one text block "Ana.", stop_reason end_turn, usage). Below, three cards: `system` its own field, not a role; `user · assistant` two roles, taking turns; No memory, you send the history every time.
+- **Linked content**: Anthropic Messages API: POST /v1/messages · OpenRouter serves it at /api/v1/messages
+
+---
+
+## 26. Step 1: a chat loop
 
 - **Section**: Build our own
 - **Title**: Step 1: a simple chat loop
 - **Narrative**:
-  - Live-code this from an empty file, about 10 lines. Load MODEL from .env (os.environ["MODEL_ID"] after load_dotenv()). Key insight: memory is just the list you resend. `[added]` Build it one click at a time, the flow on the left and the code on the right: a client, an empty history, read your input, call the model with the whole history, append the answer, print the text, and only then wrap it in `while True`. That's J5 v0, j5_00_vanilla.py. Why the for-loop at the end: qwen3.5-9b on OpenRouter answers with a thinking block before the text block, so r.content[0].text crashes. Show a thinking block in the call viewer: the model "thinks out loud" and it all goes back into the history.
-- **Visual**: `[added]` Pill "J5 v0 · agent/mini/j5_00_vanilla.py". Left: a vertical flow of seven numbered boxes: Create a client → Start an empty history → Read your input → Call the model with the history → Append the answer → Print the text → Loop back to "read". Right: the chat loop in large type (about 1rem), wrapped to short lines. One click per step: the flow box and its lines of code appear together; `while True:` appears last, above the already indented body. Under the flow: "Memory is just the list you resend."
+  - Live-code this from an empty file, about 10 lines. Load MODEL from .env (os.environ["MODEL_ID"] after load_dotenv()). Key insight: memory is just the list you resend. `[added]` Build it one click at a time, the flow on the left and the code on the right: a client and a system prompt, an empty history, read your input, call the model with the whole history, append the answer, print the text, and only then wrap it in `while True`. That's J5 v0, j5_00_vanilla.py. Why the for-loop at the end: qwen3.5-9b on OpenRouter answers with a thinking block before the text block, so r.content[0].text crashes. Show a thinking block in the call viewer: the model "thinks out loud" and it all goes back into the history.
+- **Visual**: `[added]` Pill "J5 v0 · agent/mini/j5_00_vanilla.py". Left: a vertical flow of seven numbered boxes: A client and a system prompt → Start an empty history → Read your input → Call the model with the history → Append the answer → Print the text → Loop back to "read". Right: the chat loop in large type (about 1rem), wrapped to short lines. One click per step: the flow box and its lines of code appear together; `while True:` appears last, above the already indented body. Under the flow: "Memory is just the list you resend."
 - **Linked content**: Same loop: agent/mini/j5_00_vanilla.py · with logging and tokens: agent/maxi/j5_00_vanilla.py
 
 ---
 
-## 25. Run it
+## 27. Run it
 
 - **Section**: Build our own
 - **Title**: Run it through the proxy
@@ -294,7 +315,7 @@ Four acts: the story (1–7), what's in a "hi" (8–13), context (14–16), buil
 
 ---
 
-## 26. J5's "hi" vs Claude Code's
+## 28. J5's "hi" vs Claude Code's
 
 - **Section**: Build our own
 - **Title**: J5's "hi" vs Claude Code's "hi"
@@ -305,7 +326,17 @@ Four acts: the story (1–7), what's in a "hi" (8–13), context (14–16), buil
 
 ---
 
-## 27. Step 2: a tool call
+## 29. Flow: step 2
+
+- **Section**: Build our own
+- **Title**: Step 2 adds: the model can ask for a tool
+- **Narrative**:
+  - `[added]` Same picture, one piece added. The request now carries the tools. The model's answer can be a tool_use instead of text; then the harness runs the tool, adds the result to the history and calls the model again, without waiting for you. Only an end_turn comes back to you. That inner loop is what makes it an agent.
+- **Visual**: `[added]` The AgentFlow component (components/AgentFlow.vue) at step 2: the diamond "Asks for a tool?", the coral yes path (tool_use) to "Run the tool, add the result to the history" and back to Send, "no end_turn" to the answer, and "+ tools" in the Send box. The new parts are coral with a "new" tag. Caption: "We send a tool description along. If the model asks for it, J5 runs it and goes around again, without you."
+
+---
+
+## 30. Step 2: a tool call
 
 - **Section**: Build our own
 - **Title**: Step 2: add a tool call
@@ -317,7 +348,17 @@ Four acts: the story (1–7), what's in a "hi" (8–13), context (14–16), buil
 
 ---
 
-## 28. Step 3: permission
+## 31. Flow: step 3
+
+- **Section**: Build our own
+- **Title**: Step 3 adds: ask before you run
+- **Narrative**:
+  - `[added]` One box added between "asks for a tool" and "run the tool": a person says y or n. A no doesn't stop the loop: "Denied by user" goes back as the tool result, and the model tries something else.
+- **Visual**: `[added]` The AgentFlow component (components/AgentFlow.vue) at step 3: new box "Ask y/n · no = \"Denied\"" on the tool path, before Run the tool, with a "new" tag. Caption: "The model only asks. Your code decides, and a \"no\" goes back as the tool result."
+
+---
+
+## 32. Step 3: permission
 
 - **Section**: Build our own
 - **Title**: Step 3: ask before you run
@@ -328,7 +369,17 @@ Four acts: the story (1–7), what's in a "hi" (8–13), context (14–16), buil
 
 ---
 
-## 29. Step 4: more tools
+## 33. Flow: step 4
+
+- **Section**: Build our own
+- **Title**: Step 4 adds: a table of tools
+- **Narrative**:
+  - `[added]` The shape doesn't change any more: this is the full flow from the overview. Only the run box grows up: J5 looks the tool name up in TOOL_HANDLERS and calls that function with the model's input. Adding a tool is a function plus a line in two tables, which is exactly exercise 3.
+- **Visual**: `[added]` The AgentFlow component (components/AgentFlow.vue) at step 4: the run box becomes "Look it up, run it · TOOL_HANDLERS[name]" with a "new" tag. Caption: "Same loop. \"Run the tool\" becomes a lookup: tool name in, Python function out."
+
+---
+
+## 34. Step 4: more tools
 
 - **Section**: Build our own
 - **Title**: Step 4: a table of tools
@@ -339,7 +390,7 @@ Four acts: the story (1–7), what's in a "hi" (8–13), context (14–16), buil
 
 ---
 
-## 30. Your turn
+## 35. Your turn
 
 - **Type**: Section divider
 - **Title**: Your turn
@@ -350,7 +401,7 @@ Four acts: the story (1–7), what's in a "hi" (8–13), context (14–16), buil
 
 ---
 
-## 31. Exercise 1
+## 36. Exercise 1
 
 - **Section**: Your turn
 - **Title**: Exercise 1 · Set up
@@ -361,29 +412,29 @@ Four acts: the story (1–7), what's in a "hi" (8–13), context (14–16), buil
 
 ---
 
-## 32. Exercise 2
+## 37. Exercise 2
 
 - **Section**: Your turn
 - **Title**: Exercise 2 · Chat loop
 - **Narrative**:
   - `[added]` Ten minutes, easy. The point: the model has no memory; the harness resends the whole history, so every turn costs more than the one before. The amnesia step makes it visible: without the assistant append, it forgets its own answers but still knows your name. The maxi question (why one turn makes several requests: calculate_tokens() inside log.debug(...)) is in the README for fast finishers.
-- **Visual**: `[added]` Lab slide format: time pill, difficulty label, folder; goal; numbered steps; "Done when"; "In the proxy". "10 min", Easy, `harness-lab/2-chat-loop`. Goal: "See that memory is the list you resend." Steps: 1 Copy `j5_00_vanilla.py` to `2-chat-loop/my_agent.py` and run it. 2 Three turns: your name, a question, "What is my name?" 3 Note `input_tokens` per turn. 4 Amnesia: comment out the assistant append. What does it forget? Done when: you can explain why turn 3 costs more than turn 1. In the proxy: `messages` grows by two each turn.
+- **Visual**: `[added]` Lab slide format: time pill, difficulty label, folder; goal; numbered steps; "Done when"; "In the proxy". "10 min", Easy, `harness-lab/2-chat-loop`. Goal: "See that memory is the list you resend." Steps: 1 Run `2-chat-loop/starter.py`: J5 v0, ready to go. 2 Three turns: your name, a question, "What is my name?" 3 Note `input_tokens` per turn. 4 Amnesia: comment out the assistant append. What does it forget? Done when: you can explain why turn 3 costs more than turn 1. In the proxy: `messages` grows by two each turn.
 - **Linked content**: harness-lab/2-chat-loop/README.md
 
 ---
 
-## 33. Exercise 3
+## 38. Exercise 3
 
 - **Section**: Your turn
 - **Title**: Exercise 3 · Add get_weather to J5 v2
 - **Narrative**:
-  - `[added]` Fifteen minutes, the core exercise. A fake get_weather(city) that returns a fixed string is enough: a function, one line in TOOL_HANDLERS, one entry in TOOLS. Count the calls for the umbrella question in the proxy (usually two: one tool_use, one answer), and point at the matching id and tool_use_id. J5 runs real shell commands from here on: read every command before you answer y. Keep my_agent.py: exercise 4 breaks it.
-- **Visual**: `[added]` Lab slide format: time pill, difficulty label, folder; goal; numbered steps; "Done when"; "In the proxy". "15 min", Core, `harness-lab/3-add-a-tool`. Goal: "Add your own tool and watch the loop call it." Steps: 1 Copy `agent/mini/j5_02_tools.py` to `3-add-a-tool/my_agent.py`. 2 Add a fake `get_weather(city)` to `TOOLS` and `TOOL_HANDLERS`. 3 Ask "Do I need an umbrella in Ghent?" and count the calls. 4 Find the `tool_use` `id` and the matching `tool_use_id`. Done when: J5 answers with your fake weather. In the proxy: `tool_use` and `tool_result`, same id.
+  - `[added]` Fifteen minutes, the core exercise. A fake get_weather(city) that returns a fixed string is enough: a function, one line in TOOL_HANDLERS, one entry in TOOLS. Count the calls for the umbrella question in the proxy (usually two: one tool_use, one answer), and point at the matching id and tool_use_id. J5 runs real shell commands from here on: read every command before you answer y. `[added]` Students start from starter.py, which has the three TODOs marked. Keep it: exercise 4 breaks it.
+- **Visual**: `[added]` Lab slide format: time pill, difficulty label, folder; goal; numbered steps; "Done when"; "In the proxy". "15 min", Core, `harness-lab/3-add-a-tool`. Goal: "Add your own tool and watch the loop call it." Steps: 1 Open `3-add-a-tool/starter.py`: J5 v2 with three TODOs. 2 Fill them in: a fake `get_weather(city)`, in `TOOL_HANDLERS` and `TOOLS`. 3 Ask "Do I need an umbrella in Ghent?" and count the calls. 4 Find the `tool_use` `id` and the matching `tool_use_id`. Done when: J5 answers with your fake weather. In the proxy: `tool_use` and `tool_result`, same id.
 - **Linked content**: harness-lab/3-add-a-tool/README.md
 
 ---
 
-## 34. Exercise 4
+## 39. Exercise 4
 
 - **Section**: Your turn
 - **Title**: Exercise 4 · Break it
@@ -394,7 +445,7 @@ Four acts: the story (1–7), what's in a "hi" (8–13), context (14–16), buil
 
 ---
 
-## 35. Exercise 5
+## 40. Exercise 5
 
 - **Section**: Your turn
 - **Title**: Exercise 5 · Descriptions and a bake-off
@@ -405,7 +456,7 @@ Four acts: the story (1–7), what's in a "hi" (8–13), context (14–16), buil
 
 ---
 
-## 36. Takeaways
+## 41. Takeaways
 
 - **Section**: Wrap-up
 - **Title**: Three answers
@@ -419,7 +470,7 @@ Four acts: the story (1–7), what's in a "hi" (8–13), context (14–16), buil
 
 ---
 
-## 37. Thank you
+## 42. Thank you
 
 - **Type**: End
 - **Title**: Thank you! Go build one.
@@ -430,7 +481,7 @@ Four acts: the story (1–7), what's in a "hi" (8–13), context (14–16), buil
 
 ---
 
-## 38. Extra: pick a model
+## 43. Extra: pick a model
 
 - **Section**: Extras
 - **Title**: One key, five models
@@ -441,7 +492,7 @@ Four acts: the story (1–7), what's in a "hi" (8–13), context (14–16), buil
 
 ---
 
-## 39. Extra: workshop keys
+## 44. Extra: workshop keys
 
 - **Section**: Extras
 - **Title**: Rules for the workshop keys
@@ -453,7 +504,7 @@ Four acts: the story (1–7), what's in a "hi" (8–13), context (14–16), buil
 
 ---
 
-## 40. Extra: inspect Claude Code
+## 45. Extra: inspect Claude Code
 
 - **Section**: Extras
 - **Title**: Extra · Inspect Claude Code's request
@@ -464,7 +515,7 @@ Four acts: the story (1–7), what's in a "hi" (8–13), context (14–16), buil
 
 ---
 
-## 41. Extra: own data
+## 46. Extra: own data
 
 - **Section**: Extras
 - **Title**: Extra · Your own tool for your own data
@@ -475,7 +526,7 @@ Four acts: the story (1–7), what's in a "hi" (8–13), context (14–16), buil
 
 ---
 
-## 42. Extra: permission policy
+## 47. Extra: permission policy
 
 - **Section**: Extras
 - **Title**: Extra · Permission policy and a red team
@@ -486,7 +537,7 @@ Four acts: the story (1–7), what's in a "hi" (8–13), context (14–16), buil
 
 ---
 
-## 43. Extra: context budget
+## 48. Extra: context budget
 
 - **Section**: Extras
 - **Title**: Extra · Context budget
@@ -497,7 +548,7 @@ Four acts: the story (1–7), what's in a "hi" (8–13), context (14–16), buil
 
 ---
 
-## 44. Extra: what Jev is
+## 49. Extra: what Jev is
 
 - **Section**: Extras
 - **Title**: A model that picks instead of writes
@@ -509,7 +560,7 @@ Four acts: the story (1–7), what's in a "hi" (8–13), context (14–16), buil
 
 ---
 
-## 45. Extra: Jev, how it works
+## 50. Extra: Jev, how it works
 
 - **Section**: Extras
 - **Title**: Jev: questions in, probabilities out
@@ -519,7 +570,7 @@ Four acts: the story (1–7), what's in a "hi" (8–13), context (14–16), buil
 
 ---
 
-## 46. Extra: Jev, one real call
+## 51. Extra: Jev, one real call
 
 - **Section**: Extras
 - **Title**: One real Jev call, as JSON
@@ -529,7 +580,7 @@ Four acts: the story (1–7), what's in a "hi" (8–13), context (14–16), buil
 
 ---
 
-## 47. Extra: Jev router
+## 52. Extra: Jev router
 
 - **Section**: Extras
 - **Title**: Extra · Jev router
@@ -541,7 +592,7 @@ Four acts: the story (1–7), what's in a "hi" (8–13), context (14–16), buil
 
 ---
 
-## 48. Extra: take home
+## 53. Extra: take home
 
 - **Section**: Extras
 - **Title**: Take home · Build a bigger one
@@ -552,7 +603,7 @@ Four acts: the story (1–7), what's in a "hi" (8–13), context (14–16), buil
 
 ---
 
-## 49. The labs
+## 54. The labs
 
 - **Section**: Reference
 - **Title**: Five exercises, plus extras

@@ -1,7 +1,7 @@
 ---
 tag: Your turn
 source: 'harness-lab/5-tool-descriptions/README.md'
-outline: 35
+outline: 40
 ---
 
 # Exercise 5 · Descriptions and a bake-off

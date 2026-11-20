@@ -10,7 +10,7 @@ Break the agent loop on purpose, see how each failure shows up in the proxy, and
 
 1. Start from your agent from lab 3, or from [`starter.py`](starter.py) (J5 v2 plus a fake `get_weather`) if you didn't finish it. From `harness-lab/`:
    ```bash
-   cp 3-add-a-tool/my_agent.py 4-break-it/my_agent.py      # or: cp 4-break-it/starter.py 4-break-it/my_agent.py
+   cp 3-add-a-tool/starter.py 4-break-it/my_agent.py      # or: cp 4-break-it/starter.py 4-break-it/my_agent.py
    uv run --project agent python 4-break-it/my_agent.py
    ```
 2. Pick **three of the four** breaks below. **d** is the recommended one, because you also fix it. Restart J5 after each change, and undo each change before the next one.

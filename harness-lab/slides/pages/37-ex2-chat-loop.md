@@ -1,7 +1,7 @@
 ---
 tag: Your turn
 source: 'harness-lab/2-chat-loop/README.md'
-outline: 32
+outline: 37
 ---
 
 # Exercise 2 · Chat loop
@@ -12,7 +12,7 @@ outline: 32
 <div>
 <div class="lab-goal"><span>Goal</span>See that memory is the list you resend.</div>
 <ol class="lab-steps">
-<li>Copy <code>j5_00_vanilla.py</code> to <code>2-chat-loop/my_agent.py</code> and run it.</li>
+<li>Run <code>2-chat-loop/starter.py</code>: J5 v0, ready to go.</li>
 <li>Three turns: your name, a question, "What is my name?"</li>
 <li>Note <code>input_tokens</code> per turn.</li>
 <li>Amnesia: comment out the assistant append. What does it forget?</li>

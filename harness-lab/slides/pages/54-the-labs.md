@@ -1,7 +1,7 @@
 ---
 tag: Reference
 source: 'Repo: <a href="https://github.com/datamindedacademy/agentic-ai-foundations">datamindedacademy/agentic-ai-foundations</a> · J5 and the labs build on <a href="https://github.com/shareAI-lab/learn-claude-code">shareAI-lab/learn-claude-code</a> (MIT)'
-outline: 49
+outline: 54
 ---
 
 # Five exercises, plus extras

@@ -1,7 +1,7 @@
 ---
 tag: Extras
 source: 'harness-lab/extras/take-home/ · <a href="https://github.com/shareAI-lab/learn-claude-code">github.com/shareAI-lab/learn-claude-code</a> (17 lessons)'
-outline: 48
+outline: 53
 ---
 
 # Take home · Build a bigger one

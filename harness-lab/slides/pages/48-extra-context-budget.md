@@ -1,7 +1,7 @@
 ---
 tag: Extras
 source: 'harness-lab/extras/context-budget/'
-outline: 43
+outline: 48
 ---
 
 # Extra · Context budget

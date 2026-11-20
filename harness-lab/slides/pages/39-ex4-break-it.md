@@ -1,7 +1,7 @@
 ---
 tag: Your turn
 source: 'harness-lab/4-break-it/'
-outline: 34
+outline: 39
 ---
 
 # Exercise 4 · Break it

@@ -14,16 +14,15 @@ messages ──▶ model ──▶ stop_reason == "tool_use"? ──no──▶ 
 
 ## Steps
 
-1. Copy J5 v2 (the tools agent) into this folder and run it (from `harness-lab/`):
+1. Open [`starter.py`](starter.py): J5 v2 (the tools agent) with three TODOs. Run it once as it is (from `harness-lab/`):
    ```bash
-   cp agent/mini/j5_02_tools.py 3-add-a-tool/my_agent.py
-   uv run --project agent python 3-add-a-tool/my_agent.py
+   uv run --project agent python 3-add-a-tool/starter.py
    ```
-2. Read `my_agent.py` and find the three parts:
+2. Read `starter.py` and find the three parts:
    - `TOOLS`: what the model is told (name, description, input schema)
    - `TOOL_HANDLERS`: tool name to Python function
    - `agent_loop`: call the model, run every `tool_use`, send back the `tool_result`s, repeat
-3. Add a fake `get_weather(city)` tool that returns fixed data (no real API). You need a function, one line in `TOOL_HANDLERS` and one entry in `TOOLS`.
+3. Fill in TODO 1 to 3: a fake `get_weather(city)` that returns fixed data (no real API), one line in `TOOL_HANDLERS` and one entry in `TOOLS`.
 4. Restart J5 and ask `Do I need an umbrella in Ghent?` Answer `y` when it asks to run `get_weather`.
 5. Count the model calls in the viewer for that one question.
 6. In the viewer, find the `tool_use` block in the response and the `tool_result` in the next request. How are they linked?
@@ -42,7 +41,7 @@ messages ──▶ model ──▶ stop_reason == "tool_use"? ──no──▶ 
 
 ## Done when
 
-J5 answers the umbrella question with your fake weather, and you can point at the matching `id` and `tool_use_id` in the viewer. Keep `my_agent.py`: lab 4 breaks it.
+J5 answers the umbrella question with your fake weather, and you can point at the matching `id` and `tool_use_id` in the viewer. Keep `starter.py`: lab 4 breaks it.
 
 <details><summary>Solution</summary>
 

@@ -1,7 +1,7 @@
 ---
 tag: Extras
 source: 'harness-lab/extras/inspect-claude-code/README.md'
-outline: 40
+outline: 45
 ---
 
 # Extra · Inspect Claude Code's request

@@ -118,131 +118,156 @@ outline: 23
 ---
 
 ---
-src: ./pages/24-step1-chat-loop.md
+src: ./pages/24-flow-chat-only.md
 outline: 24
 ---
 
 ---
-src: ./pages/25-run-it.md
+src: ./pages/25-one-api-call.md
 outline: 25
 ---
 
 ---
-src: ./pages/26-j5-hi-vs-claude-code.md
+src: ./pages/26-step1-chat-loop.md
 outline: 26
 ---
 
 ---
-src: ./pages/27-step2-tool-call.md
+src: ./pages/27-run-it.md
 outline: 27
 ---
 
 ---
-src: ./pages/28-step3-permission.md
+src: ./pages/28-j5-hi-vs-claude-code.md
 outline: 28
 ---
 
 ---
-src: ./pages/29-step4-tool-table.md
+src: ./pages/29-flow-step2.md
 outline: 29
 ---
 
 ---
-src: ./pages/30-your-turn.md
+src: ./pages/30-step2-tool-call.md
 outline: 30
 ---
 
 ---
-src: ./pages/31-ex1-set-up.md
+src: ./pages/31-flow-step3.md
 outline: 31
 ---
 
 ---
-src: ./pages/32-ex2-chat-loop.md
+src: ./pages/32-step3-permission.md
 outline: 32
 ---
 
 ---
-src: ./pages/33-ex3-add-a-tool.md
+src: ./pages/33-flow-step4.md
 outline: 33
 ---
 
 ---
-src: ./pages/34-ex4-break-it.md
+src: ./pages/34-step4-tool-table.md
 outline: 34
 ---
 
 ---
-src: ./pages/35-ex5-tool-descriptions.md
+src: ./pages/35-your-turn.md
 outline: 35
 ---
 
 ---
-src: ./pages/36-takeaways.md
+src: ./pages/36-ex1-set-up.md
 outline: 36
 ---
 
 ---
-src: ./pages/37-thank-you.md
+src: ./pages/37-ex2-chat-loop.md
 outline: 37
 ---
 
 ---
-src: ./pages/38-pick-a-model.md
+src: ./pages/38-ex3-add-a-tool.md
 outline: 38
 ---
 
 ---
-src: ./pages/39-workshop-keys.md
+src: ./pages/39-ex4-break-it.md
 outline: 39
 ---
 
 ---
-src: ./pages/40-extra-inspect-claude-code.md
+src: ./pages/40-ex5-tool-descriptions.md
 outline: 40
 ---
 
 ---
-src: ./pages/41-extra-own-data-tool.md
+src: ./pages/41-takeaways.md
 outline: 41
 ---
 
 ---
-src: ./pages/42-extra-permission-policy.md
+src: ./pages/42-thank-you.md
 outline: 42
 ---
 
 ---
-src: ./pages/43-extra-context-budget.md
+src: ./pages/43-pick-a-model.md
 outline: 43
 ---
 
 ---
-src: ./pages/44-jev-what-it-is.md
+src: ./pages/44-workshop-keys.md
 outline: 44
 ---
 
 ---
-src: ./pages/45-jev-how-it-works.md
+src: ./pages/45-extra-inspect-claude-code.md
 outline: 45
 ---
 
 ---
-src: ./pages/46-jev-one-real-call.md
+src: ./pages/46-extra-own-data-tool.md
 outline: 46
 ---
 
 ---
-src: ./pages/47-extra-jev-router.md
+src: ./pages/47-extra-permission-policy.md
 outline: 47
 ---
 
 ---
-src: ./pages/48-extra-take-home.md
+src: ./pages/48-extra-context-budget.md
 outline: 48
 ---
 
 ---
-src: ./pages/49-the-labs.md
+src: ./pages/49-jev-what-it-is.md
 outline: 49
+---
+
+---
+src: ./pages/50-jev-how-it-works.md
+outline: 50
+---
+
+---
+src: ./pages/51-jev-one-real-call.md
+outline: 51
+---
+
+---
+src: ./pages/52-extra-jev-router.md
+outline: 52
+---
+
+---
+src: ./pages/53-extra-take-home.md
+outline: 53
+---
+
+---
+src: ./pages/54-the-labs.md
+outline: 54
 ---

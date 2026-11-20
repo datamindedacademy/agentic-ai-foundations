@@ -63,11 +63,10 @@ One hands-on block after the build demo. Do the five core labs in order; fast fi
 | [`extras/jev-router`](extras/jev-router/) | A Jev router | A small decision model picks the tool, a bigger model writes the answer (idea and sketch) | Advanced |
 | [`extras/take-home`](extras/take-home/) | Take-home projects | A mini Claude Code, a talk-to-your-data agent, and the learn-claude-code lessons | Take home |
 
-Labs that change code start from a copy inside the lab folder, run from `harness-lab/` so `.env` is found:
+Labs that change code have a `starter.py` in their folder: the mini J5 to start from, with TODOs where you write code. Run it from `harness-lab/` so `.env` is found:
 
 ```bash
-cp agent/mini/j5_02_tools.py 3-add-a-tool/my_agent.py
-uv run --project agent python 3-add-a-tool/my_agent.py
+uv run --project agent python 3-add-a-tool/starter.py
 ```
 
 ## Troubleshooting
