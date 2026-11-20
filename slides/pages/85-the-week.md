@@ -1,6 +1,6 @@
 ---
 tag: Intermezzo
-outline: 44
+outline: 85
 source: '<a href="https://www.dataminded.com/academy/agentic-ai-bootcamp">Agentic AI Engineering Bootcamp</a> (dataminded.com)'
 ---
 

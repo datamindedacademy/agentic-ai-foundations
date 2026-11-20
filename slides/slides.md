@@ -218,11 +218,276 @@ outline: 43
 ---
 
 ---
-src: ./pages/44-the-week.md
+src: ./pages/44-build-your-own-harness.md
 outline: 44
 ---
 
 ---
-src: ./pages/45-thank.md
+src: ./pages/45-once-upon-a-time.md
 outline: 45
+---
+
+---
+src: ./pages/46-lm-studio.md
+outline: 46
+---
+
+---
+src: ./pages/47-local-server.md
+outline: 47
+---
+
+---
+src: ./pages/48-claude-code-on-qwen.md
+outline: 48
+---
+
+---
+src: ./pages/49-the-wait.md
+outline: 49
+---
+
+---
+src: ./pages/50-the-proxy.md
+outline: 50
+---
+
+---
+src: ./pages/51-hi-the-request.md
+outline: 51
+---
+
+---
+src: ./pages/52-hi-breakdown.md
+outline: 52
+---
+
+---
+src: ./pages/53-system-reminders.md
+outline: 53
+---
+
+---
+src: ./pages/54-system-prompt.md
+outline: 54
+---
+
+---
+src: ./pages/55-what-you-dont-see.md
+outline: 55
+---
+
+---
+src: ./pages/56-tokens-before-hi.md
+outline: 56
+---
+
+---
+src: ./pages/57-context-engineering.md
+outline: 57
+---
+
+---
+src: ./pages/58-context-size.md
+outline: 58
+---
+
+---
+src: ./pages/59-more-context.md
+outline: 59
+---
+
+---
+src: ./pages/60-build-our-own.md
+outline: 60
+---
+
+---
+src: ./pages/61-agent-model-harness.md
+outline: 61
+---
+
+---
+src: ./pages/62-llm-next-token.md
+outline: 62
+---
+
+---
+src: ./pages/63-api-wraps-llm.md
+outline: 63
+---
+
+---
+src: ./pages/64-which-framework.md
+outline: 64
+---
+
+---
+src: ./pages/65-j5.md
+outline: 65
+---
+
+---
+src: ./pages/66-the-agent-loop.md
+outline: 66
+---
+
+---
+src: ./pages/67-flow-chat-only.md
+outline: 67
+---
+
+---
+src: ./pages/68-one-api-call.md
+outline: 68
+---
+
+---
+src: ./pages/69-step1-chat-loop.md
+outline: 69
+---
+
+---
+src: ./pages/70-run-it.md
+outline: 70
+---
+
+---
+src: ./pages/71-j5-hi-vs-claude-code.md
+outline: 71
+---
+
+---
+src: ./pages/72-flow-step2.md
+outline: 72
+---
+
+---
+src: ./pages/73-step2-tool-call.md
+outline: 73
+---
+
+---
+src: ./pages/74-flow-step3.md
+outline: 74
+---
+
+---
+src: ./pages/75-step3-permission.md
+outline: 75
+---
+
+---
+src: ./pages/76-flow-step4.md
+outline: 76
+---
+
+---
+src: ./pages/77-step4-tool-table.md
+outline: 77
+---
+
+---
+src: ./pages/78-your-turn.md
+outline: 78
+---
+
+---
+src: ./pages/79-ex1-set-up.md
+outline: 79
+---
+
+---
+src: ./pages/80-ex2-chat-loop.md
+outline: 80
+---
+
+---
+src: ./pages/81-ex3-add-a-tool.md
+outline: 81
+---
+
+---
+src: ./pages/82-ex4-break-it.md
+outline: 82
+---
+
+---
+src: ./pages/83-ex5-tool-descriptions.md
+outline: 83
+---
+
+---
+src: ./pages/84-takeaways.md
+outline: 84
+---
+
+---
+src: ./pages/85-the-week.md
+outline: 85
+---
+
+---
+src: ./pages/86-thank.md
+outline: 86
+---
+
+---
+src: ./pages/87-pick-a-model.md
+outline: 87
+---
+
+---
+src: ./pages/88-workshop-keys.md
+outline: 88
+---
+
+---
+src: ./pages/89-extra-inspect-claude-code.md
+outline: 89
+---
+
+---
+src: ./pages/90-extra-own-data-tool.md
+outline: 90
+---
+
+---
+src: ./pages/91-extra-permission-policy.md
+outline: 91
+---
+
+---
+src: ./pages/92-extra-context-budget.md
+outline: 92
+---
+
+---
+src: ./pages/93-jev-what-it-is.md
+outline: 93
+---
+
+---
+src: ./pages/94-jev-how-it-works.md
+outline: 94
+---
+
+---
+src: ./pages/95-jev-one-real-call.md
+outline: 95
+---
+
+---
+src: ./pages/96-extra-jev-router.md
+outline: 96
+---
+
+---
+src: ./pages/97-extra-take-home.md
+outline: 97
+---
+
+---
+src: ./pages/98-the-labs.md
+outline: 98
 ---

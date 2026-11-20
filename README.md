@@ -2,9 +2,16 @@
 
 [![Dataminded Academy](https://raw.githubusercontent.com/datamindedacademy/branding/main/assets/badge.svg)](https://github.com/datamindedacademy)
 
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/datamindedacademy/agentic-ai-foundations)
+
 AI Academy module: see through the hype, what agentic systems are and how they work.
 
-The slides live in `slides/` and use [Slidev](https://sli.dev) with the local Dataminded theme in `slides/theme/`.
+Two parts:
+
+1. **Foundations** (slides): what agentic systems are and how they work.
+2. **Build your own harness** (slides, then the labs in [`lab/`](lab/)): put a proxy between an agent and the model, read every call, then build a minimal coding agent (J5) step by step.
+
+The slides live in `slides/` and use [Slidev](https://sli.dev) with the local Dataminded theme in `slides/theme/`. One deck holds both parts: the harness slides follow the foundations slides in `slides/`. The labs, J5 and the proxy are in `lab/`.
 
 ## Files
 

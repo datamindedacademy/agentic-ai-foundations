@@ -7,3 +7,10 @@ dist/
 *.pptx
 .slidev/
 .render-*.md
+
+# Harness lab
+.env
+.j5/
+*.mitm
+flows/
+lab/tools/out/
