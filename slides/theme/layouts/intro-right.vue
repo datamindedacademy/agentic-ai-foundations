@@ -1,10 +1,9 @@
 <script setup lang="ts">
-// Title on the right half with a purple bar and a short intro, waves on the left.
+// Title on the right half with a purple bar and a short intro.
 </script>
 
 <template>
   <div class="slidev-layout dm-intro">
-    <DmWaves class="dm-intro-waves" :lines="40" />
     <DmLogo class="dm-intro-logo" />
     <main class="dm-intro-body"><slot /></main>
     <div class="dm-intro-page">{{ $slidev.nav.currentPage }}</div>
@@ -13,7 +12,6 @@
 
 <style scoped>
 .dm-intro { position: relative; padding: 1.6rem 3.2rem; overflow: hidden; }
-.dm-intro-waves { position: absolute; left: 0; bottom: 0; width: 18rem; height: 24rem; opacity: 0.7; }
 .dm-intro-logo { font-size: 0.95rem; }
 .dm-intro-body { position: absolute; left: 50%; right: 3rem; top: 30%; }
 .dm-intro-body :deep(h1) { font-size: 2.4rem; margin-bottom: 0.8rem; }

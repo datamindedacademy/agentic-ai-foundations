@@ -10,9 +10,10 @@ The slides live in `slides/` and use [Slidev](https://sli.dev) with the local Da
 
 - `slides/meta.md`: the one-liner and learning goals
 - `slides/outline.md`: the working doc, one `##` per slide with narrative and sources
-- `slides/slides.md`: the Slidev deck generated from the outline
+- `slides/slides.md`: index of the deck, one `src:` entry per slide
+- `slides/pages/`: one file per slide (`NN-slug.md`), generated from the outline
 - `slides/public/`: images and avatars used by the deck
-- `.claude/skills/academy-slides/`: Claude Code skill for the outline-to-slides workflow
+- `.claude/skills/`: Claude Code skills: `academy-slides` (outline-to-slides workflow), `parallel-slides` (build a deck with parallel agents) and `feynman-review` (story review)
 
 ## Working on the slides
 
@@ -24,7 +25,7 @@ npm run pdf     # export ai-foundations.pdf
 npm run pptx    # export to PowerPoint
 ```
 
-The outline is the source of truth: change `slides/outline.md` first, then ask Claude Code to update the slides from the outline. Never edit `slides/slides.md` on its own.
+The outline is the source of truth: change `slides/outline.md` first, then ask Claude Code to update the slides from the outline. Never edit `slides/slides.md` or `slides/pages/` on their own.
 
 ## License
 

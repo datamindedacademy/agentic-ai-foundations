@@ -5,7 +5,6 @@ defineProps<{ date?: string, disclaimer?: string }>()
 
 <template>
   <div class="slidev-layout dm-cover">
-    <DmWaves light class="dm-cover-waves" />
     <header class="dm-cover-header">
       <DmLogo light class="dm-cover-logo" />
       <div v-if="date" class="dm-cover-date">{{ date }}</div>
@@ -20,7 +19,6 @@ defineProps<{ date?: string, disclaimer?: string }>()
 
 <style scoped>
 .dm-cover { position: relative; background: var(--dm-gradient); color: #fff; padding: 2.2rem 3rem; overflow: hidden; }
-.dm-cover-waves { position: absolute; right: 0; bottom: 0; width: 14rem; height: 18rem; transform: scaleX(-1); }
 .dm-cover-header { display: flex; justify-content: space-between; align-items: center; }
 .dm-cover-logo { font-size: 1.45rem; }
 .dm-cover-date { font-size: 0.6rem; opacity: 0.85; }

@@ -5,7 +5,7 @@ description: Generate or update a Slidev deck for an AI Academy module from its 
 
 # AI Academy slides with Slidev
 
-This repo holds one module, all in the `slides/` directory: `slides/outline.md` (source of truth), `slides/meta.md` and the generated `slides/slides.md`. Paths below are relative to `slides/` unless they start with `.claude/`.
+This repo holds one module in the `slides/` directory: `slides/outline.md` (source of truth), `slides/meta.md`, the generated `slides/slides.md` (a list of `src: ./pages/NN-slug.md` entries) and one `slides/pages/NN-slug.md` per slide. A lab will live next to `slides/`. Paths below are relative to `slides/` unless they start with `.claude/`.
 
 ## The process (always, in this order)
 
@@ -20,9 +20,9 @@ Pure styling fixes that change no content (image size, spacing, font size) can g
 
 When the user adds TODOs to the outline, resolve them in the outline (update Title, Narrative, Visual, Linked content), remove the TODO once it is done, and leave open the ones that need the user's decision.
 
-**AI disclaimer.** Every outline starts with the line `> This outline and the deck generated from it were created with the help of AI (Claude).` under its title, and every cover slide has `disclaimer: This deck was created with the help of AI (Claude).` (listed in the cover slide's **Visual** in the outline).
+Before writing slide text, load the `dataminded-writing-slides` skill (it pulls in `dataminded-writing`). Its rules apply to every Title and to all on-slide text: one message per slide, max 3 columns, no em dashes, no "not X but Y" frames. One exception overrides it: titles are written in the speaker's spoken style, short and sometimes with a wink, they may use "you" and don't have to be action titles (e.g. "You could build everything!", "Sometimes you just need a Volvo (or a PostgreSQL)").
 
-Before writing slide text, load the `dataminded-writing-slides` skill (it pulls in `dataminded-writing`). Its rules apply to every Title and to all on-slide text: action titles, one message per slide, max 3 columns, no em dashes, no "not X but Y" frames, no "you".
+Before finishing, run the voice lint pass in `references/voice.md`. For Slidev syntax (clicks, animations, code, diagrams, export), read the `slidev` skill.
 
 ## Outline format
 
@@ -31,8 +31,9 @@ Each slide is a `## N. Working name` block with these fields:
 | Field | Meaning | Goes to |
 |---|---|---|
 | **Section** | Chapter of the slide | `tag:` in frontmatter |
+| **Timeline** | Key of the milestone on the timeline strip (`turing`, `perceptron`, `deepblue`, `boom`, `transformer`, `gpt3`, `chatgpt`, `tools`, `reasoning`, `mcp`, `workflows`, `context`, `agents`, `turing2`). Only for slides in the timeline part of the deck | `timeline:` in frontmatter |
 | **Type** | `Cover`, `Agenda`, `Section divider`, `End`; omitted for content slides | `layout:` (`cover`, `default`, `section`, `end`) |
-| **Title** | The action title shown on the slide | The `# ` heading, verbatim |
+| **Title** | The title shown on the slide | The `# ` heading, verbatim |
 | **Narrative** | What the presenter says | Speaker notes `<!-- -->`, near verbatim |
 | **Visual** | What appears on the slide: layout, cards, chat turns, images, tables, code | The slide body. Only what is listed here goes on the slide |
 | **Linked content** | Decks, slides, articles, talks, docs | The 1-3 strongest go into `source:`; the rest may go into the notes |
@@ -52,10 +53,16 @@ Decks use `theme: ./theme` in the first frontmatter block. Assets go in `public/
 |---|---|---|
 | `cover` | Title slide on the brand gradient | `date` (top-right text), `disclaimer` (small text bottom-right) |
 | `section` | Chapter divider, gradient, centred | `image` (optional illustration on a white card below the title) |
-| `default` | All content slides | `tag`, `source` (HTML string, **always single-quoted**, double any `'` inside) |
+| `default` | All content slides | `tag`, `source` (HTML string, **always single-quoted**, double any `'` inside), `timeline` (milestone key: draws the timeline strip in the header and hides the tag) |
 | `statement` | One sentence, centred on white | none |
-| `intro-right` | Title on the right with a short intro, waves on the left | none |
+| `intro-right` | Title on the right with a short intro | none |
 | `end` | Closing slide | none |
+| `agenda` | Table of contents: an ordered list renders as 01/02/... rows | `label` (top-right text) |
+| `values` | Title plus a row of `DmIconBadge`s in a `::badges::` slot | none |
+| `cards` | Title plus `DmCard`s in a `::cards::` slot (3-column grid) | none |
+| `intro` | Speaker intro | `role`, `photo` |
+| `quote` | Large centred quotation on the dark data-stream background | `title` (navigator name) |
+| `thanks` | Closing slide on the dark pills background with the wordlogo | `title` (navigator name) |
 
 Every slide also gets `outline: N`.
 
@@ -70,6 +77,21 @@ Every slide also gets `outline: N`.
 - Callout box: `<div class="mt-6 p-4 rounded-xl" style="background: var(--dm-gray)">`, or `var(--dm-navy)` with white text for emphasis.
 - Helpers: `dm-muted`, `dm-accent`, `dm-bar`. Colors as CSS vars: `--dm-navy`, `--dm-purple`, `--dm-deep-purple`, `--dm-gray`, `--dm-card`.
 - Icons: Phosphor via UnoCSS, e.g. `i-ph-chart-bar-bold`. Write the full class literally in `slides.md`. Browse names at https://icones.js.org/collection/ph.
+
+**Dm\* components** (compose on `default`; worked examples of each, with props, in `references/component-tour.md`)
+
+| Component | Use for |
+|---|---|
+| `DmColumns` + `DmColumn` | 2-4 columns with optional navy/violet header pills |
+| `DmSteps` + `DmStep` | Numbered steps (`dir="horizontal"` or `vertical`) |
+| `DmProcess` + `DmPhase` | Chevron phase band or roadmap |
+| `DmImpact` + `DmImpactRow` | Icon labels on the left, content rows on the right |
+| `DmComparison` | Row-labelled table (pros/cons, risk/mitigation) |
+| `DmMatrix` | 2x2 assessment (impact x likelihood) |
+| `DmStaircase` | Ascending labelled boxes (responsibility model) |
+| `DmIconBadge`, `DmInfoCard`, `DmBanner`, `DmCard` | Icon badge, info card, full-width callout, header card |
+
+Their colours come from `theme/styles/dm-components.css`: `--dm-premium`, `--dm-connecting`, `--dm-authentic`, `--dm-surface`, and the chart/traffic-light colours `--dm-green`, `--dm-yellow`, `--dm-coral`, `--dm-magenta`, `--dm-lilac`, `--dm-space`. Brand backgrounds and logos live in `theme/assets/` and are used through `DmBg` and `DmFooter`; never recreate them in CSS. The component tour uses the playground's own `cover`/`section`/`statement` frontmatter, so copy component patterns from it, not chrome layouts.
 
 **Assets**
 
@@ -101,4 +123,8 @@ npm run pptx    # export to PowerPoint (slides become images)
 
 - A `source:` value with `: ` in it breaks the YAML when unquoted.
 - Global CSS overrides SVG `stroke`/`fill` attributes; use inline `style` in theme SVG components.
-- The logo in `theme/components/DmLogo.vue` is an approximation. Replace it with the official SVG when available.
+- Content slides follow the Dataminded template: no logo top-left, no corner waves, brandmark and page number bottom-right.
+
+## Timeline strip
+
+The timeline part of the Foundations deck (from the Turing test to agents) shows a strip at the top of every slide: `theme/components/DmTimeline.vue`, switched on by `timeline: <key>` in the slide's frontmatter. Milestones up to the current one are shown, later ones stay invisible but keep their place, so the strip grows and nothing moves. To add or reorder a milestone, edit the `milestones` array in `DmTimeline.vue` and set the `Timeline` field of the affected outline slides. Slides outside the timeline part (agentic capabilities) omit the key and keep their section tag. Never draw a timeline on a slide yourself.

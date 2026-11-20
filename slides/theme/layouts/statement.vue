@@ -4,7 +4,6 @@
 
 <template>
   <div class="slidev-layout dm-statement">
-    <DmWaves class="dm-statement-waves" />
     <DmLogo class="dm-statement-logo" />
     <main class="dm-statement-body"><slot /></main>
     <div class="dm-statement-page">{{ $slidev.nav.currentPage }}</div>
@@ -13,7 +12,6 @@
 
 <style scoped>
 .dm-statement { position: relative; padding: 1.6rem 3.2rem; overflow: hidden; }
-.dm-statement-waves { position: absolute; left: 0; bottom: 0; width: 10rem; height: 13rem; }
 .dm-statement-logo { font-size: 0.95rem; }
 .dm-statement-body { height: 82%; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 0 4rem; }
 .dm-statement-body :deep(h1) { font-weight: 500; font-size: 1.9rem; line-height: 1.3; }

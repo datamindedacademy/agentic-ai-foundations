@@ -4,7 +4,6 @@
 
 <template>
   <div class="slidev-layout dm-section">
-    <DmWaves light class="dm-section-waves" />
     <DmLogo light class="dm-section-logo" />
     <main class="dm-section-body">
       <slot />
@@ -16,7 +15,6 @@
 
 <style scoped>
 .dm-section { position: relative; background: var(--dm-gradient); color: #fff; padding: 1.6rem 3.2rem; overflow: hidden; }
-.dm-section-waves { position: absolute; right: 0; bottom: 0; width: 11rem; height: 14rem; transform: scaleX(-1); }
 .dm-section-logo { font-size: 0.95rem; }
 .dm-section-body { height: 80%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
 .dm-section-body :deep(h1) { color: #fff; font-weight: 500; font-size: 2.7rem; margin-bottom: 0.6rem; }

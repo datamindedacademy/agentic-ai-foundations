@@ -6,3 +6,4 @@ dist/
 *.pdf
 *.pptx
 .slidev/
+.render-*.md
