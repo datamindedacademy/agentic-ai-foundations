@@ -34,7 +34,7 @@ defineProps<{ from: 'user' | 'bot', avatar?: string, name?: string, badge?: stri
 }
 .dm-msg.user .dm-msg-bubble { background: var(--dm-purple); color: #fff; border-bottom-right-radius: 4px; }
 .dm-msg.bot .dm-msg-bubble { background: #fff; color: var(--dm-navy); border: 1px solid var(--dm-card-border); border-bottom-left-radius: 4px; }
-.dm-msg-name { font-size: 0.58rem; font-weight: 700; opacity: 0.75; margin-bottom: 0.15rem; }
+.dm-msg-name { font-size: 0.7rem; font-weight: 700; opacity: 0.75; margin-bottom: 0.15rem; }
 .dm-msg-bubble :deep(p) { margin: 0; }
 .dm-msg-bubble :deep(strong) { color: inherit; }
 .dm-msg-avatar { width: 2rem; height: 2rem; border-radius: 999px; flex-shrink: 0; }

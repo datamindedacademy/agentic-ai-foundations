@@ -27,13 +27,13 @@ source: '<a href="https://www.dataminded.com/academy/agentic-ai-bootcamp">Agenti
 <div class="text-xs dm-muted mt-3">Context engineering runs from Monday afternoon to Tuesday morning. The capstone runs from Thursday afternoon to Friday morning.</div>
 
 <style>
-.tbc { position: absolute; top: -1.3rem; right: 3.5rem; display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.1rem 0.7rem; border-radius: 999px; border: 1.5px dashed var(--dm-purple); color: var(--dm-purple); font-size: 0.62rem; font-weight: 700; background: #fff; }
+.tbc { position: absolute; top: -1.3rem; right: 3.5rem; display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.1rem 0.7rem; border-radius: 999px; border: 1.5px dashed var(--dm-purple); color: var(--dm-purple); font-size: 0.7rem; font-weight: 700; background: #fff; }
 .wk { display: grid; grid-template-columns: 4.2rem repeat(5, 1fr); gap: 0.5rem; }
 .wk .h { text-align: center; font-weight: 700; font-size: 0.78rem; color: var(--dm-purple); }
-.wk .r { display: flex; align-items: center; font-size: 0.66rem; font-weight: 700; color: var(--dm-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.wk .r { display: flex; align-items: center; font-size: 0.7rem; font-weight: 700; color: var(--dm-muted); text-transform: uppercase; letter-spacing: 0.04em; }
 .wk .c { position: relative; display: flex; align-items: center; justify-content: center; text-align: center; min-height: 4.6rem; padding: 0.5rem 0.5rem; background: var(--dm-card); border: 1px solid var(--dm-card-border); border-radius: 12px; font-size: 0.74rem; font-weight: 700; line-height: 1.25; color: var(--dm-navy); }
 .wk .c.now { background: var(--dm-navy); color: #fff; border-color: var(--dm-navy); padding-top: 1.1rem; }
-.wk .c.now .here { position: absolute; top: 0.3rem; left: 0; right: 0; font-size: 0.5rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #cacdf9; }
+.wk .c.now .here { position: absolute; top: 0.3rem; left: 0; right: 0; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #cacdf9; }
 .wk .c.cap { background: #fff; border: 2px solid var(--dm-purple); }
 </style>
 

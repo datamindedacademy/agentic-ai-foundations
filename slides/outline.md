@@ -57,7 +57,17 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 3. Example 1: Slack shares to Knowledge Hub
+## 3. Some examples
+
+- **Section**: Dataminded examples
+- **Type**: Section divider
+- **Title**: Some examples
+- **Visual**: Section divider with the title and the subtitle "Two agents we built in practice".
+- **Narrative**: Before the theory, two real examples of agentic AI that we built, so you have something concrete to hang the concepts on.
+
+---
+
+## 4. Example 1: Slack shares to Knowledge Hub
 
 - **Section**: Dataminded examples
 - **Title**: An agent turns Slack shares into curated knowledge
@@ -74,7 +84,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 4. Example 2: the knowledge agent
+## 5. Example 2: the knowledge agent
 
 - **Section**: Dataminded examples
 - **Title**: Agentic AI in production: meet the knowledge agent
@@ -90,7 +100,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 5. How this deck is generated
+## 6. How this deck is generated
 
 - **Section**: Dataminded examples
 - **Title**: We built this deck with Claude Code, Slidev and a skill
@@ -107,7 +117,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 6. A timeline of AI
+## 7. A timeline of AI
 
 - **Section**: Timeline
 - **Type**: Section divider
@@ -118,7 +128,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 7. The Turing test
+## 8. The Turing test
 
 - **Section**: Timeline
 - **Timeline**: turing
@@ -137,7 +147,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 8. The perceptron
+## 9. The perceptron
 
 - **Section**: Timeline
 - **Timeline**: perceptron
@@ -156,7 +166,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 9. Deep Blue
+## 10. Deep Blue
 
 - **Section**: Timeline
 - **Timeline**: deepblue
@@ -177,7 +187,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 10. What enabled machine learning
+## 11. What enabled machine learning
 
 - **Section**: History
 - **Timeline**: boom
@@ -206,7 +216,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 11. What is machine learning?
+## 12. What is machine learning?
 
 - **Section**: History
 - **Timeline**: boom
@@ -231,7 +241,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 12. Machine learning solves new problems
+## 13. Machine learning solves new problems
 
 - **Section**: History
 - **Timeline**: boom
@@ -254,7 +264,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 13. Reinforcement learning and AlphaGo
+## 14. Reinforcement learning and AlphaGo
 
 - **Section**: Timeline
 - **Timeline**: boom
@@ -273,7 +283,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 14. How AI reads text
+## 15. How AI reads text
 
 - **Section**: Timeline
 - **Timeline**: boom
@@ -292,7 +302,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 15. The problem with recurrent networks
+## 16. The problem with recurrent networks
 
 - **Section**: Timeline
 - **Timeline**: boom
@@ -311,7 +321,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 16. Attention is all you need
+## 17. Attention is all you need
 
 - **Section**: Timeline
 - **Timeline**: transformer
@@ -330,7 +340,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 17. LLMs are neural networks
+## 18. LLMs are neural networks
 
 - **Section**: The LLM
 - **Timeline**: transformer
@@ -357,27 +367,27 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 18. Pre-training and limitations
+## 19. How an LLM is trained: three steps
 
 - **Section**: The LLM
 - **Timeline**: gpt3
-- **Title**: Training LLMs
+- **Title**: Three steps turn a text predictor into an assistant
 - **Narrative**:
-  - Pre-training is a guessing game. Hide the next word of a text, let the model guess it, and nudge its parameters when it is wrong, like the perceptron nudged its weights. Repeat that over a chunk of the internet, trillions of times. For Llama 2 70B: about 10TB of text (millions of books), 6,000 GPUs for 12 days, about $2M and 1e24 FLOPS, resulting in a parameters file of about 140GB. That file is the model itself, not a copy of the text.
-  - After pre-training, the model is fine-tuned with human feedback (RLHF) to become a helpful assistant: people rank its answers, and the model is rewarded for the answers they prefer.
-  - The result is powerful but far from perfect:
-    - Frozen: the model only knows what was in the training data, up to a cut-off date.
-    - Generic: it doesn't have the company's own data.
-    - Text only: it produces text, it doesn't DO anything.
-  - The rest of the session shows how agents work around these limits: RAG (look up the right passages first, paste them into the prompt, and let the model answer from them) and tools for fresh and own data, tools for actions.
-- **Visual**: No source line. The upper part (the pre-training image with its numbers) and the lower part (the three cards) appear one after the other. Top: the pre-training image `img/llm-pretraining.png` (chunk of the internet → data centre → parameters.zip) with its captions (~10TB of text; 6,000 GPUs for 12 days, ~$2M, ~1e24 FLOPS; ~140GB file) and a small note "Training task: guess the next word. Numbers for Llama 2 70B". Below: three cards with icons: Frozen (knowledge stops at the training cut-off), Generic (no access to the company's own data), Text only (produces text, takes no action). Combines PXL deck slides 13 and 15.
+  - The recipe is the one OpenAI described for InstructGPT in 2022, and the basis for ChatGPT. Each step fixes a problem of the step before.
+  - Step 1, pre-training: hide the next word of a text, let the model guess it, and nudge its parameters when it is wrong, like the perceptron nudged its weights. The text is its own label, so nobody has to annotate anything. For Llama 2 70B: about 10TB of text. One book is roughly 1MB of plain text, so that is on the order of 10 million books. 6,000 GPUs for 12 days, about $2M. The problem: the base model only continues text. Ask it what the capital of France is and it may continue with more quiz questions. It also repeats toxic and false text from the internet.
+  - Step 2, supervised fine-tuning (SFT): fixes the first problem by showing what a good answer looks like. People write ideal answers to example prompts and the model is trained on these pairs. Who does that? For InstructGPT, contractors selected and trained for the job wrote the examples; today companies hire annotators and domain experts, often through data vendors. The problem: good answers are slow and expensive to write, so there are few, and the model only imitates them. It has no sense of better or worse.
+  - Step 3, RLHF: fixes the second problem. Ranking is easier than writing, so people can judge far more answers. The model writes several answers, people rank them, a reward model learns their taste and scores far more answers than people could. The model is trained with reinforcement learning (the AlphaGo idea, with the reward model as the score) to write answers people prefer. InstructGPT used about 33,000 ranked prompts. A small model after these steps was preferred over a 100 times larger one without them.
+  - Steps 2 and 3 are cheap compared to step 1: days on a few GPUs instead of months on thousands. This is how GPT-3 became ChatGPT.
+- **Visual**: Source line: Ouyang et al., InstructGPT (2022). Three cards in a row, one per click, with a number badge, a step name and an arrow between them. Each card has the same rows: "Learns from", "Problem" (coral; card 3 has "Result" in green instead) and an example answer to "What is the capital of France?". 1 Pre-training: a chunk of the internet, ~10TB of text, about 10 million books / problem: continues text instead of answering, copies toxic or false web text / example: more quiz questions. 2 Supervised fine-tuning: ideal answers written by human contractors / problem: costly to write, so few; it only imitates / example: "Paris." 3 RLHF: people ranking its answers, a reward model learns their taste / result: a helpful, honest and polite assistant / example: "Paris, the capital of France. Want to know more about the city?". Below, a navy band: "~99% of the compute goes into step 1 (Llama 2 70B: 6,000 GPUs, 12 days, ~$2M). Steps 2 and 3 take days."
 - **Linked content**:
-  - [PXL deck "Agentic AI in Production", slides 13 and 15](https://docs.google.com/presentation/d/16OnOb5z-AYa88YFkt09z9he3psj45-l61xJ3wVDB-AA/edit?slide=id.g3db9eacba3a_0_519#slide=id.g3db9eacba3a_0_519)
+  - [Training language models to follow instructions with human feedback](https://arxiv.org/abs/2203.02155) (Ouyang et al., InstructGPT, 2022)
   - [Intro to Large Language Models](https://www.youtube.com/watch?v=zjkBMFhNj_g) (Andrej Karpathy)
+  - [State of GPT](https://www.youtube.com/watch?v=bZQun8Y4L2A) (Andrej Karpathy, 2023)
+- **TODO**: `[verify]` the figures: 33k reward model prompts and "1.3B beat 175B" are from the InstructGPT paper; "about 99% of the compute" is from notes on Karpathy's State of GPT; the Llama 2 70B numbers are from Karpathy's intro talk; the 10 million books is our own estimate at about 1MB of text per book.
 
 ---
 
-## 19. The service that shook the world
+## 20. The service that shook the world
 
 - **Section**: History
 - **Timeline**: chatgpt
@@ -394,7 +404,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 20. A rollercoaster ride
+## 21. A rollercoaster ride
 
 - **Section**: History
 - **Timeline**: chatgpt
@@ -411,7 +421,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 21. Calling an LLM
+## 22. Calling an LLM
 
 - **Section**: The LLM
 - **Timeline**: chatgpt
@@ -428,14 +438,14 @@ This is a first version. Every slide below was drafted by Claude from the origin
     - n: generate several answers for the same input, for example three slogans to choose from.
     - stream: send the tokens as soon as they are generated, so the user sees the answer appear.
   - The response holds the generated text, a finish_reason (stop when the model ended by itself, length when it hit max_completion_tokens) and the usage: how many tokens went in and came out. That usage is the bill, see the costs on the access slide.
-- **Visual**: No source line. The blocks appear one after the other: the request, the response, then the parameter table. Left: a code block with an example request to `POST /v1/chat/completions` (OpenAI Chat Completions format) asking for a one-line slogan for a bakery, with `model`, `messages` (one user message), `temperature`, `max_completion_tokens`, `stop`, `n` and `stream`, and below it a short response with the generated text, `finish_reason` and `usage`. Right: a compact table explaining each parameter in one line.
+- **Visual**: No source line. Two rows on their own click, in the layout of the chatbot slide: Sofie's message (user bubble, `avatars/person-6.png`) → the request, then the chatbot's answer (bubble) ← the response. Both as syntax-highlighted JSON code blocks (OpenAI Chat Completions format), plain, without highlighting: the request asks for a one-line slogan for a bakery, with `model`, `messages`, `temperature`, `max_completion_tokens`, `stop`, `n` and `stream`; the response holds the generated text, `finish_reason` and `usage`. No parameter table: the parameters are explained in the narrative.
 - **Linked content**:
   - `[added]` [OpenAI Chat Completions API reference](https://platform.openai.com/docs/api-reference/chat/create)
   - `[added]` [OpenAI compatibility in the Gemini API](https://ai.google.dev/gemini-api/docs/openai), example of another provider accepting the same format
 
 ---
 
-## 22. Chatbot: an LLM in a loop
+## 23. Chatbot: an LLM in a loop
 
 - **Section**: From LLM to agent
 - **Timeline**: chatgpt
@@ -448,17 +458,12 @@ This is a first version. Every slide below was drafted by Claude from the origin
   - This works because the question only needs general knowledge. As soon as Sofie asks about her own company's data, such as last quarter's revenue, the model cannot know the answer. That needs tools, the next slides.
   - The token counts and the answers are illustrative.
   - Last click: Sofie never talks to the model directly. Between her and the LLM API sits the application. It keeps the history, builds the request with all messages and calls the model. That is the part we are building in this session.
-- **Visual**: A simple conversation that the model can answer from its own knowledge (user Sofie, avatar `avatars/person-6.png`) as four rows stacked under each other. Each row appears on its own click and shows a chat message on the left and, at the same time, the matching API request (→) or response (←) on the right, in the OpenAI Chat Completions format of the calling-an-LLM slide but without the extra parameters (only `model` and `messages`, one message per line):
-  1. Sofie: "What is a data product?" → request: system message ("You are a helpful assistant.") + user message (highlighted as new).
-  2. Bot: "A dataset with a clear owner, documentation and quality guarantees." ← response: the assistant message (highlighted) and usage (prompt_tokens 18, completion_tokens 20).
-  3. Sofie: "Give an example for a webshop." → request: system, user Q1 and assistant A1 in grey (resent), user Q2 highlighted as new.
-  4. Bot: "An orders data product: all webshop orders in one table, refreshed daily and owned by the sales team." ← response: the assistant message (highlighted) and usage (prompt_tokens 47, completion_tokens 23).
-  - New messages are highlighted, resent messages are grey. No legend.
-  - On a last click, a compact strip under the four rows shows who talks to whom: Sofie ⇄ The application (keeps the history, builds the request) ⇄ LLM API (stateless). The person never talks to the model directly: there is an application in between.
+- **Visual**: A simple conversation that the model can answer from its own knowledge (user Sofie, avatar `avatars/person-6.png`) as four rows stacked under each other, each on its own click: a short chat bubble on the left (Sofie: "What is a data product?" / chatbot: "A dataset with a clear owner." / Sofie: "Give an example." / chatbot: "An orders table, owned by sales.") and, at the same time, the matching API request (→) or response (←) on the right, as syntax-highlighted JSON code blocks in the format of the calling-an-llm slide, with only the new part highlighted and the resent history dimmed. Only `model` and `messages`. The `usage` prompt tokens are 18 in the first and 47 in the second response. Last click: Sofie ⇄ The application (keeps the history, builds the request) ⇄ LLM API (stateless).
+
 
 ---
 
-## 23. The building blocks of a chatbot
+## 24. The building blocks of a chatbot
 
 - **Section**: From LLM to agent
 - **Timeline**: chatgpt
@@ -479,7 +484,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 24. A chatbot with a tool
+## 25. A chatbot with a tool
 
 - **Section**: From LLM to agent
 - **Timeline**: tools
@@ -492,18 +497,14 @@ This is a first version. Every slide below was drafted by Claude from the origin
   - Step 4: now the model has the numbers in its context and writes the answer for Sofie. Steps 2 and 3 stay invisible to her.
   - This is the key idea of tools: the model only decides which tool to call with which input. The harness executes it, and decides what is allowed: a read-only user, only certain tables, approval before anything is changed.
   - The numbers and the query are illustrative.
-- **Visual**: No source line. Four rows stacked under each other, each on its own click, in the same layout as the chatbot slide: a step on the left and the matching API request (→) or response (←) on the right, in the OpenAI Chat Completions format (only `model`, `tools` and `messages`):
-  1. Sofie (avatar `avatars/person-6.png`): "What was net revenue per region last quarter, compared to target?" → request with a `tools` list (one function `run_sql`, highlighted), the system message ("You answer questions about sales data.") and her question (highlighted).
-  2. Dashed step "LLM, not shown to Sofie: asks to run the tool run_sql with a query." ← response with `tool_calls` (id `call_1`, function `run_sql`, query `SELECT region, SUM(revenue), MAX(target) FROM sales WHERE quarter = '2026-Q3' GROUP BY region`) and `finish_reason: tool_calls`.
-  3. Dashed step "Harness, not shown to Sofie: runs the query and sends back the result", with a mini table (Benelux 4.2 / 4.1, France 2.4 / 2.7) → request with the system message, her question and the tool call in grey (resent) and a new `tool` message with the result (highlighted).
-  4. Chatbot: "Q3 net revenue: Benelux €4.2M (102% of target), France €2.4M (89%)." ← response with the assistant message (highlighted) and `finish_reason: stop`.
+- **Visual**: No source line. Four rows stacked under each other, each on its own click, in the same layout as the chatbot slide: a short step on the left (Sofie: "Net revenue per region last quarter?"; LLM, not shown to Sofie: "Asks to run run_sql"; Harness, not shown to Sofie: "Runs the query"; chatbot: "Benelux €4.2M, France €2.4M.") and the matching API request (→) or response (←) on the right, as syntax-highlighted JSON code blocks in the format of the calling-an-llm slide, with the relevant part highlighted (the tool definition, the tool call, the tool result). The tool definition has a clear description and its parameter, the tool call holds the full SQL query, and the tool result holds the returned rows. Only `model`, `tools` and `messages`.
 - **Linked content**:
   - `[added]` [OpenAI function calling guide](https://platform.openai.com/docs/guides/function-calling): the tool call and tool message format
   - TTYD outline, slide 5 (Data Consumer): Sofie's question
 
 ---
 
-## 25. Tools in the schema
+## 26. Tools in the schema
 
 - **Section**: From LLM to agent
 - **Timeline**: tools
@@ -523,7 +524,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 26. The agent loop
+## 27. The agent loop
 
 - **Section**: From LLM to agent
 - **Timeline**: tools
@@ -540,7 +541,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 27. Types of tools
+## 28. Types of tools
 
 - **Section**: From LLM to agent
 - **Timeline**: tools
@@ -562,7 +563,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 28. Reasoning models
+## 29. Reasoning models
 
 - **Section**: Timeline
 - **Timeline**: reasoning
@@ -586,7 +587,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 29. MCP servers
+## 30. MCP servers
 
 - **Section**: Timeline
 - **Timeline**: mcp
@@ -606,7 +607,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 30. Workflows and agents
+## 31. Workflows and agents
 
 - **Section**: Timeline
 - **Timeline**: workflows
@@ -624,7 +625,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 31. Context engineering
+## 32. Context engineering
 
 - **Section**: Timeline
 - **Timeline**: context
@@ -645,7 +646,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 32. AI completes ever longer tasks
+## 33. AI completes ever longer tasks
 
 - **Section**: History
 - **Timeline**: agents
@@ -664,7 +665,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 33. The Turing test today
+## 34. The Turing test today
 
 - **Section**: Timeline
 - **Timeline**: turing2
@@ -681,7 +682,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 34. The harness landscape
+## 35. The harness landscape
 
 - **Section**: From LLM to agent
 - **Timeline**: agents
@@ -696,19 +697,18 @@ This is a first version. Every slide below was drafted by Claude from the origin
   - Three levels per capability. Out of the box: it is there and works as is. Configurable: you set it up with settings, files or forms, without writing code. Custom: you build it yourself in code.
   - Frameworks and SDKs give you the most control and ask for the most code. The Anthropic API SDK is the lowest level: calling the model and defining tools; you write the loop, with the tool runner helper as a shortcut. The Claude Agent SDK has the loop and the generic tools of Claude Code out of the box and lets you configure instruction files, MCP servers, skills, plugins and workflows. Pydantic AI and Agno give you the loop, tool definitions, memory and tracing; the rest is code.
   - Ready-made harnesses, such as Claude Code, GitHub Copilot, OpenClaw and OpenCode, have the loop and the generic tools out of the box. You configure instruction files, skills, MCP servers, plugins (where the product has them) and workflows with subagents and hooks. You cannot change the loop.
-  - Low-code tools, Microsoft Copilot Studio, n8n and Databricks Genie, have the loop and the tools out of the box. Copilot Studio and n8n add a visual canvas and a workflow engine with an agent step inside. Databricks Genie is a ready-made agent for questions on your data: you configure its instructions, example queries and the tables it may use. It also comes with its own LLM, hosted by Databricks, so there is no model to choose or connect (the tag "incl. LLM"). The model stays outside the harness: Genie only bundles the two. Skills and plugins are not their vocabulary.
+  - Low-code tools, Microsoft Copilot Studio and n8n, have the loop and the tools out of the box, and add a visual canvas and a workflow engine with an agent step inside. Skills and plugins are not their vocabulary.
   - The more is out of the box, the faster you start and the less you can change. The more is custom, the more control you have and the more you maintain. Pick the level that fits the own stack and the people who will maintain it. The landscape changes every few months.
-- **Visual**: No source line. A coverage matrix with eight columns in four groups, each group with a line and a label above it: Core (Agent loop, Custom agentic workflows), Context management (Instruction files, Skills), Interfaces (Generic tools, Plugins, MCP servers) and User (User interface, the rightmost column). No LLM column and no axis. Rows, grouped under three pills that appear on their own click, frameworks on top (Framework and SDK, Ready-made, Low-code), with the logo (`img/logos/`, a Phosphor icon for OpenCode and Agno): Anthropic API SDK, Pydantic AI, Agno, Claude Agent SDK | GitHub Copilot, Claude Code and Claude apps, OpenClaw, OpenCode | Microsoft Copilot Studio, n8n, Databricks Genie. Each cell has one of three levels: dark purple (out of the box), light purple (configurable: settings, files, forms) or the lightest tint without an edge (custom: you build it in code). The Databricks Genie row carries a small "incl. LLM" tag next to its name: the only product here that bundles its own model. A legend at the bottom, visible from the start.
+- **Visual**: No source line. A coverage matrix with five columns, each with a line and a label above it: Agent loop, Skills, Tools (generic tools), MCP servers and User interface. The first row sits right under the column labels. Custom agentic workflows, instruction files and plugins are left out. No LLM column and no axis. Rows, grouped under three pills that appear on their own click, frameworks on top (Framework and SDK, Ready-made, Low-code), with the logo (`img/logos/`, a Phosphor icon for OpenCode and Agno): Anthropic API SDK, Pydantic AI, Agno, Claude Agent SDK | GitHub Copilot, Claude Code and Claude apps, OpenClaw, OpenCode | Microsoft Copilot Studio, n8n. Each cell has one of three levels: dark purple (out of the box), light purple (configurable: settings, files, forms) or the lightest tint without an edge (custom: you build it in code). A legend at the bottom, visible from the start.
 - **Linked content**:
   - `[added]` [AI-Assisted Coding Workshop](https://hub.knowledge.dataminded.com/publications/courses/ai-assisted-coding-workshop/)
-  - `[added]` [Databricks AI/BI Genie](https://docs.databricks.com/aws/en/genie/): natural-language questions on your data
   - `[added]` [Pydantic AI](https://ai.pydantic.dev/), [Agno](https://www.agno.com/), [OpenClaw](https://openclaw.ai/), [OpenCode](https://opencode.ai/): project sites
   - Logos: [Lobe Icons](https://github.com/lobehub/lobe-icons) (MIT). The logos are trademarks of their companies.
 - **TODO**: `[verify]` which level each product offers per layer (the cells are a first draft) and the descriptions and licences of each harness; this changes every few months.
 
 ---
 
-## 35. Accessing the models and what it costs
+## 36. Accessing the models and what it costs
 
 - **Section**: Timeline
 - **Timeline**: agents
@@ -722,7 +722,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
   - Build: self-hosted with vLLM on own GPU servers or Ollama on a laptop. No per-token price, but the cost of GPUs, power and people, full control, and full responsibility for scaling and updates. Reserved capacity sits in between: cloud platforms rent dedicated model capacity for a fixed fee, worth it at high, constant load.
   - Four dimensions line up on the right. Buy versus build: the further down, the more you run yourself. Cost model: subscription per user, pay per token or own hardware. Model type: commercial models (closed, only through the vendor or a platform that offers them) versus open-weight models (you can download and host them yourself). Who sees your data (security): With a vendor subscription or API the data goes to the vendor, so check retention and training terms; a cloud or custom platform keeps it inside your own account, region and access control; an open-weight host is a third party, with EU options; self-hosted never leaves you. `[verify]` per vendor and plan.
   - The real cost is higher than the price. The vendors are funded by investors and run at a loss: OpenAI is projected to burn about $14 billion in 2026 (Axios), and according to SemiAnalysis Claude subscriptions use 42% of Anthropic's inference compute but bring in 10% of its revenue. At the same time the price for the same capability falls 5 to 10 times a year. Build a business case that still works if prices go up.
-- **Visual**: A diagram from left to right, each part on its own click. On top, on the first click: a box "Vendor subscription" (Claude with the Claude icon, not the Anthropic logo, and Codex) with the cost "Subscription per user". On its left a small navy box "Harness" with the Claude and OpenAI icons, joined to it by one line, separate from your own harness below. Below it, left: your own harness. In the middle an optional router box (LiteLLM) with lines to five provider boxes on the right, each with logos (`img/logos/`): Vendor API (Anthropic, OpenAI, Gemini), Cloud platform (AWS Bedrock, Azure AI Foundry, Google Vertex AI), Custom platform (Databricks, Snowflake, OpenRouter), Open-weight hosting (Groq, Together AI, Scaleway), Self-hosted (vLLM, Ollama). To the right of every box four columns (revealed column by column), under the headers "Buy vs build", "Cost model", "Model type" and "Who sees your data" (no arrow any more). Vendor subscription: Buy, subscription per user, commercial, Vendor. Vendor API: Buy, pay per token, commercial, Vendor. Cloud platform: Buy, pay per token, commercial and open weight, You in your cloud. Custom platform: Buy + build, pay per token, commercial and open weight, You in your platform. Open-weight hosting: Buy + build, pay per token, open weight, The host. Self-hosted: Build, own hardware, open weight, Only you. The optional router box (LiteLLM) is small, with a gap to the lines. The four columns appear one by one, each on its own click after the providers, to keep the slide light. No callout at the bottom: the point that the real cost is higher than the price is made in the narrative.
+- **Visual**: A diagram from left to right, each part on its own click. On top, on the first click: a box "Vendor subscription" (Claude with the Claude icon, not the Anthropic logo, and Codex) with the cost "Subscription per user". On its left a small navy box "Harness" with the Claude and OpenAI icons, joined to it by one line, separate from your own harness below. Below it, left: your own harness. In the middle an optional router box (LiteLLM) with lines to five provider boxes on the right, each with logos (`img/logos/`): Vendor API (Anthropic, OpenAI, Gemini), Cloud platform (AWS Bedrock, Azure AI Foundry, Google Vertex AI), Custom platform (Databricks, Snowflake, OpenRouter), Open-weight hosting (Groq, Together AI, Scaleway), Self-hosted (vLLM, Ollama). To the right of every box one column that changes on every click: each click shows the next column in the same place and replaces the previous one, all four in the same styling, under the headers "Buy vs build", "Cost model", "Model type" and "Who sees your data" (no arrow any more). Vendor subscription: Buy, subscription per user, commercial, Vendor. Vendor API: Buy, pay per token, commercial, Vendor. Cloud platform: Buy, pay per token, commercial and open weight, You in your cloud. Custom platform: Buy + build, pay per token, commercial and open weight, You in your platform. Open-weight hosting: Buy + build, pay per token, open weight, The host. Self-hosted: Build, own hardware, open weight, Only you. The optional router box (LiteLLM) is small, with a gap to the lines. The four columns appear one by one, each on its own click after the providers, to keep the slide light. No callout at the bottom: the point that the real cost is higher than the price is made in the narrative.
 - **Linked content**:
   - `[added]` [AI companies like OpenAI, Google cover costs. But not forever.](https://www.axios.com/2026/03/12/ai-models-costs-ipo-pricing), Axios (March 2026)
   - `[added]` [Anthropic Claude subscription plan provides more value than OpenAI's, study says](https://www.theregister.com/ai-and-ml/2026/10/06/anthropic-claude-subscription-plan-provides-more-value-than-openais-study-says/5301470), The Register (October 2026), citing SemiAnalysis
@@ -733,7 +733,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 36. AI in systems
+## 37. AI in systems
 
 - **Section**: History
 - **Timeline**: agents
@@ -764,7 +764,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 37. Models beyond text
+## 38. Models beyond text
 
 - **Section**: Timeline
 - **Timeline**: agents
@@ -784,7 +784,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 38. Agentic capabilities
+## 39. Agentic capabilities
 
 - **Section**: Agentic capabilities
 - **Type**: Section divider
@@ -792,7 +792,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 39. Three areas
+## 40. Three areas
 
 - **Section**: Agentic capabilities
 - **Title**: 3 agentic use cases
@@ -806,7 +806,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 40. Why agentic software delivery is a hot topic
+## 41. Why agentic software delivery is a hot topic
 
 - **Section**: Agentic software delivery
 - **Title**: Coding agents
@@ -826,7 +826,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 41. Vibe coding vs full SDLC
+## 42. Vibe coding vs full SDLC
 
 - **Section**: Agentic software delivery
 - **Title**: Vibe coding vs SDLC
@@ -847,7 +847,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 42. What makes talk to your data hard
+## 43. What makes talk to your data hard
 
 - **Section**: Talk to your data
 - **Title**: Talk to your data
@@ -863,7 +863,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 43. Text-to-SQL and RAG
+## 44. Text-to-SQL and RAG
 
 - **Section**: Talk to your data
 - **Title**: Tables need text-to-SQL, documents need RAG
@@ -882,7 +882,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 44. Automate business processes
+## 45. Automate business processes
 
 - **Section**: Business processes
 - **Title**: Dark factory
@@ -900,7 +900,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 45. The week
+## 46. The week
 
 - **Section**: Intermezzo
 - **Title**: The week: where each topic gets its depth
@@ -918,7 +918,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 46. Build your own harness
+## 47. Build your own harness
 
 - **Type**: Section divider
 - **Title**: Build your own harness
@@ -928,7 +928,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 47. Once upon a time
+## 48. Once upon a time
 
 - **Section**: The story
 - **Title**: Once upon a time, on a train…
@@ -939,7 +939,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 48. LM Studio
+## 49. LM Studio
 
 - **Section**: The story
 - **Title**: LM Studio, Qwen, and a chat
@@ -951,7 +951,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 49. A local server
+## 50. A local server
 
 - **Section**: The story
 - **Title**: Developer mode has a server
@@ -963,7 +963,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 50. Claude Code on Qwen
+## 51. Claude Code on Qwen
 
 - **Section**: The story
 - **Title**: So I pointed Claude Code at it
@@ -974,7 +974,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 51. The wait
+## 52. The wait
 
 - **Section**: The story
 - **Type**: Statement
@@ -986,7 +986,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 52. The proxy
+## 53. The proxy
 
 - **Section**: The story
 - **Title**: So I put a proxy in the middle
@@ -999,7 +999,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 53. What's in a "hi!": the request
+## 54. What's in a "hi!": the request
 
 - **Section**: What's in a "hi"
 - **Title**: POST /v1/messages, abridged
@@ -1011,7 +1011,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 54. What's in a "hi!"
+## 55. What's in a "hi!"
 
 - **Section**: What's in a "hi"
 - **Title**: 65,741 characters sent. You typed 3.
@@ -1022,7 +1022,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 55. System-reminders
+## 56. System-reminders
 
 - **Section**: What's in a "hi"
 - **Title**: Your "hi" arrives with company
@@ -1034,7 +1034,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 56. The system prompt
+## 57. The system prompt
 
 - **Section**: What's in a "hi"
 - **Title**: Things you find in the system prompt
@@ -1045,7 +1045,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 57. Also in the traffic
+## 58. Also in the traffic
 
 - **Section**: What's in a "hi"
 - **Title**: What you don't see in the UI
@@ -1056,7 +1056,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 58. ~16,000 tokens before "hi"
+## 59. ~16,000 tokens before "hi"
 
 - **Section**: What's in a "hi"
 - **Type**: Statement
@@ -1067,7 +1067,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 59. Context engineering
+## 60. Context engineering
 
 - **Section**: Context
 - **Title**: From prompt engineering to context engineering
@@ -1078,7 +1078,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 60. How big is the context?
+## 61. How big is the context?
 
 - **Section**: Context
 - **Title**: Context window ≈ five Harry Potter books
@@ -1089,7 +1089,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 61. Size vs performance
+## 62. Size vs performance
 
 - **Section**: Context
 - **Title**: More context is not better context
@@ -1100,7 +1100,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 62. Build our own
+## 63. Build our own
 
 - **Section**: Build our own
 - **Type**: Statement
@@ -1111,7 +1111,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 63. Agent = model + harness
+## 64. Agent = model + harness
 
 - **Section**: Build our own
 - **Title**: Agent = model + harness
@@ -1122,7 +1122,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 64. What an LLM does
+## 65. What an LLM does
 
 - **Section**: Build our own
 - **Title**: An LLM only guesses the next token
@@ -1132,7 +1132,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 65. An API around the LLM
+## 66. An API around the LLM
 
 - **Section**: Build our own
 - **Title**: An API wraps the LLM
@@ -1143,7 +1143,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 66. Which framework?
+## 67. Which framework?
 
 - **Section**: Build our own
 - **Title**: Which framework? First pick your level
@@ -1157,7 +1157,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 67. J5
+## 68. J5
 
 - **Section**: Build our own
 - **Title**: Introducing J5: Jonny's agent
@@ -1168,7 +1168,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 68. The agent loop
+## 69. The agent loop
 
 - **Section**: Build our own
 - **Title**: The flow we're going to build
@@ -1178,7 +1178,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 69. The chat loop flow
+## 70. The chat loop flow
 
 - **Section**: Build our own
 - **Title**: Start without tools: a chat loop
@@ -1188,7 +1188,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 70. One API call
+## 71. One API call
 
 - **Section**: Build our own
 - **Title**: One call to the API
@@ -1199,7 +1199,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 71. Step 1: a chat loop
+## 72. Step 1: a chat loop
 
 - **Section**: Build our own
 - **Title**: Step 1: a simple chat loop
@@ -1210,7 +1210,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 72. Run it
+## 73. Run it
 
 - **Section**: Build our own
 - **Title**: Run it through the proxy
@@ -1221,7 +1221,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 73. J5's "hi" vs Claude Code's
+## 74. J5's "hi" vs Claude Code's
 
 - **Section**: Build our own
 - **Title**: J5's "hi" vs Claude Code's "hi"
@@ -1232,7 +1232,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 74. Flow: step 2
+## 75. Flow: step 2
 
 - **Section**: Build our own
 - **Title**: Step 2 adds: the model can ask for a tool
@@ -1242,7 +1242,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 75. Step 2: a tool call
+## 76. Step 2: a tool call
 
 - **Section**: Build our own
 - **Title**: Step 2: add a tool call
@@ -1254,7 +1254,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 76. Flow: step 3
+## 77. Flow: step 3
 
 - **Section**: Build our own
 - **Title**: Step 3 adds: ask before you run
@@ -1264,7 +1264,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 77. Step 3: permission
+## 78. Step 3: permission
 
 - **Section**: Build our own
 - **Title**: Step 3: ask before you run
@@ -1275,7 +1275,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 78. Flow: step 4
+## 79. Flow: step 4
 
 - **Section**: Build our own
 - **Title**: Step 4 adds: a table of tools
@@ -1285,7 +1285,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 79. Step 4: more tools
+## 80. Step 4: more tools
 
 - **Section**: Build our own
 - **Title**: Step 4: a table of tools
@@ -1296,7 +1296,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 80. Your turn
+## 81. Your turn
 
 - **Type**: Section divider
 - **Title**: Your turn
@@ -1307,7 +1307,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 81. Exercise 1
+## 82. Exercise 1
 
 - **Section**: Your turn
 - **Title**: Exercise 1 · Set up
@@ -1318,7 +1318,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 82. Exercise 2
+## 83. Exercise 2
 
 - **Section**: Your turn
 - **Title**: Exercise 2 · Chat loop
@@ -1329,7 +1329,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 83. Exercise 3
+## 84. Exercise 3
 
 - **Section**: Your turn
 - **Title**: Exercise 3 · Add get_weather to J5 v2
@@ -1340,7 +1340,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 84. Exercise 4
+## 85. Exercise 4
 
 - **Section**: Your turn
 - **Title**: Exercise 4 · Break it
@@ -1351,7 +1351,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 85. Exercise 5
+## 86. Exercise 5
 
 - **Section**: Your turn
 - **Title**: Exercise 5 · Descriptions and a bake-off
@@ -1362,7 +1362,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 86. Takeaways
+## 87. Takeaways
 
 - **Section**: Wrap-up
 - **Title**: Three answers
@@ -1376,7 +1376,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 87. Thank you
+## 88. Thank you
 
 - **Type**: End
 - **Title**: Thank you
@@ -1386,7 +1386,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 88. Extra: pick a model
+## 89. Extra: pick a model
 
 - **Section**: Extras
 - **Title**: One key, five models
@@ -1397,7 +1397,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 89. Extra: workshop keys
+## 90. Extra: workshop keys
 
 - **Section**: Extras
 - **Title**: Rules for the workshop keys
@@ -1409,7 +1409,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 90. Extra: inspect Claude Code
+## 91. Extra: inspect Claude Code
 
 - **Section**: Extras
 - **Title**: Extra · Inspect Claude Code's request
@@ -1420,7 +1420,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 91. Extra: own data
+## 92. Extra: own data
 
 - **Section**: Extras
 - **Title**: Extra · Your own tool for your own data
@@ -1431,7 +1431,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 92. Extra: permission policy
+## 93. Extra: permission policy
 
 - **Section**: Extras
 - **Title**: Extra · Permission policy and a red team
@@ -1442,7 +1442,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 93. Extra: context budget
+## 94. Extra: context budget
 
 - **Section**: Extras
 - **Title**: Extra · Context budget
@@ -1453,7 +1453,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 94. Extra: what Jev is
+## 95. Extra: what Jev is
 
 - **Section**: Extras
 - **Title**: A model that picks instead of writes
@@ -1465,7 +1465,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 95. Extra: Jev, how it works
+## 96. Extra: Jev, how it works
 
 - **Section**: Extras
 - **Title**: Jev: questions in, probabilities out
@@ -1475,7 +1475,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 96. Extra: Jev, one real call
+## 97. Extra: Jev, one real call
 
 - **Section**: Extras
 - **Title**: One real Jev call, as JSON
@@ -1485,7 +1485,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 97. Extra: Jev router
+## 98. Extra: Jev router
 
 - **Section**: Extras
 - **Title**: Extra · Jev router
@@ -1497,7 +1497,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 98. Extra: take home
+## 99. Extra: take home
 
 - **Section**: Extras
 - **Title**: Take home · Build a bigger one
@@ -1508,7 +1508,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 99. The labs
+## 100. The labs
 
 - **Section**: Reference
 - **Title**: Five exercises, plus extras
