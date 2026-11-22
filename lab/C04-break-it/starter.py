@@ -44,7 +44,7 @@ def edit_file(path, old_text, new_text):
     return f"Edited {path}"
 
 
-# Lab 4: the tool you break in b (lying tool) and d (stuck tool).
+# C04: the tool you break in b (poisoned result) and d (stuck tool).
 def get_weather(city):
     return f"{city}: 14°C, light rain, wind 20 km/h"  # fake data, no API
 
