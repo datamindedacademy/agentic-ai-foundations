@@ -10,7 +10,7 @@ Keep `input_tokens` under control: add a `/compact` command, or drop old tool re
 
 1. Copy J5 v2 into this folder (from `lab/`):
    ```bash
-   cp agent/mini/j5_02_tools.py extras/context-budget/my_agent.py
+   cp agent/mini/j5_02_tools.py extras/E04-context-budget/my_agent.py
    ```
 2. After each model call, print `response.usage.input_tokens` and `len(history)`.
 3. Give it a task that reads a few files: `Summarise every README in the labs.` Watch the numbers climb. In the proxy, find the biggest request: what takes up the space, tool results, the system prompt or your messages?

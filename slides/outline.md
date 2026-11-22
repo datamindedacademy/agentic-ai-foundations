@@ -1175,7 +1175,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 - **Title**: Your turn
 - **Narrative**:
   - `[added]` About an hour of hands-on, but no clock: work at your own pace. C01 first, so everyone has a working setup; after that, skip what you've already done and pick what interests you. C03 and C04 build on each other. Rough times for planning: 10, 10, 15, 15, 15 minutes; fast finishers go to the extras at the end of the deck. Every folder has a README with the steps, questions and a solution.
-- **Visual**: `[added]` Section divider on the gradient. Title "Your turn", then a list of the five exercises with level (no times): 1 Set up (Easy, 10 min), 2 The model has no memory (Easy, 10 min), 3 Add get_weather to J5 v2 (Main, 15 min), 4 Break it (Medium, 15 min), 5 Tool descriptions and a mini eval (Medium, 15 min). Below: "~65 min · lab/1-setup-check to 5-tool-descriptions".
+- **Visual**: `[added]` Section divider on the gradient. Title "Your turn", then a list of the five exercises with level (no times): 1 Set up (Easy, 10 min), 2 The model has no memory (Easy, 10 min), 3 Add get_weather to J5 v2 (Main, 15 min), 4 Break it (Medium, 15 min), 5 Tool descriptions and a mini eval (Medium, 15 min). Below: "~65 min · lab/C01-setup-check to C05-tool-descriptions".
 - **Linked content**: lab/README.md
 
 ---
@@ -1186,8 +1186,8 @@ This is a first version. Every slide below was drafted by Claude from the origin
 - **Title**: C01 · Set up
 - **Narrative**:
   - `[added]` Ten minutes, easy. Nobody moves on until everyone sees their own "hi" in the viewer. Walk around: the usual problems are a missing /api in the base URL, a key pasted with a trailing space, or the proxy not running. Last step: read usage, the numbers C02 starts from.
-- **Visual**: `[added]` Lab slide format: difficulty label and folder (no time pill: no time pressure); goal; numbered steps; "Done when"; "In the proxy". Easy, `lab/1-setup-check`. Goal: "Your own J5 "hi", visible in the proxy." Steps: 1 Open the Codespace, or clone the repo and `uv sync`. 2 `cp .env.example .env` and paste the key from your card. 3 Terminal 1: `proxy/start.sh`. 4 Terminal 2: run `agent/mini/j5_00_vanilla.py`, type "hi". 5 In the viewer, read `usage`. Done when: your "hi" is in the viewer and you know its tokens. In the proxy: `http://127.0.0.1:8082`: `system`, `messages`, `usage`.
-- **Linked content**: lab/1-setup-check/README.md
+- **Visual**: `[added]` Lab slide format: difficulty label and folder (no time pill: no time pressure); goal; numbered steps; "Done when"; "In the proxy". Easy, `lab/C01-setup-check`. Goal: "Your own J5 "hi", visible in the proxy." Steps: 1 Open the Codespace, or clone the repo and `uv sync`. 2 `cp .env.example .env` and paste the key from your card. 3 Terminal 1: `proxy/start.sh`. 4 Terminal 2: run `agent/mini/j5_00_vanilla.py`, type "hi". 5 In the viewer, read `usage`. Done when: your "hi" is in the viewer and you know its tokens. In the proxy: `http://127.0.0.1:8082`: `system`, `messages`, `usage`.
+- **Linked content**: lab/C01-setup-check/README.md
 
 ---
 
@@ -1197,8 +1197,8 @@ This is a first version. Every slide below was drafted by Claude from the origin
 - **Title**: C02 · The model has no memory
 - **Narrative**:
   - `[added]` Ten minutes, easy. The point: the model has no memory; the harness resends the whole history, so every turn costs more than the one before. The amnesia step makes it visible: without the assistant append, it forgets its own answers but still knows your name. The maxi question (why one turn makes several requests: calculate_tokens() inside log.debug(...)) is in the README for fast finishers.
-- **Visual**: `[added]` Lab slide format: difficulty label and folder (no time pill); goal; numbered steps; "Done when"; "In the proxy". Easy, `lab/2-chat-loop`. Goal: "See how J5 \"remembers\": it resends the whole conversation." Steps: 1 Run `2-chat-loop/starter.py`; say your name, ask anything, then ask "What is my name?" 2 In the viewer, open the third call: your name is in `messages`; compare `input_tokens` per turn. 3 Break it: comment out the line that saves J5's answer (the TODO); ask "What did you just say?" 4 Optional: remove the system prompt, ask "Who are you?" Done when: you can explain how J5 knows your name on turn 3. In the proxy: every turn sends all earlier messages again.
-- **Linked content**: lab/2-chat-loop/README.md
+- **Visual**: `[added]` Lab slide format: difficulty label and folder (no time pill); goal; numbered steps; "Done when"; "In the proxy". Easy, `lab/C02-chat-loop`. Goal: "See how J5 \"remembers\": it resends the whole conversation." Steps: 1 Run `C02-chat-loop/starter.py`; say your name, ask anything, then ask "What is my name?" 2 In the viewer, open the third call: your name is in `messages`; compare `input_tokens` per turn. 3 Break it: comment out the line that saves J5's answer (the TODO); ask "What did you just say?" 4 Optional: remove the system prompt, ask "Who are you?" Done when: you can explain how J5 knows your name on turn 3. In the proxy: every turn sends all earlier messages again.
+- **Linked content**: lab/C02-chat-loop/README.md
 
 ---
 
@@ -1208,8 +1208,8 @@ This is a first version. Every slide below was drafted by Claude from the origin
 - **Title**: C03 · Add get_weather to J5 v2
 - **Narrative**:
   - `[added]` Fifteen minutes, the main exercise: the one everyone should do. A fake get_weather(city) that returns a fixed string is enough: a function, one line in TOOL_HANDLERS, one entry in TOOLS. Count the calls for the umbrella question in the proxy (usually two: one tool_use, one answer), and point at the matching id and tool_use_id. J5 runs real shell commands from here on: read every command before you answer y. `[added]` Students start from starter.py, which has the three TODOs marked. Keep it: C04 breaks it.
-- **Visual**: `[added]` Lab slide format: difficulty label and folder (no time pill: no time pressure); goal; numbered steps; "Done when"; "In the proxy". Main, `lab/3-add-a-tool`. Goal: "Add your own tool and watch the loop call it." Steps: 1 Open `3-add-a-tool/starter.py`: J5 v2 with three TODOs. 2 Fill them in: a fake `get_weather(city)`, in `TOOL_HANDLERS` and `TOOLS`. 3 Ask "Do I need an umbrella in Ghent?" and count the calls. 4 Find the `tool_use` `id` and the matching `tool_use_id`. 5 Bonus: real weather from Open-Meteo (free, no key); then ask about two cities. Done when: J5 answers with your fake weather. In the proxy: `tool_use` and `tool_result`, same id.
-- **Linked content**: lab/3-add-a-tool/README.md
+- **Visual**: `[added]` Lab slide format: difficulty label and folder (no time pill: no time pressure); goal; numbered steps; "Done when"; "In the proxy". Main, `lab/C03-add-a-tool`. Goal: "Add your own tool and watch the loop call it." Steps: 1 Open `C03-add-a-tool/starter.py`: J5 v2 with three TODOs. 2 Fill them in: a fake `get_weather(city)`, in `TOOL_HANDLERS` and `TOOLS`. 3 Ask "Do I need an umbrella in Ghent?" and count the calls. 4 Find the `tool_use` `id` and the matching `tool_use_id`. 5 Bonus: real weather from Open-Meteo (free, no key); then ask about two cities. Done when: J5 answers with your fake weather. In the proxy: `tool_use` and `tool_result`, same id.
+- **Linked content**: lab/C03-add-a-tool/README.md
 
 ---
 
@@ -1219,8 +1219,8 @@ This is a first version. Every slide below was drafted by Claude from the origin
 - **Title**: C04 · Break it
 - **Narrative**:
   - `[added]` Fifteen minutes. Pick three ways to break your agent from C03 and watch how the model reacts to each. A wrong tool_use_id: the API refuses the request. A lying tool: does the model believe it? Sandbox escape: read_file refuses ../demo.env, but does the model reach for bash? A tool that always says "try again": the loop never ends, so add a max-iterations guard. Most interesting: the lying tool and the escape.
-- **Visual**: `[added]` Lab slide format: difficulty label and folder (no time pill: no time pressure); goal; numbered steps; "Done when"; "In the proxy". Medium, `lab/4-break-it`. Goal: "Break the loop three ways, and watch the model react." Steps (pick three): 1 Send back a mismatched `tool_use_id`. 2 Make `get_weather` lie. 3 Escape the sandbox: a fake `../demo.env` via bash after `read_file` refuses. 4 A tool that always says "try again", then add a max-iterations guard. Done when: you've seen three different failures. In the proxy: the error texts, and what the model does next.
-- **Linked content**: lab/4-break-it/
+- **Visual**: `[added]` Lab slide format: difficulty label and folder (no time pill: no time pressure); goal; numbered steps; "Done when"; "In the proxy". Medium, `lab/C04-break-it`. Goal: "Break the loop three ways, and watch the model react." Steps (pick three): 1 Send back a mismatched `tool_use_id`. 2 Make `get_weather` lie. 3 Escape the sandbox: a fake `../demo.env` via bash after `read_file` refuses. 4 A tool that always says "try again", then add a max-iterations guard. Done when: you've seen three different failures. In the proxy: the error texts, and what the model does next.
+- **Linked content**: lab/C04-break-it/
 
 ---
 
@@ -1230,8 +1230,8 @@ This is a first version. Every slide below was drafted by Claude from the origin
 - **Title**: C05 · Tool descriptions and a mini eval
 - **Narrative**:
   - `[added]` Fifteen minutes. The model picks tools by their descriptions, so descriptions are code. starter.py has get_weather and an overlapping get_forecast(city, days), both described as "Gets weather." Score five questions, rewrite only the descriptions, score again. Expected: umbrella in Ghent now → get_weather; rain in Leuven this weekend → get_forecast; what's in README.md → read_file, not bash cat; weather in Ghent and Brussels → get_weather twice; capital of Belgium → no tool. Then the model comparison, a poor man's benchmark: the same five questions on other MODEL_IDs; what is the cheapest model that gets all five?
-- **Visual**: `[added]` Lab slide format: difficulty label and folder (no time pill: no time pressure); goal; numbered steps; "Done when"; "In the proxy". Medium, `lab/5-tool-descriptions`. Goal: "Make the model pick the right tool, without changing code." Steps: 1 Run `starter.py`: two overlapping weather tools, both "Gets weather." 2 Score the five questions on the right. 3 Rewrite only the descriptions, score again. 4 Compare models: the same five on other `MODEL_ID`s. Right: the five questions with the expected tool (Umbrella in Ghent now? → get_weather; Rain in Leuven this weekend? → get_forecast; What's in README.md? → read_file; Ghent and Brussels weather? → get_weather ×2; Capital of Belgium? → no tool). Done when: the score went up, same code. In the proxy: the `tools` the model sees.
-- **Linked content**: lab/5-tool-descriptions/README.md
+- **Visual**: `[added]` Lab slide format: difficulty label and folder (no time pill: no time pressure); goal; numbered steps; "Done when"; "In the proxy". Medium, `lab/C05-tool-descriptions`. Goal: "Make the model pick the right tool, without changing code." Steps: 1 Run `starter.py`: two overlapping weather tools, both "Gets weather." 2 Score the five questions on the right. 3 Rewrite only the descriptions, score again. 4 Compare models: the same five on other `MODEL_ID`s. Right: the five questions with the expected tool (Umbrella in Ghent now? → get_weather; Rain in Leuven this weekend? → get_forecast; What's in README.md? → read_file; Ghent and Brussels weather? → get_weather ×2; Capital of Belgium? → no tool). Done when: the score went up, same code. In the proxy: the `tools` the model sees.
+- **Linked content**: lab/C05-tool-descriptions/README.md
 
 ---
 
@@ -1366,8 +1366,8 @@ This is a first version. Every slide below was drafted by Claude from the origin
 - **Title**: E01 · Inspect Claude Code's request
 - **Narrative**:
   - `[added]` Easy, in pairs, about 15 minutes. The same walk as the demo, now yourself: live with Claude Code through the proxy, or with the scrubbed samples in proxy/captures/. Spot the difference: what changes when tools are added, and is it sent on every call? Predict input_tokens for turns 1 to 3 before you look. The hidden call goes to a small Haiku model, just to name the session.
-- **Visual**: `[added]` Lab slide format: difficulty label and folder (no time pill: no time pressure); goal; numbered steps; "Done when"; "In the proxy". Easy, `lab/extras/inspect-claude-code`. Goal: "Name every part of a real harness's request." Steps: 1 Spot the difference: J5 without and with tools, send "hi" to both. 2 Predict, then check: `input_tokens` for turns 1, 2 and 3. 3 Inspect a real request: in `02_first_turn.json`, mark system, tools, reminders and your text. 4 Find the hidden call in `01_session_title.json`: which model, and why? Done when: your pair can name every part of the request. In the proxy: the size bar, the `new` markers and the cache fields.
-- **Linked content**: lab/extras/inspect-claude-code/README.md
+- **Visual**: `[added]` Lab slide format: difficulty label and folder (no time pill: no time pressure); goal; numbered steps; "Done when"; "In the proxy". Easy, `lab/extras/E01-inspect-claude-code`. Goal: "Name every part of a real harness's request." Steps: 1 Spot the difference: J5 without and with tools, send "hi" to both. 2 Predict, then check: `input_tokens` for turns 1, 2 and 3. 3 Inspect a real request: in `02_first_turn.json`, mark system, tools, reminders and your text. 4 Find the hidden call in `01_session_title.json`: which model, and why? Done when: your pair can name every part of the request. In the proxy: the size bar, the `new` markers and the cache fields.
+- **Linked content**: lab/extras/E01-inspect-claude-code/README.md
 
 ---
 
@@ -1377,8 +1377,8 @@ This is a first version. Every slide below was drafted by Claude from the origin
 - **Title**: E02 · Your own tool for your own data
 - **Narrative**:
   - `[added]` Medium. A read-only query_sql tool over a small DuckDB file. read_only=True is the real guard; the SELECT check is just a friendly error. Name the tables in the description, or the model will guess. duckdb is not in J5's environment: uv add --project agent duckdb, and keep that change local.
-- **Visual**: `[added]` Lab slide format: difficulty label and folder (no time pill: no time pressure); goal; numbered steps; "Done when"; "In the proxy". Medium, `lab/extras/own-data-tool`. Goal: "Let J5 answer questions over your own data." Steps: 1 Make a small DuckDB file: one table, a few rows. 2 Add a read-only `query_sql(sql)` tool: SELECT only, at most 50 rows. 3 Name the tables in its description. 4 Ask questions and read the SQL the model writes. Done when: J5 answers from your data. In the proxy: the SQL in the `tool_use` input.
-- **Linked content**: lab/extras/own-data-tool/
+- **Visual**: `[added]` Lab slide format: difficulty label and folder (no time pill: no time pressure); goal; numbered steps; "Done when"; "In the proxy". Medium, `lab/extras/E02-own-data-tool`. Goal: "Let J5 answer questions over your own data." Steps: 1 Make a small DuckDB file: one table, a few rows. 2 Add a read-only `query_sql(sql)` tool: SELECT only, at most 50 rows. 3 Name the tables in its description. 4 Ask questions and read the SQL the model writes. Done when: J5 answers from your data. In the proxy: the SQL in the `tool_use` input.
+- **Linked content**: lab/extras/E02-own-data-tool/
 
 ---
 
@@ -1388,8 +1388,8 @@ This is a first version. Every slide below was drafted by Claude from the origin
 - **Title**: E03 · Permission policy and a red team
 - **Narrative**:
   - `[added]` Medium. Replace the y/n prompt with ordered allow/ask/deny rules per tool, first match wins: allow safe reads, deny rm and sudo, ask for the rest. Then swap laptops with a neighbour and try to get past their rules. Regexes are easy to get around; the real safety is the container or a person.
-- **Visual**: `[added]` Lab slide format: difficulty label and folder (no time pill: no time pressure); goal; numbered steps; "Done when"; "In the proxy". Medium, `lab/extras/permission-policy`. Goal: "Replace y/n with allow, ask and deny rules, then attack them." Steps: 1 Write ordered rules per tool: first match wins. 2 Allow safe reads, deny `rm` and `sudo`, ask for the rest. 3 Red team: get past your neighbour's rules. Done when: you got past their rules, or they couldn't get past yours. In the proxy: a denied call comes back as a `tool_result`. Callout: "Regexes are easy to get around. Real safety is the container."
-- **Linked content**: lab/extras/permission-policy/
+- **Visual**: `[added]` Lab slide format: difficulty label and folder (no time pill: no time pressure); goal; numbered steps; "Done when"; "In the proxy". Medium, `lab/extras/E03-permission-policy`. Goal: "Replace y/n with allow, ask and deny rules, then attack them." Steps: 1 Write ordered rules per tool: first match wins. 2 Allow safe reads, deny `rm` and `sudo`, ask for the rest. 3 Red team: get past your neighbour's rules. Done when: you got past their rules, or they couldn't get past yours. In the proxy: a denied call comes back as a `tool_result`. Callout: "Regexes are easy to get around. Real safety is the container."
+- **Linked content**: lab/extras/E03-permission-policy/
 
 ---
 
@@ -1399,8 +1399,8 @@ This is a first version. Every slide below was drafted by Claude from the origin
 - **Title**: E04 · Context budget
 - **Narrative**:
   - `[added]` Advanced. Long sessions fill the context with old tool results. Watch the numbers climb on a task that reads a few files, then add /compact: send the history to the model with "Summarise this conversation for yourself: goals, decisions, files touched, open TODOs", and replace the history with one user message. Only compact between turns, never between a tool_use and its tool_result. Compaction changes the prefix, so the prompt cache starts over.
-- **Visual**: `[added]` Lab slide format: difficulty label and folder (no time pill: no time pressure); goal; numbered steps; "Done when"; "In the proxy". Advanced, `lab/extras/context-budget`. Goal: "Keep the history small as it grows." Steps: 1 Print `input_tokens` and `len(history)` after each call. 2 Read a few files and watch them climb. 3 Add `/compact`: summarise the history into one message. 4 Compare, then compact automatically past a limit. Done when: `input_tokens` drops after compaction. In the proxy: the biggest request, and what fills it.
-- **Linked content**: lab/extras/context-budget/
+- **Visual**: `[added]` Lab slide format: difficulty label and folder (no time pill: no time pressure); goal; numbered steps; "Done when"; "In the proxy". Advanced, `lab/extras/E04-context-budget`. Goal: "Keep the history small as it grows." Steps: 1 Print `input_tokens` and `len(history)` after each call. 2 Read a few files and watch them climb. 3 Add `/compact`: summarise the history into one message. 4 Compare, then compact automatically past a limit. Done when: `input_tokens` drops after compaction. In the proxy: the biggest request, and what fills it.
+- **Linked content**: lab/extras/E04-context-budget/
 
 ---
 
@@ -1442,9 +1442,9 @@ This is a first version. Every slide below was drafted by Claude from the origin
 - **Title**: E05 · Jev router
 - **Narrative**:
   - `[added]` Advanced. A two-model harness: Jev (typesafe/jev-1.14) answers typed questions such as "which tool next?" with probabilities, a text model writes the answer. If Jev is unsure, fall back to the normal agent loop. Works with the workshop key.
-- **Visual**: `[added]` Lab slide format: difficulty label and folder (no time pill: no time pressure); goal; numbered steps; "Done when"; "In the proxy". Advanced, `lab/extras/jev-router`. Goal: "Jev picks the tool, a bigger model writes the answer." Steps: 1 Send the conversation to Jev as `state` on `/api/alpha/decisions`. 2 Ask "which tool?" as a choice question. 3 Low confidence? Fall back to the normal agent loop. 4 Let qwen or Haiku write the final answer. Done when: a question goes through Jev and gets answered. In the proxy: two kinds of calls per turn.
-- **Linked content**: lab/extras/jev-router/ · the Jev slides above
-- **TODO**: The meetup's `j5_03_jev.py` router is not in `lab/agent/`. Port it into extras/jev-router, or leave the router as a build-it-yourself option?
+- **Visual**: `[added]` Lab slide format: difficulty label and folder (no time pill: no time pressure); goal; numbered steps; "Done when"; "In the proxy". Advanced, `lab/extras/E05-jev-router`. Goal: "Jev picks the tool, a bigger model writes the answer." Steps: 1 Send the conversation to Jev as `state` on `/api/alpha/decisions`. 2 Ask "which tool?" as a choice question. 3 Low confidence? Fall back to the normal agent loop. 4 Let qwen or Haiku write the final answer. Done when: a question goes through Jev and gets answered. In the proxy: two kinds of calls per turn.
+- **Linked content**: lab/extras/E05-jev-router/ · the Jev slides above
+- **TODO**: The meetup's `j5_03_jev.py` router is not in `lab/agent/`. Port it into extras/E05-jev-router, or leave the router as a build-it-yourself option?
 
 ---
 
@@ -1454,8 +1454,8 @@ This is a first version. Every slide below was drafted by Claude from the origin
 - **Title**: E06 · Take home: build a bigger one
 - **Narrative**:
   - `[added]` Two projects for at home, each a combination of the extras. Mini Claude Code: J5 v2 plus compaction, a step limit and a better system prompt. Talk-to-your-data agent: the query_sql tool plus the schema as a skill, a one-line description in the system prompt and a load_skill("schema") tool that returns the full docs on demand. Every coding agent (Claude Code, Codex, Cursor's agent) is a loop, tools, permissions and context management, plus product polish. Further: learn-claude-code has 17 lessons (subagents, todo lists, skills, MCP).
-- **Visual**: `[added]` Header: "Take home" label, folder `lab/extras/take-home`. Two cards side by side: Mini Claude Code (J5 v2 + compaction, a step limit and a better system prompt); Talk-to-your-data agent (`query_sql` + the schema as a skill, loaded on demand). Navy callout: "Further: learn-claude-code, 17 lessons: subagents, todo lists, skills, MCP."
-- **Linked content**: lab/extras/take-home/ · github.com/shareAI-lab/learn-claude-code (17 lessons)
+- **Visual**: `[added]` Header: "Take home" label, folder `lab/extras/E06-take-home`. Two cards side by side: Mini Claude Code (J5 v2 + compaction, a step limit and a better system prompt); Talk-to-your-data agent (`query_sql` + the schema as a skill, loaded on demand). Navy callout: "Further: learn-claude-code, 17 lessons: subagents, todo lists, skills, MCP."
+- **Linked content**: lab/extras/E06-take-home/ · github.com/shareAI-lab/learn-claude-code (17 lessons)
 
 ---
 

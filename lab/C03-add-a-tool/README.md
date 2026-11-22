@@ -16,7 +16,7 @@ messages ──▶ model ──▶ stop_reason == "tool_use"? ──no──▶ 
 
 1. Open [`starter.py`](starter.py): J5 v2 (the tools agent) with three TODOs. Run it once as it is (from `lab/`):
    ```bash
-   uv run --project agent python 3-add-a-tool/starter.py
+   uv run --project agent python C03-add-a-tool/starter.py
    ```
 2. Read `starter.py` and find the three parts:
    - `TOOLS`: what the model is told (name, description, input schema)

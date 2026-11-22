@@ -9,7 +9,7 @@ See that the model has no memory: the harness keeps the history and resends all 
 1. Proxy running in terminal 1, viewer open at <http://127.0.0.1:8082>. Open [`starter.py`](starter.py) in your editor: the chat-only J5 (v0), about 20 lines, with a TODO for step 4.
 2. Run it and have a three-turn conversation:
    ```bash
-   uv run --project agent python 2-chat-loop/starter.py
+   uv run --project agent python C02-chat-loop/starter.py
    ```
    1. `Hi, my name is <your name>.`
    2. `What is the capital of Belgium?`

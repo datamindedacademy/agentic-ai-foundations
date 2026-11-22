@@ -14,3 +14,4 @@ dist/
 *.mitm
 flows/
 lab/tools/out/
+!slides/ai-foundations.pdf

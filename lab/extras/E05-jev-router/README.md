@@ -31,11 +31,11 @@ Expected: `"choice": "read_file"` with a probability near 1.
 2. **Design** (on paper, 10 min): what does Jev need to see in `state` to pick a tool, and what can you leave out? What does the big model need? Who fills in the tool's arguments, since Jev only picks a name?
 3. Copy J5 v2 into this folder (from `lab/`):
    ```bash
-   cp agent/mini/j5_02_tools.py extras/jev-router/my_agent.py
+   cp agent/mini/j5_02_tools.py extras/E05-jev-router/my_agent.py
    ```
 4. Write `decide(history)` that turns the history into a `state` string, asks Jev which tool to call (or `answer`), and returns the choice and its probability.
 5. Change `agent_loop`: ask Jev first. If it says `answer` with high confidence, call the big model **without** `tools` to write the reply. Otherwise call the big model with only the chosen tool in `tools`, so it fills in the arguments. Below a confidence threshold (say 0.8), fall back to the normal loop with all tools.
-6. Compare with plain J5 on the five questions from [C05](../../5-tool-descriptions/): score, number of calls and cost.
+6. Compare with plain J5 on the five questions from [C05](../../C05-tool-descriptions/): score, number of calls and cost.
 
 ## Questions
 
@@ -105,6 +105,6 @@ def agent_loop(history):
 
 1. The router mostly helps weak big models: with one tool in `tools`, they can't pick the wrong one. It hurts when Jev's guess is wrong and confident.
 2. One extra call per step, but Jev's is tiny (a few hundred tokens, a fraction of a cent), and the big model's request shrinks when `tools` holds one definition or none.
-3. Cost and speed: a cheap, fast decision for the routine choice, the expensive model only for writing. Claude Code does the same with side calls to a small model (see the hidden call in [inspect-claude-code](../inspect-claude-code/)).
+3. Cost and speed: a cheap, fast decision for the routine choice, the expensive model only for writing. Claude Code does the same with side calls to a small model (see the hidden call in [E01](../E01-inspect-claude-code/)).
 
 </details>

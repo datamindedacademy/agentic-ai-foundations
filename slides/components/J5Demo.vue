@@ -72,8 +72,18 @@ async function play() {
 }
 function esc(t: string) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;') }
 
+// In a PDF export, show the finished session instead of an empty terminal.
+function showAll() {
+  run++
+  lines.value = SCRIPT.filter(s => s.kind !== 'spin').map(s => s.kind === 'type'
+    ? { text: `<span class="${s.promptCls}">${esc(s.prompt)}</span>${esc(s.text)}`, cls: 'html' }
+    : { text: s.text, cls: s.cls })
+  typing.value = null; spinner.value = null
+}
+const printing = typeof window !== 'undefined' && /\/(print|export)\b/.test(window.location.pathname)
 const active = useIsSlideActive()
-watch(active, a => { if (a) play(); else run++ }, { immediate: true })
+if (printing) showAll()
+watch(active, a => { if (printing) showAll(); else if (a) play(); else run++ }, { immediate: true })
 onBeforeUnmount(() => { run++ })
 </script>
 

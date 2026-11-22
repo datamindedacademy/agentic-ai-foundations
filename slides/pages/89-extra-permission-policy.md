@@ -1,13 +1,13 @@
 ---
 tag: Extras
-source: 'lab/extras/permission-policy/'
+source: 'lab/extras/E03-permission-policy/'
 outline: 89
 review: keep
 ---
 
 # E03 · Permission policy and a red team
 
-<div class="lab-meta"><span class="lvl medium">Medium</span><code>lab/extras/permission-policy</code></div>
+<div class="lab-meta"><span class="lvl medium">Medium</span><code>lab/extras/E03-permission-policy</code></div>
 
 <div class="lab-grid">
 <div>

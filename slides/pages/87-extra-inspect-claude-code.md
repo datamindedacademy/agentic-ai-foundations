@@ -1,13 +1,13 @@
 ---
 tag: Extras
-source: 'lab/extras/inspect-claude-code/README.md'
+source: 'lab/extras/E01-inspect-claude-code/README.md'
 outline: 87
 review: keep
 ---
 
 # E01 · Inspect Claude Code's request
 
-<div class="lab-meta"><span class="lvl easy">Easy</span><code>lab/extras/inspect-claude-code</code></div>
+<div class="lab-meta"><span class="lvl easy">Easy</span><code>lab/extras/E01-inspect-claude-code</code></div>
 
 <div class="lab-grid">
 <div>

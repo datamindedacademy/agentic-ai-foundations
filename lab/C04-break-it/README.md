@@ -10,8 +10,8 @@ Break the agent loop on purpose, see how each failure shows up in the proxy, and
 
 1. Start from your agent from C03, or from [`starter.py`](starter.py) (J5 v2 plus a fake `get_weather`) if you didn't finish it. From `lab/`:
    ```bash
-   cp 3-add-a-tool/starter.py 4-break-it/my_agent.py      # or: cp 4-break-it/starter.py 4-break-it/my_agent.py
-   uv run --project agent python 4-break-it/my_agent.py
+   cp C03-add-a-tool/starter.py C04-break-it/my_agent.py      # or: cp C04-break-it/starter.py C04-break-it/my_agent.py
+   uv run --project agent python C04-break-it/my_agent.py
    ```
 2. Pick **three of the four** breaks below. **d** is the recommended one, because you also fix it. Restart J5 after each change, and undo each change before the next one.
    - **a. Wrong id:** in `agent_loop`, send `"tool_use_id": "toolu_wrong"` instead of `block.id`. Ask the umbrella question: `Do I need an umbrella in Ghent?`

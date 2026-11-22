@@ -18,4 +18,4 @@ An agent is a model plus a harness: put a proxy on the wire, read every call, th
 
 ## Labs
 
-One hands-on block of about 65 minutes after the build-up: `1-setup-check/`, `2-chat-loop/`, `3-add-a-tool/`, `4-break-it/` and `5-tool-descriptions/` in `lab/`, plus extras in `lab/extras/` (inspect-claude-code, own-data-tool, permission-policy, context-budget, jev-router, take-home). J5 lives in `agent/`, the proxy in `proxy/`.
+One hands-on block of about 65 minutes after the build-up: `C01-setup-check/`, `C02-chat-loop/`, `C03-add-a-tool/`, `C04-break-it/` and `C05-tool-descriptions/` in `lab/`, plus extras in `lab/extras/` (E01-inspect-claude-code to E06-take-home). J5 lives in `agent/`, the proxy in `proxy/`.

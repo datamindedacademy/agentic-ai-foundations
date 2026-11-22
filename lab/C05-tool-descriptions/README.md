@@ -6,10 +6,10 @@ Raise the agent's score on picking the right tool by changing nothing but the to
 
 ## Steps
 
-1. Start from the starter: [`starter.py`](starter.py) is `agent/mini/j5_02_tools.py` plus a fake `get_weather(city)` and an overlapping `get_forecast(city, days)`, both described as just `"Gets weather."`. (Or add `get_forecast` to your own `3-add-a-tool/my_agent.py`.)
+1. Start from the starter: [`starter.py`](starter.py) is `agent/mini/j5_02_tools.py` plus a fake `get_weather(city)` and an overlapping `get_forecast(city, days)`, both described as just `"Gets weather."`. (Or add `get_forecast` to your own `C03-add-a-tool/my_agent.py`.)
    ```bash
-   cp 5-tool-descriptions/starter.py 5-tool-descriptions/my_agent.py
-   uv run --project agent python 5-tool-descriptions/my_agent.py
+   cp C05-tool-descriptions/starter.py C05-tool-descriptions/my_agent.py
+   uv run --project agent python C05-tool-descriptions/my_agent.py
    ```
 2. Ask the five questions below, one at a time. The y/n prompt shows which tool the model picked and with what input; that is your score. Answer `y` for the weather tools and `read_file`, `n` for anything else. Restart J5 (Ctrl-C) between questions, so earlier answers don't help.
 3. Score round 1: one point per question where the model picks the expected tool.
@@ -25,7 +25,7 @@ Raise the agent's score on picking the right tool by changing nothing but the to
 5. Restart J5 and score round 2.
 6. **Compare models** (a poor man's benchmark). Keep your round 2 descriptions and run the same five questions on at least three models, including the default. `MODEL_ID` set inline wins over `.env`:
    ```bash
-   MODEL_ID=anthropic/claude-haiku-5.5 uv run --project agent python 5-tool-descriptions/my_agent.py
+   MODEL_ID=anthropic/claude-haiku-5.5 uv run --project agent python C05-tool-descriptions/my_agent.py
    ```
    Before each model, press **Clear** in the viewer, so the calls on screen are that model's only. Add up `input_tokens` and `output_tokens` over the five questions and compute the cost with the prices in [docs/openrouter.md](../docs/openrouter.md#workshop-models): tokens / 1,000,000 times the price.
 

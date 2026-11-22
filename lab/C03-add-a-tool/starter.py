@@ -1,7 +1,7 @@
 """Exercise 3: add a tool to J5 v2.
 
 Run from lab/:
-    uv run --project agent python 3-add-a-tool/starter.py
+    uv run --project agent python C03-add-a-tool/starter.py
 
 Fill in TODO 1 to 3 below. Together they add a fake get_weather(city) tool.
 """

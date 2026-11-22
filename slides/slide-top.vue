@@ -1,12 +1,13 @@
 <script setup lang="ts">
 // Review markers for the "Build your own agent" part: a coloured corner triangle per slide.
 // Set `review: cut | edit | keep | new` (and optionally `reviewNote`) in a slide's frontmatter.
-// Delete this file (and the frontmatter keys) once the review round is done.
+// Hidden in PDF exports. Delete this file (and the frontmatter keys) once the review round is done.
 const LABELS: Record<string, string> = { cut: 'CUT', edit: 'EDIT', keep: 'KEEP', new: 'NEW' }
+const printing = typeof window !== 'undefined' && /\/(print|export)\b/.test(window.location.pathname)
 </script>
 
 <template>
-  <div v-if="LABELS[$frontmatter?.review]" class="rv" :class="$frontmatter.review">
+  <div v-if="LABELS[$frontmatter?.review] && !printing" class="rv" :class="$frontmatter.review">
     <div class="tri"><span>{{ LABELS[$frontmatter.review] }}</span></div>
     <div v-if="$frontmatter.reviewNote" class="note">{{ $frontmatter.reviewNote }}</div>
   </div>

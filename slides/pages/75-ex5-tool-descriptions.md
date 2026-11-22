@@ -1,13 +1,13 @@
 ---
 tag: Your turn
-source: 'lab/5-tool-descriptions/README.md'
+source: 'lab/C05-tool-descriptions/README.md'
 outline: 75
 review: keep
 ---
 
 # C05 · Tool descriptions and a mini eval
 
-<div class="lab-meta"><span class="lvl medium">Medium</span><code>lab/5-tool-descriptions</code></div>
+<div class="lab-meta"><span class="lvl medium">Medium</span><code>lab/C05-tool-descriptions</code></div>
 
 <div class="lab-grid">
 <div>

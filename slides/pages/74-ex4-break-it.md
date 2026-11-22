@@ -1,13 +1,13 @@
 ---
 tag: Your turn
-source: 'lab/4-break-it/'
+source: 'lab/C04-break-it/'
 outline: 74
 review: keep
 ---
 
 # C04 · Break it
 
-<div class="lab-meta"><span class="lvl medium">Medium</span><code>lab/4-break-it</code></div>
+<div class="lab-meta"><span class="lvl medium">Medium</span><code>lab/C04-break-it</code></div>
 
 <div class="lab-grid">
 <div>

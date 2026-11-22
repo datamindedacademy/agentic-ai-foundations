@@ -1,6 +1,6 @@
 ---
 tag: Your turn
-source: 'lab/2-chat-loop/README.md'
+source: 'lab/C02-chat-loop/README.md'
 outline: 72
 review: new
 reviewNote: "Reworked: clearer steps, the goal is how J5 remembers"
@@ -8,13 +8,13 @@ reviewNote: "Reworked: clearer steps, the goal is how J5 remembers"
 
 # C02 · The model has no memory
 
-<div class="lab-meta"><span class="lvl easy">Easy</span><code>lab/2-chat-loop</code></div>
+<div class="lab-meta"><span class="lvl easy">Easy</span><code>lab/C02-chat-loop</code></div>
 
 <div class="lab-grid">
 <div>
 <div class="lab-goal"><span>Goal</span>See how J5 "remembers": it resends the whole conversation.</div>
 <ol class="lab-steps">
-<li>Run <code>2-chat-loop/starter.py</code>. Say your name, ask anything, then ask "What is my name?"</li>
+<li>Run <code>C02-chat-loop/starter.py</code>. Say your name, ask anything, then ask "What is my name?"</li>
 <li>In the viewer, open the third call: your name is in <code>messages</code>. Compare <code>input_tokens</code> per turn.</li>
 <li>Break it: comment out the line that saves J5's answer (the TODO). Ask "What did you just say?"</li>
 <li>Optional: remove the system prompt, ask "Who are you?"</li>

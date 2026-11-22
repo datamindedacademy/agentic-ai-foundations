@@ -1,13 +1,13 @@
 ---
 tag: Extras
-source: 'lab/extras/context-budget/'
+source: 'lab/extras/E04-context-budget/'
 outline: 90
 review: keep
 ---
 
 # E04 · Context budget
 
-<div class="lab-meta"><span class="lvl advanced">Advanced</span><code>lab/extras/context-budget</code></div>
+<div class="lab-meta"><span class="lvl advanced">Advanced</span><code>lab/extras/E04-context-budget</code></div>
 
 <div class="lab-grid">
 <div>

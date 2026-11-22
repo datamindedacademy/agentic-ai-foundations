@@ -1,6 +1,6 @@
 ---
 tag: Your turn
-source: 'lab/3-add-a-tool/README.md'
+source: 'lab/C03-add-a-tool/README.md'
 outline: 73
 review: new
 reviewNote: "Added: bonus step with a real weather API (Open-Meteo)"
@@ -8,13 +8,13 @@ reviewNote: "Added: bonus step with a real weather API (Open-Meteo)"
 
 # C03 · Add get_weather to J5 v2
 
-<div class="lab-meta"><span class="lvl core">Main</span><code>lab/3-add-a-tool</code></div>
+<div class="lab-meta"><span class="lvl core">Main</span><code>lab/C03-add-a-tool</code></div>
 
 <div class="lab-grid">
 <div>
 <div class="lab-goal"><span>Goal</span>Add your own tool and watch the loop call it.</div>
 <ol class="lab-steps">
-<li>Open <code>3-add-a-tool/starter.py</code>: J5 v2 with three TODOs.</li>
+<li>Open <code>C03-add-a-tool/starter.py</code>: J5 v2 with three TODOs.</li>
 <li>Fill them in: a fake <code>get_weather(city)</code>, in <code>TOOL_HANDLERS</code> and <code>TOOLS</code>.</li>
 <li>Ask "Do I need an umbrella in Ghent?" and count the calls.</li>
 <li>Find the <code>tool_use</code> <code>id</code> and the matching <code>tool_use_id</code>.</li>

@@ -1,7 +1,7 @@
-"""Create a small DuckDB file for the own-data-tool extra: extras/own-data-tool/sales.duckdb.
+"""Create a small DuckDB file for the own-data-tool extra: extras/E02-own-data-tool/sales.duckdb.
 
 Run from lab/ (needs duckdb in the agent environment: uv add --project agent duckdb):
-    uv run --project agent python extras/own-data-tool/make_db.py
+    uv run --project agent python extras/E02-own-data-tool/make_db.py
 """
 from pathlib import Path
 

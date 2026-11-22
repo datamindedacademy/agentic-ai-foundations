@@ -7,8 +7,8 @@
 Combine what you built in the labs and extras into a harness you'd actually use, and keep going with the learn-claude-code lessons.
 
 ```bash
-cp agent/mini/j5_02_tools.py extras/take-home/my_agent.py   # from lab/
-uv run --project agent python extras/take-home/my_agent.py
+cp agent/mini/j5_02_tools.py extras/E06-take-home/my_agent.py   # from lab/
+uv run --project agent python extras/E06-take-home/my_agent.py
 ```
 
 ## Steps
@@ -17,14 +17,14 @@ Pick one project.
 
 ### A. Mini Claude Code
 
-1. Start from J5 v2, or from your agent from [C04](../../4-break-it/) (it already has the `MAX_STEPS` guard).
-2. Add a context budget ([context-budget](../context-budget/)) and a permission policy ([permission-policy](../permission-policy/)).
+1. Start from J5 v2, or from your agent from [C04](../../C04-break-it/) (it already has the `MAX_STEPS` guard).
+2. Add a context budget ([E04](../E04-context-budget/)) and a permission policy ([E03](../E03-permission-policy/)).
 3. Write a real system prompt: who J5 is, how to use each tool, when to stop, how to answer.
 4. Use it for a real (small) task in a throwaway repo, and compare your request in the proxy with Claude Code's [`02_first_turn.json`](../../proxy/captures/02_first_turn.json).
 
 ### B. Talk-to-your-data agent
 
-1. Start from [own-data-tool](../own-data-tool/) (`query_sql` on DuckDB), or point it at a dataset you care about (public data only, the model runs on someone else's server).
+1. Start from [E02](../E02-own-data-tool/) (`query_sql` on DuckDB), or point it at a dataset you care about (public data only, the model runs on someone else's server).
 2. Write the schema as a skill: a markdown file per topic (tables, columns, what they mean, example queries).
 3. Put only one line per skill in the system prompt (`schema: tables and columns of sales.duckdb`) and add a `load_skill(name)` tool that returns the full markdown on demand.
 4. Ask questions that need the schema. In the proxy, check that the schema only appears after the model asks for it.
@@ -69,7 +69,7 @@ Also: point Claude Code at an OpenRouter model ([docs/claude-code.md](../../docs
 ```python
 from pathlib import Path
 
-SKILLS_DIR = Path("extras/take-home/skills")  # one markdown file per skill: schema.md, ...
+SKILLS_DIR = Path("extras/E06-take-home/skills")  # one markdown file per skill: schema.md, ...
 SKILLS = {p.stem: p.read_text() for p in SKILLS_DIR.glob("*.md")}
 SYSTEM += "\nSkills (load with load_skill before you need them):\n" + "\n".join(
     f"- {name}: {text.splitlines()[0]}" for name, text in SKILLS.items())

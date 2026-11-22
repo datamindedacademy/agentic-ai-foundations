@@ -1,7 +1,7 @@
 """Exercise 2: the chat loop (J5 v0).
 
 Run from lab/:
-    uv run --project agent python 2-chat-loop/starter.py
+    uv run --project agent python C02-chat-loop/starter.py
 """
 import os
 

@@ -1,13 +1,13 @@
 ---
 tag: Your turn
-source: 'lab/1-setup-check/README.md'
+source: 'lab/C01-setup-check/README.md'
 outline: 71
 review: keep
 ---
 
 # C01 · Set up
 
-<div class="lab-meta"><span class="lvl easy">Easy</span><code>lab/1-setup-check</code></div>
+<div class="lab-meta"><span class="lvl easy">Easy</span><code>lab/C01-setup-check</code></div>
 
 <div class="lab-grid">
 <div>

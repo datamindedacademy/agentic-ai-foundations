@@ -1,13 +1,13 @@
 ---
 tag: Extras
-source: 'lab/extras/own-data-tool/'
+source: 'lab/extras/E02-own-data-tool/'
 outline: 88
 review: keep
 ---
 
 # E02 · Your own tool for your own data
 
-<div class="lab-meta"><span class="lvl medium">Medium</span><code>lab/extras/own-data-tool</code></div>
+<div class="lab-meta"><span class="lvl medium">Medium</span><code>lab/extras/E02-own-data-tool</code></div>
 
 <div class="lab-grid">
 <div>

@@ -1,13 +1,13 @@
 ---
 tag: Extras
-source: 'lab/extras/take-home/ · <a href="https://github.com/shareAI-lab/learn-claude-code">github.com/shareAI-lab/learn-claude-code</a> (17 lessons)'
+source: 'lab/extras/E06-take-home/ · <a href="https://github.com/shareAI-lab/learn-claude-code">github.com/shareAI-lab/learn-claude-code</a> (17 lessons)'
 outline: 95
 review: keep
 ---
 
 # E06 · Take home: build a bigger one
 
-<div class="lab-meta"><span class="lvl take-home">Take home</span><code>lab/extras/take-home</code></div>
+<div class="lab-meta"><span class="lvl take-home">Take home</span><code>lab/extras/E06-take-home</code></div>
 
 <div class="grid grid-cols-2 gap-5">
 <Card icon="i-ph-robot-bold" title="Mini Claude Code" class="!h-auto">J5 v2 plus compaction, a step limit and a better system prompt.</Card>

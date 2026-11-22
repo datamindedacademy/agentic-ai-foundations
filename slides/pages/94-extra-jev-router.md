@@ -1,13 +1,13 @@
 ---
 tag: Extras
-source: 'lab/extras/jev-router/ · the Jev slides above'
+source: 'lab/extras/E05-jev-router/ · the Jev slides above'
 outline: 94
 review: keep
 ---
 
 # E05 · Jev router
 
-<div class="lab-meta"><span class="lvl advanced">Advanced</span><code>lab/extras/jev-router</code></div>
+<div class="lab-meta"><span class="lvl advanced">Advanced</span><code>lab/extras/E05-jev-router</code></div>
 
 <div class="lab-grid">
 <div>
@@ -28,5 +28,5 @@ review: keep
 <!--
 Advanced. A two-model harness: Jev (typesafe/jev-1.14) answers typed questions such as "which tool next?" with probabilities, a text model writes the answer. If Jev is unsure, fall back to the normal agent loop. Works with the workshop key.
 
-TODO: The meetup's j5_03_jev.py router is not in lab/agent/. Port it into extras/jev-router, or leave the router as a build-it-yourself option?
+TODO: The meetup's j5_03_jev.py router is not in lab/agent/. Port it into extras/E05-jev-router, or leave the router as a build-it-yourself option?
 -->

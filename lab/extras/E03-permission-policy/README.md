@@ -10,7 +10,7 @@ Replace the y/n prompt on every tool call with allow / ask / deny rules, then tr
 
 1. Copy J5 v2 into this folder (from `lab/`):
    ```bash
-   cp agent/mini/j5_02_tools.py extras/permission-policy/my_agent.py
+   cp agent/mini/j5_02_tools.py extras/E03-permission-policy/my_agent.py
    ```
 2. Write an ordered rules list, first match wins:
    ```python
