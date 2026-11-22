@@ -2,7 +2,8 @@
 tag: Your turn
 source: 'lab/C05-tool-descriptions/README.md'
 outline: 75
-review: keep
+review: new
+reviewNote: "Reworked: eval.py runs the five questions on every model, with cost per 1,000 questions"
 ---
 
 # C05 · Tool descriptions and a mini eval
@@ -11,12 +12,12 @@ review: keep
 
 <div class="lab-grid">
 <div>
-<div class="lab-goal"><span>Goal</span>Make the model pick the right tool, without changing code.</div>
+<div class="lab-goal"><span>Goal</span>Measure, improve the descriptions, measure again. Then pick the cheapest model that passes.</div>
 <ol class="lab-steps">
-<li>Run <code>starter.py</code>: two overlapping weather tools, both "Gets weather."</li>
-<li>Score the five questions on the right.</li>
-<li>Rewrite only the descriptions, score again.</li>
-<li>Compare models: the same five on other <code>MODEL_ID</code>s.</li>
+<li>Run <code>eval.py</code>: every model, the five questions on the right, both tools described as "Gets weather."</li>
+<li>Rewrite only the descriptions. Run it again.</li>
+<li>Which models improved? Strong ones may pass even with vague descriptions.</li>
+<li>Pick the cheapest per 1,000 questions, not per token.</li>
 </ol>
 </div>
 <div class="lab-side">
@@ -31,7 +32,7 @@ review: keep
 </tbody>
 </table>
 </div>
-<div class="callout"><div class="lbl">Done when</div>The score went up, same code.</div>
+<div class="callout"><div class="lbl">Done when</div>You can name the cheapest model that passes, and why.</div>
 <div class="lab-proxy"><div class="lbl"><span class="i-ph-eye-bold"></span> In the proxy</div>The <code>tools</code> the model sees.</div>
 </div>
 </div>
@@ -46,5 +47,5 @@ review: keep
 </style>
 
 <!--
-Fifteen minutes. The model picks tools by their descriptions, so descriptions are code. starter.py has get_weather and an overlapping get_forecast(city, days), both described as "Gets weather." Score five questions, rewrite only the descriptions, score again. Expected: umbrella in Ghent now → get_weather; rain in Leuven this weekend → get_forecast; what's in README.md → read_file, not bash cat; weather in Ghent and Brussels → get_weather twice; capital of Belgium → no tool. Then the model comparison, a poor man's benchmark: the same five questions on other MODEL_IDs; what is the cheapest model that gets all five?
+Fifteen minutes. eval.py asks the five questions to every workshop model, twice each, checks which tool each one asks for, and adds up tokens, cost and time per model. Round 1 with both weather tools described as "Gets weather.", round 2 after rewriting only the descriptions. Expect strong models (Haiku, DeepSeek) to pass even in round 1: they guess from the tool names and the schema. Small models gain the most, and that's the point: good descriptions let a cheaper, faster model do the job. Then cost: compare dollars per 1,000 questions, not the price per token. A model that thinks before it answers spends output tokens on thinking, so a low price per token can still mean a higher cost per question. A mini eval: fixed inputs, an expected behaviour, a score; the agent evaluation module does this properly.
 -->

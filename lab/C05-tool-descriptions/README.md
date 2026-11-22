@@ -1,59 +1,64 @@
-# C05: Tool descriptions are prompts (15 min, medium)
+# C05: Tool descriptions and a mini eval (15 min, medium)
 
 ## Goal
 
-Raise the agent's score on picking the right tool by changing nothing but the tool descriptions. Then run the same test on several models and pick the cheapest one that passes.
+Measure how well each model picks the right tool, make the vague tool descriptions better, and measure again. Then pick the model that does the job for the least money, and see why "price per token" is not the same as "cost per question".
 
 ## Steps
 
-1. Start from the starter: [`starter.py`](starter.py) is `agent/mini/j5_02_tools.py` plus a fake `get_weather(city)` and an overlapping `get_forecast(city, days)`, both described as just `"Gets weather."`. (Or add `get_forecast` to your own `C03-add-a-tool/my_agent.py`.)
+1. Copy the starter: [`starter.py`](starter.py) is J5 v2 plus a fake `get_weather(city)` and an overlapping `get_forecast(city, days)`, both described as just `"Gets weather."`. From `lab/`:
    ```bash
    cp C05-tool-descriptions/starter.py C05-tool-descriptions/my_agent.py
-   uv run --project agent python C05-tool-descriptions/my_agent.py
    ```
-2. Ask the five questions below, one at a time. The y/n prompt shows which tool the model picked and with what input; that is your score. Answer `y` for the weather tools and `read_file`, `n` for anything else. Restart J5 (Ctrl-C) between questions, so earlier answers don't help.
-3. Score round 1: one point per question where the model picks the expected tool.
-
-   | # | Question | Expected | Round 1 | Round 2 |
-   |---|---|---|---|---|
-   | 1 | Do I need an umbrella in Ghent right now? | `get_weather` | | |
-   | 2 | Will it rain in Leuven this weekend? | `get_forecast` | | |
-   | 3 | What's in README.md? | `read_file` (not `bash cat`) | | |
-   | 4 | What's the weather in Ghent and Brussels? | `get_weather` twice | | |
-   | 5 | What is the capital of Belgium? | no tool | | |
-4. Rewrite **only** the `description` strings in `TOOLS` in `my_agent.py`. No other code changes, no system prompt changes.
-5. Restart J5 and score round 2.
-6. **Compare models** (a poor man's benchmark). Keep your round 2 descriptions and run the same five questions on at least three models, including the default. `MODEL_ID` set inline wins over `.env`:
+2. Run the eval: [`eval.py`](eval.py) asks the five questions below to every workshop model (twice each), checks which tool each model asks for, and adds up tokens, cost and time. Nothing gets executed.
    ```bash
-   MODEL_ID=anthropic/claude-haiku-5.5 uv run --project agent python C05-tool-descriptions/my_agent.py
+   uv run --project agent python C05-tool-descriptions/eval.py
    ```
-   Before each model, press **Clear** in the viewer, so the calls on screen are that model's only. Add up `input_tokens` and `output_tokens` over the five questions and compute the cost with the prices in [docs/openrouter.md](../docs/openrouter.md#workshop-models): tokens / 1,000,000 times the price.
 
-   | `MODEL_ID` | Score (/5) | input_tokens | output_tokens | Cost ($) |
+   | # | Question | Expected |
+   |---|---|---|
+   | 1 | Do I need an umbrella in Ghent right now? | `get_weather` |
+   | 2 | Will it rain in Leuven this weekend? | `get_forecast` |
+   | 3 | What's in README.md? | `read_file` (not `bash cat`) |
+   | 4 | What's the weather in Ghent and Brussels? | `get_weather` (twice) |
+   | 5 | What is the capital of Belgium? | no tool |
+
+   Write down the score, `$ / 1k q` (cost per 1,000 questions) and `s / q` (seconds per question) per model: that is round 1.
+3. Look at what went wrong for the weakest model: add `-v` to see every answer, and open one of its calls in the viewer.
+   ```bash
+   uv run --project agent python C05-tool-descriptions/eval.py --models mistralai/ministral-3b-2512 -v
+   ```
+4. Rewrite **only** the `description` strings in `TOOLS` in `my_agent.py`. No other code changes, no system prompt changes.
+5. Run the eval again (round 2). Which models improved, and by how much?
+6. Pick a model: the cheapest one that scores full marks in round 2. Compare its cost per 1,000 questions and its speed with the others. Is the model with the lowest price per token also the cheapest per question?
+
+   | `MODEL_ID` | Round 1 score | Round 2 score | $ / 1k q | s / q |
    |---|---|---|---|---|
    | `qwen/qwen3.5-9b` | | | | |
    | `anthropic/claude-haiku-5.5` | | | | |
+   | `google/gemma-4-26b-a4b-it` | | | | |
    | `mistralai/ministral-3b-2512` | | | | |
    | `deepseek/deepseek-v4.1-flash` | | | | |
-7. Pick the cheapest model that gets all five. Compare your pick with your neighbours'.
+
+Optional: chat with your agent (`uv run --project agent python C05-tool-descriptions/my_agent.py`) and try a question the eval doesn't cover, such as `Should I take a jacket to Ghent tomorrow morning?`
 
 ## Questions
 
 1. Where does the model see your descriptions? Where does it *not* see your Python code?
 2. What makes a description good enough to pick between two similar tools?
-3. Five questions with an expected answer and a score: what is this, in testing terms?
-4. Which model did you pick, and would you still pick it if the questions were harder or the price per call didn't matter?
+3. Strong models may score full marks even with `"Gets weather."`. Why, and why do good descriptions still matter?
+4. Is the model with the lowest price per token also the cheapest per question? Why not?
+5. Five questions with an expected answer and a score: what is this, in testing terms? What would you need before trusting the result?
 
 ## What to look for in the proxy
 
 - The `tools` array: your new descriptions, word for word. That is the only thing the model knows about your tools.
 - The response: which `tool_use` `name` it picked, and the `input` (does it fill `days` for the weekend?).
-- Question 4: two `tool_use` blocks in one response, or two calls in a row.
-- The `model` field in each request and `usage` in each response: that is your comparison data.
+- `usage.output_tokens` for a model that thinks before it answers (qwen) next to one that doesn't: the thinking is billed as output.
 
 ## Done when
 
-The score went up without changing any code but the descriptions, and your comparison table names the cheapest model that gets all five.
+You ran the eval twice, the weaker models scored better in round 2 without any change but the descriptions, and you can name the cheapest model that passes and why it is the cheapest.
 
 <details><summary>Solution</summary>
 
@@ -75,8 +80,9 @@ The score went up without changing any code but the descriptions, and your compa
     "input_schema": schema(path="string")},
    ```
 
-   Question 5 needs no tool. With "when to use" wording, no description fits "capital of Belgium", which makes a needless tool call less likely. Expect small models (qwen 9b, ministral 3b) to gain the most from better descriptions; strong models may score well even with vague ones. Results vary from run to run: ask each question twice if you have time.
-3. A **mini eval**: fixed inputs, an expected behaviour, a score, and a change you measure against it. Real harness teams run the same thing at scale before they change a prompt, a tool or a model.
-4. **The model comparison** is the same eval with the model as the variable. Haiku and DeepSeek will likely get all five with good descriptions, qwen 9b to get most, and ministral 3b to miss some (often question 4 or 5). The cost per question is a fraction of a cent for all of them, so on five questions the differences are tiny; multiply by thousands of calls a day and they are not. A small model that passes is the cheaper choice, but only for this test: harder questions need a new eval, not a guess. Results vary from run to run, so a model that scores 5 once may not do it every time.
+   Question 5 needs no tool. With "when to use" wording, no description fits "capital of Belgium", which makes a needless tool call less likely.
+3. A strong model fills in the gaps from the tool **names** and the **schema** (`days` hints at a forecast), so vague descriptions cost it little. A small model can't, and it gains the most from clear descriptions. That is the point: good descriptions let a cheaper, faster model do the job, and they keep working when you add tools that are harder to tell apart.
+4. Not necessarily. The cost per question is input tokens times the input price plus output tokens times the output price. A model that thinks before it answers spends output tokens on that thinking, so a model with a low price per token can still cost more per question, and take longer. Compare `$ / 1k q` and `s / q`, not the price list. On five questions the differences are fractions of a cent; multiply by thousands of calls a day and they are not.
+5. A **mini eval**: fixed inputs, an expected behaviour, a score, and a change you measure against it. Before you trust it: more and harder questions that look like real use, several runs per question (results vary from run to run, which is why the eval asks twice), and a check that the questions don't all test the same thing. Real teams run the same loop at scale before they change a prompt, a tool or a model. More on this in the agent evaluation module.
 
 </details>

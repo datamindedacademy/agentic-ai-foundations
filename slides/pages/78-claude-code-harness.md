@@ -3,27 +3,27 @@ outline: 78
 tag: Wrap-up
 source: 'Claude Code docs: <a href="https://docs.claude.com/en/docs/claude-code/overview">docs.claude.com/en/docs/claude-code</a> · what the proxy shows in proxy/captures/'
 review: new
-reviewNote: "New: Claude Code drawn as the same harness picture; green = J5 has it too"
+reviewNote: "New: Claude Code as the same harness picture; fewer, bigger chips"
 ---
 
 # Claude Code: the same picture, <span class="dm-accent">fully loaded</span>
 
 <div class="cch">
-<div class="bar"><span class="i-ph-chat-circle-text-bold"></span><b>Entrypoint</b><span class="ch">Terminal</span><span class="ch">VS Code, JetBrains</span><span class="ch">Desktop and web</span><span class="ch">GitHub, Slack</span><span class="ch">Headless, SDK</span><em class="lg"><span class="ch j5">J5 has it too</span></em></div>
+<div class="bar"><span class="i-ph-chat-circle-text-bold"></span><b>Entrypoint</b><span class="ch j5">Terminal</span><span class="ch">IDEs</span><span class="ch">Desktop, web</span><span class="ch">SDK</span><em class="lg"><span class="ch j5">= J5 has it too</span></em></div>
 <div class="hn">
 <div class="hn-lbl">Harness</div>
-<div class="pn"><div class="hd"><span class="i-ph-flow-arrow-bold"></span>Orchestration</div><span class="ch j5">The agent loop</span><span class="ch">Subagents</span><span class="ch">Plan mode</span><span class="ch">Hooks</span><span class="ch">Auto-compact</span></div>
-<div class="pn"><div class="hd"><span class="i-ph-wrench-bold"></span>Tools</div><span class="ch j5">Bash</span><span class="ch j5">Read, Write, Edit</span><span class="ch">Grep, Glob</span><span class="ch">Web fetch</span><span class="ch">To-do list</span><span class="ch">Background tasks</span></div>
-<div class="pn"><div class="hd"><span class="i-ph-shield-check-bold"></span>Permissions</div><span class="ch j5">Ask y/n</span><span class="ch">Allow, ask, deny rules</span><span class="ch">Permission modes</span><span class="ch">Sandbox</span></div>
-<div class="pn"><div class="hd"><span class="i-ph-stack-bold"></span>Context</div><span class="ch j5">System prompt</span><span class="ch j5">The whole history</span><span class="ch">System reminders</span><span class="ch">Cache markers</span></div>
-<div class="pn"><div class="hd"><span class="i-ph-database-bold"></span>Memory</div><span class="ch">CLAUDE.md files</span><span class="ch">Auto memory</span><span class="ch">Resume a session</span><span class="ch">Checkpoints, rewind</span></div>
-<div class="pn"><div class="hd"><span class="i-ph-puzzle-piece-bold"></span>Extensions</div><span class="ch">MCP servers</span><span class="ch">Skills</span><span class="ch">Plugins</span><span class="ch">Slash commands</span></div>
+<div class="pn"><div class="hd"><span class="i-ph-flow-arrow-bold"></span>Orchestration</div><span class="ch j5">Agent loop</span><span class="ch">Subagents</span><span class="ch">Hooks</span><span class="ch">Plan mode</span></div>
+<div class="pn"><div class="hd"><span class="i-ph-wrench-bold"></span>Tools</div><span class="ch j5">Bash</span><span class="ch j5">File tools</span><span class="ch">Search</span><span class="ch">Web fetch</span></div>
+<div class="pn"><div class="hd"><span class="i-ph-shield-check-bold"></span>Permissions</div><span class="ch j5">Ask y/n</span><span class="ch">Rules</span><span class="ch">Modes</span><span class="ch">Sandbox</span></div>
+<div class="pn"><div class="hd"><span class="i-ph-stack-bold"></span>Context</div><span class="ch j5">System prompt</span><span class="ch j5">History</span><span class="ch">Reminders</span><span class="ch">Auto-compact</span></div>
+<div class="pn"><div class="hd"><span class="i-ph-database-bold"></span>Memory</div><span class="ch">CLAUDE.md</span><span class="ch">Auto memory</span><span class="ch">Resume</span></div>
+<div class="pn"><div class="hd"><span class="i-ph-puzzle-piece-bold"></span>Extensions</div><span class="ch">MCP</span><span class="ch">Skills</span><span class="ch">Plugins</span></div>
 </div>
-<div class="bar api"><span class="i-ph-cloud-bold"></span><b>API side</b><span class="ch j5">A Claude model</span><span class="ch">A small model for side calls</span><span class="ch">Web search</span><span class="ch">Prompt cache</span><span class="ch">Token counting</span></div>
+<div class="bar api"><span class="i-ph-cloud-bold"></span><b>API side</b><span class="ch j5">Claude model</span><span class="ch">Small model for side calls</span><span class="ch">Web search</span><span class="ch">Prompt cache</span></div>
 </div>
 
 <style>
-.cch { display: flex; flex-direction: column; gap: 0.35rem; margin-top: 0.2rem; }
+.cch { display: flex; flex-direction: column; gap: 0.45rem; margin-top: 0.1rem; margin-bottom: 1.6rem; }
 .cch .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; padding: 0.3rem 0.8rem; border: 1.5px solid var(--dm-navy); border-radius: 12px; background: #fff; }
 .cch .bar.api { border-color: var(--dm-purple); background: #f3f1ff; }
 .cch .bar b { font-size: 1.05rem; color: var(--dm-navy); margin-right: 0.3rem; }
@@ -31,10 +31,10 @@ reviewNote: "New: Claude Code drawn as the same harness picture; green = J5 has 
 .cch .bar .lg { margin-left: auto; font-style: normal; }
 .cch .hn { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; padding: 1.5rem 0.5rem 0.5rem; border: 2px dashed var(--dm-navy); border-radius: 14px; }
 .cch .hn-lbl { position: absolute; top: 0.3rem; left: 0.8rem; font-size: 0.95rem; font-weight: 700; color: var(--dm-navy); }
-.cch .pn { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 0.25rem; padding: 0.35rem 0.55rem; background: var(--dm-card); border: 1px solid var(--dm-card-border); border-radius: 10px; }
-.cch .hd { width: 100%; display: flex; align-items: center; gap: 0.4rem; font-size: 1.05rem; font-weight: 700; color: var(--dm-navy); margin-bottom: 0; }
+.cch .pn { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 0.35rem; padding: 0.45rem 0.6rem; background: var(--dm-card); border: 1px solid var(--dm-card-border); border-radius: 10px; }
+.cch .hd { width: 100%; display: flex; align-items: center; gap: 0.4rem; font-size: 1.15rem; font-weight: 700; color: var(--dm-navy); margin-bottom: 0; }
 .cch .hd [class^="i-ph"] { font-size: 1.3rem; color: var(--dm-purple); }
-.cch .ch { padding: 0.08rem 0.5rem; border-radius: 999px; background: #fff; border: 1px solid var(--dm-card-border); font-size: 0.9rem; color: var(--dm-navy); white-space: nowrap; }
+.cch .ch { padding: 0.1rem 0.6rem; border-radius: 999px; background: #fff; border: 1px solid var(--dm-card-border); font-size: 1rem; color: var(--dm-navy); white-space: nowrap; }
 .cch .ch.j5 { background: #e9f8dc; border-color: #8fdb3d; font-weight: 700; color: #2f6b0c; }
 </style>
 

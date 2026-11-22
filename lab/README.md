@@ -50,7 +50,7 @@ One hands-on block after the build demo. Core labs C01 to C05, extras E01 to E07
 | C02 | [`C02-chat-loop`](C02-chat-loop/) | The model has no memory | The model is stateless; the harness resends the history every turn | Easy | 10 min |
 | C03 | [`C03-add-a-tool`](C03-add-a-tool/) | Add a tool | The agent loop: `tool_use` → run → `tool_result` → repeat | Main | 15 min |
 | C04 | [`C04-break-it`](C04-break-it/) | Break it | Wrong ids, prompt injection through a tool result, sandbox escapes, endless loops, and a max-iterations guard | Medium | 15 min |
-| C05 | [`C05-tool-descriptions`](C05-tool-descriptions/) | Tool descriptions | Descriptions are prompts; scoring tool choice is a mini eval; compare models on it | Medium | 15 min |
+| C05 | [`C05-tool-descriptions`](C05-tool-descriptions/) | Tool descriptions | Descriptions are prompts; a mini eval script scores every model, with cost per 1,000 questions | Medium | 15 min |
 
 ### Extras
 

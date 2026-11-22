@@ -61,7 +61,7 @@ def schema(**props):
     return {"type": "object", "properties": {k: {"type": v} for k, v in props.items()}, "required": list(props)}
 
 
-# Lab 5: change ONLY the descriptions below, then score again.
+# C05: change ONLY the descriptions below, then run eval.py again.
 TOOLS = [
     {"name": "bash", "description": "Run a shell command.", "input_schema": schema(command="string")},
     {"name": "read_file", "description": "Read a file.", "input_schema": schema(path="string")},
@@ -98,7 +98,8 @@ def agent_loop(history):
         history.append({"role": "user", "content": results})
 
 
-history = []
-while True:
-    history.append({"role": "user", "content": input(">> ")})
-    agent_loop(history)
+if __name__ == "__main__":  # so eval.py can import TOOLS without starting the chat
+    history = []
+    while True:
+        history.append({"role": "user", "content": input(">> ")})
+        agent_loop(history)
