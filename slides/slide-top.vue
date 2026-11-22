@@ -1,0 +1,29 @@
+<script setup lang="ts">
+// Review markers for the "Build your own agent" part: a coloured corner triangle per slide.
+// Set `review: cut | edit | keep | new` (and optionally `reviewNote`) in a slide's frontmatter.
+// Delete this file (and the frontmatter keys) once the review round is done.
+const LABELS: Record<string, string> = { cut: 'CUT', edit: 'EDIT', keep: 'KEEP', new: 'NEW' }
+</script>
+
+<template>
+  <div v-if="LABELS[$frontmatter?.review]" class="rv" :class="$frontmatter.review">
+    <div class="tri"><span>{{ LABELS[$frontmatter.review] }}</span></div>
+    <div v-if="$frontmatter.reviewNote" class="note">{{ $frontmatter.reviewNote }}</div>
+  </div>
+</template>
+
+<style scoped>
+.rv { position: absolute; top: 0; left: 0; z-index: 100; pointer-events: none; }
+.tri { position: absolute; top: 0; left: 0; width: 0; height: 0; border-style: solid; border-width: 5.2rem 5.2rem 0 0; }
+.tri span { position: absolute; top: -4.25rem; left: 0.15rem; transform: rotate(-45deg); font: 800 0.95rem/1 'DM Sans', sans-serif; letter-spacing: 0.06em; color: #fff; width: 3.6rem; text-align: center; }
+.cut .tri { border-color: #e5383b transparent transparent transparent; }
+.edit .tri { border-color: #f5b700 transparent transparent transparent; }
+.edit .tri span { color: #080635; }
+.keep .tri { border-color: #4caf50 transparent transparent transparent; }
+.new .tri { border-color: #2f6fed transparent transparent transparent; }
+.note { position: absolute; top: 0.45rem; left: 5.6rem; width: max-content; max-width: 34rem; padding: 0.15rem 0.6rem; border-radius: 6px; font: 700 0.75rem/1.3 'DM Sans', sans-serif; color: #080635; }
+.cut .note { background: #fde2e2; }
+.edit .note { background: #fff1c2; }
+.keep .note { background: #e2f4e3; }
+.new .note { background: #dde8fd; }
+</style>

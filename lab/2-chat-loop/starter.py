@@ -16,6 +16,7 @@ SYSTEM = "You are J5, a coding agent. Be brief."
 history = []  # the whole conversation, sent on every turn
 while True:
     history.append({"role": "user", "content": input(">> ")})
+    # TODO (step 6, optional): remove system=SYSTEM and ask "Who are you?"
     response = client.messages.create(model=MODEL, system=SYSTEM, messages=history, max_tokens=8000)
     # TODO (step 4, amnesia): comment out the next line, run again, and see what the model forgets.
     history.append({"role": "assistant", "content": response.content})

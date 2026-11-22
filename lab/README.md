@@ -1,4 +1,4 @@
-# Build your own harness
+# Build your own agent
 
 > An agent is a model plus a harness. The model decides; the harness runs the loop, executes the tools and decides what goes into the context. Once you've seen the traffic, there's no magic left.
 
@@ -42,13 +42,13 @@ Say hi, and watch the call appear in the viewer at <http://127.0.0.1:8082>. Deta
 
 ## The labs
 
-One hands-on block after the build demo. Do the five core labs in order; fast finishers pick an extra. Each lab has a goal, numbered steps, questions, what to look for in the proxy, and a collapsed solution for the walkthrough afterwards.
+One hands-on block after the build demo. Start with lab 1, then go at your own pace: lab 3 is the main one, everyone should do it. Fast finishers pick an extra. Each lab has a goal, numbered steps, questions, what to look for in the proxy, and a collapsed solution for the walkthrough afterwards.
 
 | Folder | Lab | You'll learn | Level | Time |
 |---|---|---|---|---|
 | [`1-setup-check`](1-setup-check/) | Setup check | Everything is wired up: your own `hi` in the viewer, and where the cost of a call shows | Easy | 10 min |
 | [`2-chat-loop`](2-chat-loop/) | The chat loop | The model is stateless; the harness resends the history every turn | Easy | 10 min |
-| [`3-add-a-tool`](3-add-a-tool/) | Add a tool | The agent loop: `tool_use` → run → `tool_result` → repeat | Core | 15 min |
+| [`3-add-a-tool`](3-add-a-tool/) | Add a tool | The agent loop: `tool_use` → run → `tool_result` → repeat | Main | 15 min |
 | [`4-break-it`](4-break-it/) | Break it | Wrong ids, lying tools, sandbox escapes, endless loops, and a max-iterations guard | Medium | 15 min |
 | [`5-tool-descriptions`](5-tool-descriptions/) | Tool descriptions | Descriptions are prompts; scoring tool choice is a mini eval; a model bake-off | Medium | 15 min |
 

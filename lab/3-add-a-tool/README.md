@@ -1,4 +1,4 @@
-# 3: Add a tool (15 min, core)
+# 3: Add a tool (15 min, main exercise)
 
 ## Goal
 
