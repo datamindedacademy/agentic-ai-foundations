@@ -3,7 +3,8 @@
 // Set `review: cut | edit | keep | new` (and optionally `reviewNote`) in a slide's frontmatter.
 // Hidden in PDF exports. Delete this file (and the frontmatter keys) once the review round is done.
 const LABELS: Record<string, string> = { cut: 'CUT', edit: 'EDIT', keep: 'KEEP', new: 'NEW' }
-const printing = typeof window !== 'undefined' && /\/(print|export)\b/.test(window.location.pathname)
+// Hidden in the normal PDF export; shown in the reviewer PDF (VITE_REVIEW=1, see npm run pdf:review).
+const printing = typeof window !== 'undefined' && /\/(print|export)\b/.test(window.location.pathname) && import.meta.env.VITE_REVIEW !== '1'
 </script>
 
 <template>

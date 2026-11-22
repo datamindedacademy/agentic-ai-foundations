@@ -15,3 +15,5 @@ dist/
 flows/
 lab/tools/out/
 !slides/ai-foundations.pdf
+.DS_Store
+!slides/ai-foundations-review.pdf
