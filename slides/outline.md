@@ -1459,7 +1459,18 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 96. The labs
+## 96. Extra: save the history
+
+- **Section**: Extras
+- **Title**: E07 · Remember across restarts
+- **Narrative**:
+  - `[added]` Easy, about 20 minutes. Memory is a list, so making it survive a restart is saving that list to .j5/history.json after every turn and loading it at start. The catch: response.content holds SDK objects that json can't write; block.model_dump(exclude_none=True) turns them into dicts. Saving the history saves the conversation, not tokens: the first call after a restart resends everything. The file holds everything, thinking and tool output included, which is why .j5/ is git-ignored. Claude Code does the same with claude --resume.
+- **Visual**: `[added]` Lab slide format: difficulty label and folder; goal; numbered steps; "Done when"; "In the proxy". Easy, `lab/extras/E07-save-history`. Goal: "J5 remembers your name after a restart." Steps: 1 Tell J5 your name, restart it, ask again: it forgot. 2 Save `history` to `.j5/history.json` after every turn; why does `json.dumps` fail? 3 Load the file when J5 starts; add `/clear`. 4 Open the file: what is in there besides your messages? Done when: J5 knows your name after a restart. In the proxy: the first call after a restart resends the old turns.
+- **Linked content**: lab/extras/E07-save-history/
+
+---
+
+## 97. The labs
 
 - **Section**: Reference
 - **Title**: Five exercises, plus extras

@@ -42,7 +42,7 @@ Say hi, and watch the call appear in the viewer at <http://127.0.0.1:8082>. Deta
 
 ## The labs
 
-One hands-on block after the build demo. Core labs C01 to C05, extras E01 to E06. Start with C01, then go at your own pace: C03 is the main one, everyone should do it. Fast finishers pick an extra. Each lab has a goal, numbered steps, questions, what to look for in the proxy, and a collapsed solution for the walkthrough afterwards.
+One hands-on block after the build demo. Core labs C01 to C05, extras E01 to E07. Start with C01, then go at your own pace: C03 is the main one, everyone should do it. Fast finishers pick an extra. Each lab has a goal, numbered steps, questions, what to look for in the proxy, and a collapsed solution for the walkthrough afterwards.
 
 | # | Folder | Lab | You'll learn | Level | Time |
 |---|---|---|---|---|---|
@@ -62,6 +62,7 @@ One hands-on block after the build demo. Core labs C01 to C05, extras E01 to E06
 | E04 | [`extras/E04-context-budget`](extras/E04-context-budget/) | A context budget | `/compact`, or drop old tool results past a token limit | Advanced |
 | E05 | [`extras/E05-jev-router`](extras/E05-jev-router/) | A Jev router | A small decision model picks the tool, a bigger model writes the answer (idea and sketch) | Advanced |
 | E06 | [`extras/E06-take-home`](extras/E06-take-home/) | Take-home projects | A mini Claude Code, a talk-to-your-data agent, and the learn-claude-code lessons | Take home |
+| E07 | [`extras/E07-save-history`](extras/E07-save-history/) | Remember across restarts | Save the history to a file after every turn and load it at start, like `claude --resume` | Easy |
 
 Labs that change code have a `starter.py` in their folder: the mini J5 to start from, with TODOs where you write code. Run it from `lab/` so `.env` is found:
 
