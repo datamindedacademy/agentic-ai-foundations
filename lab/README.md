@@ -47,7 +47,7 @@ One hands-on block after the build demo. Start with lab 1, then go at your own p
 | Folder | Lab | You'll learn | Level | Time |
 |---|---|---|---|---|
 | [`1-setup-check`](1-setup-check/) | Setup check | Everything is wired up: your own `hi` in the viewer, and where the cost of a call shows | Easy | 10 min |
-| [`2-chat-loop`](2-chat-loop/) | The chat loop | The model is stateless; the harness resends the history every turn | Easy | 10 min |
+| [`2-chat-loop`](2-chat-loop/) | The model has no memory | The model is stateless; the harness resends the history every turn | Easy | 10 min |
 | [`3-add-a-tool`](3-add-a-tool/) | Add a tool | The agent loop: `tool_use` → run → `tool_result` → repeat | Main | 15 min |
 | [`4-break-it`](4-break-it/) | Break it | Wrong ids, lying tools, sandbox escapes, endless loops, and a max-iterations guard | Medium | 15 min |
 | [`5-tool-descriptions`](5-tool-descriptions/) | Tool descriptions | Descriptions are prompts; scoring tool choice is a mini eval; a model bake-off | Medium | 15 min |

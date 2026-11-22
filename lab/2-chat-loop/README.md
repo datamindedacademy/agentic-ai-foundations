@@ -1,4 +1,4 @@
-# 2: The chat loop (10 min, easy)
+# 2: The model has no memory (10 min, easy)
 
 ## Goal
 

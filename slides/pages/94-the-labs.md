@@ -12,7 +12,7 @@ review: keep
 <thead><tr><th>Exercise</th><th>What you learn</th><th>Level</th><th>Time</th></tr></thead>
 <tbody>
 <tr><td>1 · Set up</td><td>Your own call, visible in the proxy</td><td>Easy</td><td>10 min</td></tr>
-<tr><td>2 · Chat loop</td><td>Memory is the list you resend</td><td>Easy</td><td>10 min</td></tr>
+<tr><td>2 · No memory</td><td>Memory is the list you resend</td><td>Easy</td><td>10 min</td></tr>
 <tr class="hi"><td>3 · Add get_weather</td><td>The tool loop</td><td>Main</td><td>15 min</td></tr>
 <tr><td>4 · Break it</td><td>How the loop fails</td><td>Medium</td><td>15 min</td></tr>
 <tr><td>5 · Descriptions, bake-off</td><td>Descriptions pick the tool</td><td>Medium</td><td>15 min</td></tr>

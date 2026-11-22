@@ -3,27 +3,26 @@ tag: Your turn
 source: 'lab/2-chat-loop/README.md'
 outline: 72
 review: new
-reviewNote: "Reworked: optional step 5 (no system prompt, no user messages)"
+reviewNote: "Reworked: clearer steps, the goal is how J5 remembers"
 ---
 
-# Exercise 2 · Chat loop
+# Exercise 2 · The model has no memory
 
 <div class="lab-meta"><span class="lvl easy">Easy</span><code>lab/2-chat-loop</code></div>
 
 <div class="lab-grid">
 <div>
-<div class="lab-goal"><span>Goal</span>See that memory is the list you resend.</div>
+<div class="lab-goal"><span>Goal</span>See how J5 "remembers": it resends the whole conversation.</div>
 <ol class="lab-steps">
-<li>Run <code>2-chat-loop/starter.py</code>: J5 v0, ready to go.</li>
-<li>Three turns: your name, a question, "What is my name?"</li>
-<li>Note <code>input_tokens</code> per turn.</li>
-<li>Amnesia: comment out the assistant append. What does it forget?</li>
-<li>More? Drop the system prompt, or keep your own messages out of the history.</li>
+<li>Run <code>2-chat-loop/starter.py</code>. Say your name, ask anything, then ask "What is my name?"</li>
+<li>In the viewer, open the third call: your name is in <code>messages</code>. Compare <code>input_tokens</code> per turn.</li>
+<li>Break it: comment out the line that saves J5's answer (the TODO). Ask "What did you just say?"</li>
+<li>Optional: remove the system prompt, ask "Who are you?"</li>
 </ol>
 </div>
 <div class="lab-side">
-<div class="callout"><div class="lbl">Done when</div>You can explain why turn 3 costs more than turn 1.</div>
-<div class="lab-proxy"><div class="lbl"><span class="i-ph-eye-bold"></span> In the proxy</div><code>messages</code> grows by two each turn.</div>
+<div class="callout"><div class="lbl">Done when</div>You can explain how J5 knows your name on turn 3.</div>
+<div class="lab-proxy"><div class="lbl"><span class="i-ph-eye-bold"></span> In the proxy</div>Every turn sends all earlier messages again.</div>
 </div>
 </div>
 

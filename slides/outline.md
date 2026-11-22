@@ -1175,7 +1175,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 - **Title**: Your turn
 - **Narrative**:
   - `[added]` About an hour of hands-on, but no clock: work at your own pace. Exercise 1 first, so everyone has a working setup; after that, skip what you've already done and pick what interests you. Exercises 3 and 4 build on each other. Rough times for planning: 10, 10, 15, 15, 15 minutes; fast finishers go to the extras at the end of the deck. Every folder has a README with the steps, questions and a solution.
-- **Visual**: `[added]` Section divider on the gradient. Title "Your turn", then a list of the five exercises with level (no times): 1 Set up (Easy, 10 min), 2 Chat loop (Easy, 10 min), 3 Add get_weather to J5 v2 (Main, 15 min), 4 Break it (Medium, 15 min), 5 Descriptions and a bake-off (Medium, 15 min). Below: "~65 min · lab/1-setup-check to 5-tool-descriptions".
+- **Visual**: `[added]` Section divider on the gradient. Title "Your turn", then a list of the five exercises with level (no times): 1 Set up (Easy, 10 min), 2 The model has no memory (Easy, 10 min), 3 Add get_weather to J5 v2 (Main, 15 min), 4 Break it (Medium, 15 min), 5 Descriptions and a bake-off (Medium, 15 min). Below: "~65 min · lab/1-setup-check to 5-tool-descriptions".
 - **Linked content**: lab/README.md
 
 ---
@@ -1194,10 +1194,10 @@ This is a first version. Every slide below was drafted by Claude from the origin
 ## 72. Exercise 2
 
 - **Section**: Your turn
-- **Title**: Exercise 2 · Chat loop
+- **Title**: Exercise 2 · The model has no memory
 - **Narrative**:
   - `[added]` Ten minutes, easy. The point: the model has no memory; the harness resends the whole history, so every turn costs more than the one before. The amnesia step makes it visible: without the assistant append, it forgets its own answers but still knows your name. The maxi question (why one turn makes several requests: calculate_tokens() inside log.debug(...)) is in the README for fast finishers.
-- **Visual**: `[added]` Lab slide format: difficulty label and folder; goal; numbered steps; "Done when"; "In the proxy". Easy, `lab/2-chat-loop`. Goal: "See that memory is the list you resend." Steps: 1 Run `2-chat-loop/starter.py`. 2 Three turns: your name, a question, "What is my name?" 3 Note `input_tokens` per turn. 4 Amnesia: comment out the assistant append. 5 More? Drop the system prompt, or keep your own messages out of the history. Done when: you can explain why turn 3 costs more than turn 1. In the proxy: `messages` grows by two each turn.
+- **Visual**: `[added]` Lab slide format: difficulty label and folder (no time pill); goal; numbered steps; "Done when"; "In the proxy". Easy, `lab/2-chat-loop`. Goal: "See how J5 \"remembers\": it resends the whole conversation." Steps: 1 Run `2-chat-loop/starter.py`; say your name, ask anything, then ask "What is my name?" 2 In the viewer, open the third call: your name is in `messages`; compare `input_tokens` per turn. 3 Break it: comment out the line that saves J5's answer (the TODO); ask "What did you just say?" 4 Optional: remove the system prompt, ask "Who are you?" Done when: you can explain how J5 knows your name on turn 3. In the proxy: every turn sends all earlier messages again.
 - **Linked content**: lab/2-chat-loop/README.md
 
 ---
@@ -1443,5 +1443,5 @@ This is a first version. Every slide below was drafted by Claude from the origin
 - **Title**: Five exercises, plus extras
 - **Narrative**:
   - `[added]` Reference slide at the end of the deck, for people continuing at home. The five exercises follow the talk; exercise 3 is the main one; the extras go further. Everyone works at their own pace. Stuck? Every folder has a solution, and each J5 version is in agent/mini/ and agent/maxi/.
-- **Visual**: `[added]` Table of the five exercises: number and name, what you learn, level, time; exercise 3 highlighted in navy: 1 Set up (your own call, visible in the proxy; Easy; 10 min), 2 Chat loop (memory is the list you resend; Easy; 10 min), 3 Add get_weather to J5 v2 (the tool loop; Main; 15 min), 4 Break it (how the loop fails; Medium; 15 min), 5 Descriptions and a bake-off (descriptions pick the tool; Medium; 15 min). Below: a row of extras chips: Inspect Claude Code (Easy), Own data (Medium), Permission policy (Medium), Context budget (Advanced), Jev router (Advanced), Take home. Then one line "Everything is in lab/ · github.com/datamindedacademy/agentic-ai-foundations" and a full-width code block with the two terminals.
+- **Visual**: `[added]` Table of the five exercises: number and name, what you learn, level, time; exercise 3 highlighted in navy: 1 Set up (your own call, visible in the proxy; Easy; 10 min), 2 No memory (memory is the list you resend; Easy; 10 min), 3 Add get_weather to J5 v2 (the tool loop; Main; 15 min), 4 Break it (how the loop fails; Medium; 15 min), 5 Descriptions and a bake-off (descriptions pick the tool; Medium; 15 min). Below: a row of extras chips: Inspect Claude Code (Easy), Own data (Medium), Permission policy (Medium), Context budget (Advanced), Jev router (Advanced), Take home. Then one line "Everything is in lab/ · github.com/datamindedacademy/agentic-ai-foundations" and a full-width code block with the two terminals.
 - **Linked content**: Repo: github.com/datamindedacademy/agentic-ai-foundations · J5 and the labs build on github.com/shareAI-lab/learn-claude-code (MIT)
