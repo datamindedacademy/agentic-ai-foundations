@@ -12,5 +12,5 @@ reviewNote: "Reworked: drawn on Stefan's picture, Tools becomes the tool table"
 <p class="dm-muted text-center" style="margin-top: 0.6rem; font-size: 1.2rem">Same loop. The tools box becomes a lookup: name in, function out.</p>
 
 <!--
-The shape doesn't change any more: this is the full harness from the start. Only the tools box grows up. Instead of one hard-coded bash call, J5 looks the tool name up in TOOL_HANDLERS and calls that function with the model's input: bash, read_file, write_file, edit_file. Adding a tool is now a function plus a line in two tables: exactly what exercise 3 asks. J5 v2.
+The shape doesn't change any more: this is the full harness from the start. Only the tools box grows up. Instead of one hard-coded bash call, J5 looks the tool name up in TOOL_HANDLERS and calls that function with the model's input: bash, read_file, write_file, edit_file. Adding a tool is now a function plus a line in two tables: exactly what C03 asks. J5 v2.
 -->

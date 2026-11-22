@@ -35,5 +35,5 @@ To see why, I pointed Claude Code back at Anthropic, with a proxy in between tha
 
 For the Claude Code demo, start the proxy with UPSTREAM=https://api.anthropic.com (see docs/talk-runbook.md). Don't open request headers in mitmweb (:8081): it shows your login token. In the labs the same proxy sits in front of OpenRouter.
 
-Demo (replaces the old setup lab): show the setup once on the big screen: Codespace or clone, cp .env.example .env with the key from the card, proxy/start.sh, then J5 and "hi" in the viewer. Everyone does it themselves in exercise 1.
+Demo (replaces the old setup lab): show the setup once on the big screen: Codespace or clone, cp .env.example .env with the key from the card, proxy/start.sh, then J5 and "hi" in the viewer. Everyone does it themselves in C01.
 -->

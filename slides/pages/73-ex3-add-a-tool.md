@@ -6,7 +6,7 @@ review: new
 reviewNote: "Added: bonus step with a real weather API (Open-Meteo)"
 ---
 
-# Exercise 3 · Add get_weather to J5 v2
+# C03 · Add get_weather to J5 v2
 
 <div class="lab-meta"><span class="lvl core">Main</span><code>lab/3-add-a-tool</code></div>
 
@@ -28,5 +28,5 @@ reviewNote: "Added: bonus step with a real weather API (Open-Meteo)"
 </div>
 
 <!--
-Fifteen minutes, the main exercise: the one everyone should do. A fake get_weather(city) that returns a fixed string is enough: a function, one line in TOOL_HANDLERS, one entry in TOOLS. Count the calls for the umbrella question in the proxy (usually two: one tool_use, one answer), and point at the matching id and tool_use_id. J5 runs real shell commands from here on: read every command before you answer y. Students start from starter.py, which has the three TODOs marked. Keep it: exercise 4 breaks it. Bonus for fast finishers: swap the fake data for Open-Meteo (geocoding API, then forecast API, standard-library urllib, no key); the solution is in the README. Asking about two cities usually gives two tool_use blocks in one response.
+Fifteen minutes, the main exercise: the one everyone should do. A fake get_weather(city) that returns a fixed string is enough: a function, one line in TOOL_HANDLERS, one entry in TOOLS. Count the calls for the umbrella question in the proxy (usually two: one tool_use, one answer), and point at the matching id and tool_use_id. J5 runs real shell commands from here on: read every command before you answer y. Students start from starter.py, which has the three TODOs marked. Keep it: C04 breaks it. Bonus for fast finishers: swap the fake data for Open-Meteo (geocoding API, then forecast API, standard-library urllib, no key); the solution is in the README. Asking about two cities usually gives two tool_use blocks in one response.
 -->

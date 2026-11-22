@@ -1,4 +1,4 @@
-# 4: Break it (15 min, medium)
+# C04: Break it (15 min, medium)
 
 ## Goal
 
@@ -8,7 +8,7 @@ Break the agent loop on purpose, see how each failure shows up in the proxy, and
 
 ## Steps
 
-1. Start from your agent from lab 3, or from [`starter.py`](starter.py) (J5 v2 plus a fake `get_weather`) if you didn't finish it. From `lab/`:
+1. Start from your agent from C03, or from [`starter.py`](starter.py) (J5 v2 plus a fake `get_weather`) if you didn't finish it. From `lab/`:
    ```bash
    cp 3-add-a-tool/starter.py 4-break-it/my_agent.py      # or: cp 4-break-it/starter.py 4-break-it/my_agent.py
    uv run --project agent python 4-break-it/my_agent.py

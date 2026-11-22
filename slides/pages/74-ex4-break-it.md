@@ -5,7 +5,7 @@ outline: 74
 review: keep
 ---
 
-# Exercise 4 · Break it
+# C04 · Break it
 
 <div class="lab-meta"><span class="lvl medium">Medium</span><code>lab/4-break-it</code></div>
 
@@ -30,5 +30,5 @@ review: keep
 </style>
 
 <!--
-Fifteen minutes. Pick three ways to break your agent from exercise 3 and watch how the model reacts to each. A wrong tool_use_id: the API refuses the request. A lying tool: does the model believe it? Sandbox escape: read_file refuses ../demo.env, but does the model reach for bash? A tool that always says "try again": the loop never ends, so add a max-iterations guard. Most interesting: the lying tool and the escape.
+Fifteen minutes. Pick three ways to break your agent from C03 and watch how the model reacts to each. A wrong tool_use_id: the API refuses the request. A lying tool: does the model believe it? Sandbox escape: read_file refuses ../demo.env, but does the model reach for bash? A tool that always says "try again": the loop never ends, so add a max-iterations guard. Most interesting: the lying tool and the escape.
 -->

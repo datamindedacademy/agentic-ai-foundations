@@ -6,7 +6,7 @@ review: new
 reviewNote: "Reworked: clearer steps, the goal is how J5 remembers"
 ---
 
-# Exercise 2 · The model has no memory
+# C02 · The model has no memory
 
 <div class="lab-meta"><span class="lvl easy">Easy</span><code>lab/2-chat-loop</code></div>
 

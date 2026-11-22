@@ -5,7 +5,7 @@ outline: 95
 review: keep
 ---
 
-# Take home · Build a bigger one
+# E06 · Take home: build a bigger one
 
 <div class="lab-meta"><span class="lvl take-home">Take home</span><code>lab/extras/take-home</code></div>
 

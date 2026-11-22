@@ -10,8 +10,8 @@ reviewNote: "New: the rest of the week, linked to what we did today"
 
 <div class="nx">
 <div class="r"><span class="d">Mon pm · Tue am</span><b>Context engineering, RAG, MCP and skills</b><span class="t">What goes into those 65,741 characters, and how you choose</span></div>
-<div class="r"><span class="d">Tue pm</span><b>Talk to your data</b><span class="t">A tool over your own data, like the extra exercise</span></div>
-<div class="r"><span class="d">Wed am</span><b>Agent evaluation</b><span class="t">Exercise 5's mini eval, done properly</span></div>
+<div class="r"><span class="d">Tue pm</span><b>Talk to your data</b><span class="t">A tool over your own data, like extra E02</span></div>
+<div class="r"><span class="d">Wed am</span><b>Agent evaluation</b><span class="t">C05's mini eval, done properly</span></div>
 <div class="r"><span class="d">Wed pm</span><b>Agents in production</b><span class="t">The proxy view at scale: tracing, cost, guardrails</span></div>
 <div class="r"><span class="d">Thu am</span><b>Agentic SDLC</b><span class="t">Coding agents like Claude Code in a real team</span></div>
 <div class="r cap"><span class="d">Thu pm · Fri am</span><b>Capstone</b><span class="t">Build your own agent for real, starting from a framework</span></div>
@@ -30,7 +30,7 @@ reviewNote: "New: the rest of the week, linked to what we did today"
 </style>
 
 <!--
-Where today comes back during the week. Context engineering (Monday afternoon and Tuesday morning): what goes into those 65,741 characters, and how you choose what the model sees. Talk to your data (Tuesday afternoon): a tool over your own data, like the own-data extra. Agent evaluation (Wednesday morning): exercise 5's mini eval, done properly. Agents in production (Wednesday afternoon): the proxy view at scale, with tracing, cost and guardrails. Agentic SDLC (Thursday morning): coding agents like Claude Code in a real team. And the capstone (Thursday afternoon and Friday morning): you build your own agent for real, this time starting from a framework.
+Where today comes back during the week. Context engineering (Monday afternoon and Tuesday morning): what goes into those 65,741 characters, and how you choose what the model sees. Talk to your data (Tuesday afternoon): a tool over your own data, like extra E02. Agent evaluation (Wednesday morning): C05's mini eval, done properly. Agents in production (Wednesday afternoon): the proxy view at scale, with tracing, cost and guardrails. Agentic SDLC (Thursday morning): coding agents like Claude Code in a real team. And the capstone (Thursday afternoon and Friday morning): you build your own agent for real, this time starting from a framework.
 
 VERIFY: the slots follow Stefan's week slide (slide 2), which is still marked "to be checked".
 -->

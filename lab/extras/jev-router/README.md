@@ -1,4 +1,4 @@
-# Extra: A Jev router
+# E05: A Jev router
 
 **Difficulty: Advanced** · 45 min · design first, then build
 
@@ -35,7 +35,7 @@ Expected: `"choice": "read_file"` with a probability near 1.
    ```
 4. Write `decide(history)` that turns the history into a `state` string, asks Jev which tool to call (or `answer`), and returns the choice and its probability.
 5. Change `agent_loop`: ask Jev first. If it says `answer` with high confidence, call the big model **without** `tools` to write the reply. Otherwise call the big model with only the chosen tool in `tools`, so it fills in the arguments. Below a confidence threshold (say 0.8), fall back to the normal loop with all tools.
-6. Compare with plain J5 on the five questions from [lab 5](../../5-tool-descriptions/): score, number of calls and cost.
+6. Compare with plain J5 on the five questions from [C05](../../5-tool-descriptions/): score, number of calls and cost.
 
 ## Questions
 
@@ -50,7 +50,7 @@ Expected: `"choice": "read_file"` with a probability near 1.
 
 ## Done when
 
-Your router answers the five lab 5 questions, and you can say per question which model decided and which model wrote.
+Your router answers the five C05 questions, and you can say per question which model decided and which model wrote.
 
 <details><summary>Solution sketch</summary>
 

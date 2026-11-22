@@ -5,7 +5,7 @@ outline: 90
 review: keep
 ---
 
-# Extra · Context budget
+# E04 · Context budget
 
 <div class="lab-meta"><span class="lvl advanced">Advanced</span><code>lab/extras/context-budget</code></div>
 

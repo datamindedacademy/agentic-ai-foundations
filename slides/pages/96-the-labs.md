@@ -11,11 +11,11 @@ review: keep
 <table>
 <thead><tr><th>Exercise</th><th>What you learn</th><th>Level</th><th>Time</th></tr></thead>
 <tbody>
-<tr><td>1 · Set up</td><td>Your own call, visible in the proxy</td><td>Easy</td><td>10 min</td></tr>
-<tr><td>2 · No memory</td><td>Memory is the list you resend</td><td>Easy</td><td>10 min</td></tr>
-<tr class="hi"><td>3 · Add get_weather</td><td>The tool loop</td><td>Main</td><td>15 min</td></tr>
-<tr><td>4 · Break it</td><td>How the loop fails</td><td>Medium</td><td>15 min</td></tr>
-<tr><td>5 · Descriptions, mini eval</td><td>Descriptions pick the tool</td><td>Medium</td><td>15 min</td></tr>
+<tr><td>C01 · Set up</td><td>Your own call, visible in the proxy</td><td>Easy</td><td>10 min</td></tr>
+<tr><td>C02 · No memory</td><td>Memory is the list you resend</td><td>Easy</td><td>10 min</td></tr>
+<tr class="hi"><td>C03 · Add get_weather</td><td>The tool loop</td><td>Main</td><td>15 min</td></tr>
+<tr><td>C04 · Break it</td><td>How the loop fails</td><td>Medium</td><td>15 min</td></tr>
+<tr><td>C05 · Descriptions, mini eval</td><td>Descriptions pick the tool</td><td>Medium</td><td>15 min</td></tr>
 </tbody>
 </table>
 </div>
@@ -47,5 +47,5 @@ uv run --project agent python agent/mini/j5_00_vanilla.py  # terminal 2
 </style>
 
 <!--
-Reference slide at the end of the deck, for people continuing at home. The five exercises follow the talk; exercise 3 is the main one; the extras go further. Everyone works at their own pace. Stuck? Every folder has a solution, and each J5 version is in agent/mini/ and agent/maxi/.
+Reference slide at the end of the deck, for people continuing at home. The five exercises follow the talk; C03 is the main one; the extras go further. Everyone works at their own pace. Stuck? Every folder has a solution, and each J5 version is in agent/mini/ and agent/maxi/.
 -->

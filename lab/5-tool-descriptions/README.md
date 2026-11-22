@@ -1,4 +1,4 @@
-# 5: Tool descriptions are prompts (15 min, medium)
+# C05: Tool descriptions are prompts (15 min, medium)
 
 ## Goal
 

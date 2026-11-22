@@ -37,7 +37,7 @@ proxy/start.sh
 A full session of labs costs a few cents per person with any of them. Two things you'll notice in the proxy:
 
 - `count_tokens` calls come back as **404**: OpenRouter doesn't offer that endpoint. J5 ignores the error.
-- J5's cost summary is far too high: it calculates with Sonnet prices. Compare it with the real `usage` in the responses (lab 2).
+- J5's cost summary is far too high: it calculates with Sonnet prices. Compare it with the real `usage` in the responses (C02).
 
 ## Keep your key safe
 

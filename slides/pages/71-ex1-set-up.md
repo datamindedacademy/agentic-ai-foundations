@@ -5,7 +5,7 @@ outline: 71
 review: keep
 ---
 
-# Exercise 1 · Set up
+# C01 · Set up
 
 <div class="lab-meta"><span class="lvl easy">Easy</span><code>lab/1-setup-check</code></div>
 
@@ -27,5 +27,5 @@ review: keep
 </div>
 
 <!--
-Ten minutes, easy. Nobody moves on until everyone sees their own "hi" in the viewer. Walk around: the usual problems are a missing /api in the base URL, a key pasted with a trailing space, or the proxy not running. Last step: read usage, the numbers exercise 2 starts from. Full command for step 4: uv run --project agent python agent/mini/j5_00_vanilla.py
+Ten minutes, easy. Nobody moves on until everyone sees their own "hi" in the viewer. Walk around: the usual problems are a missing /api in the base URL, a key pasted with a trailing space, or the proxy not running. Last step: read usage, the numbers C02 starts from. Full command for step 4: uv run --project agent python agent/mini/j5_00_vanilla.py
 -->

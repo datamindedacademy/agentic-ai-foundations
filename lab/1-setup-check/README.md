@@ -1,4 +1,4 @@
-# 1: Setup check (10 min)
+# C01: Setup check (10 min)
 
 ## Goal
 
@@ -29,7 +29,7 @@ One message goes from J5 through the proxy to OpenRouter and back, and you can s
    ```
 6. Type `hi` and press Enter. You get a short answer.
 7. Open the call viewer at <http://127.0.0.1:8082> (Codespaces: **Ports** tab, port 8082). Click the newest call: that is your own `hi` request, sent by J5.
-8. Scroll to the response and read `usage`. Write down `input_tokens` and `output_tokens`; lab 2 starts from these numbers.
+8. Scroll to the response and read `usage`. Write down `input_tokens` and `output_tokens`; C02 starts from these numbers.
 9. Quit J5 with Ctrl-C.
 
 ## Questions

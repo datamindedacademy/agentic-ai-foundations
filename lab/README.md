@@ -38,30 +38,30 @@ uv run --project agent python agent/maxi/j5_00_vanilla.py # terminal 2: J5
 
 Say hi, and watch the call appear in the viewer at <http://127.0.0.1:8082>. Details on the key and the models: [docs/openrouter.md](docs/openrouter.md).
 
-> ⚠️ From lab 3 on, J5 runs real shell commands. Read what you approve, or work in a Codespace.
+> ⚠️ From C03 on, J5 runs real shell commands. Read what you approve, or work in a Codespace.
 
 ## The labs
 
-One hands-on block after the build demo. Start with lab 1, then go at your own pace: lab 3 is the main one, everyone should do it. Fast finishers pick an extra. Each lab has a goal, numbered steps, questions, what to look for in the proxy, and a collapsed solution for the walkthrough afterwards.
+One hands-on block after the build demo. Core labs C01 to C05, extras E01 to E06. Start with C01, then go at your own pace: C03 is the main one, everyone should do it. Fast finishers pick an extra. Each lab has a goal, numbered steps, questions, what to look for in the proxy, and a collapsed solution for the walkthrough afterwards.
 
-| Folder | Lab | You'll learn | Level | Time |
-|---|---|---|---|---|
-| [`1-setup-check`](1-setup-check/) | Setup check | Everything is wired up: your own `hi` in the viewer, and where the cost of a call shows | Easy | 10 min |
-| [`2-chat-loop`](2-chat-loop/) | The model has no memory | The model is stateless; the harness resends the history every turn | Easy | 10 min |
-| [`3-add-a-tool`](3-add-a-tool/) | Add a tool | The agent loop: `tool_use` → run → `tool_result` → repeat | Main | 15 min |
-| [`4-break-it`](4-break-it/) | Break it | Wrong ids, lying tools, sandbox escapes, endless loops, and a max-iterations guard | Medium | 15 min |
-| [`5-tool-descriptions`](5-tool-descriptions/) | Tool descriptions | Descriptions are prompts; scoring tool choice is a mini eval; compare models on it | Medium | 15 min |
+| # | Folder | Lab | You'll learn | Level | Time |
+|---|---|---|---|---|---|
+| C01 | [`1-setup-check`](1-setup-check/) | Setup check | Everything is wired up: your own `hi` in the viewer, and where the cost of a call shows | Easy | 10 min |
+| C02 | [`2-chat-loop`](2-chat-loop/) | The model has no memory | The model is stateless; the harness resends the history every turn | Easy | 10 min |
+| C03 | [`3-add-a-tool`](3-add-a-tool/) | Add a tool | The agent loop: `tool_use` → run → `tool_result` → repeat | Main | 15 min |
+| C04 | [`4-break-it`](4-break-it/) | Break it | Wrong ids, lying tools, sandbox escapes, endless loops, and a max-iterations guard | Medium | 15 min |
+| C05 | [`5-tool-descriptions`](5-tool-descriptions/) | Tool descriptions | Descriptions are prompts; scoring tool choice is a mini eval; compare models on it | Medium | 15 min |
 
 ### Extras
 
-| Folder | Extra | What you build | Difficulty |
-|---|---|---|---|
-| [`extras/inspect-claude-code`](extras/inspect-claude-code/) | Inspect Claude Code's traffic | Name every part of a real harness's request: system prompt, tools, reminders, the hidden call | Easy |
-| [`extras/own-data-tool`](extras/own-data-tool/) | A tool on your own data | A read-only `query_sql` tool on a small DuckDB file | Medium |
-| [`extras/permission-policy`](extras/permission-policy/) | A permission policy | allow / ask / deny rules instead of y/n, then red-team your neighbour's rules | Medium |
-| [`extras/context-budget`](extras/context-budget/) | A context budget | `/compact`, or drop old tool results past a token limit | Advanced |
-| [`extras/jev-router`](extras/jev-router/) | A Jev router | A small decision model picks the tool, a bigger model writes the answer (idea and sketch) | Advanced |
-| [`extras/take-home`](extras/take-home/) | Take-home projects | A mini Claude Code, a talk-to-your-data agent, and the learn-claude-code lessons | Take home |
+| # | Folder | Extra | What you build | Difficulty |
+|---|---|---|---|---|
+| E01 | [`extras/inspect-claude-code`](extras/inspect-claude-code/) | Inspect Claude Code's traffic | Name every part of a real harness's request: system prompt, tools, reminders, the hidden call | Easy |
+| E02 | [`extras/own-data-tool`](extras/own-data-tool/) | A tool on your own data | A read-only `query_sql` tool on a small DuckDB file | Medium |
+| E03 | [`extras/permission-policy`](extras/permission-policy/) | A permission policy | allow / ask / deny rules instead of y/n, then red-team your neighbour's rules | Medium |
+| E04 | [`extras/context-budget`](extras/context-budget/) | A context budget | `/compact`, or drop old tool results past a token limit | Advanced |
+| E05 | [`extras/jev-router`](extras/jev-router/) | A Jev router | A small decision model picks the tool, a bigger model writes the answer (idea and sketch) | Advanced |
+| E06 | [`extras/take-home`](extras/take-home/) | Take-home projects | A mini Claude Code, a talk-to-your-data agent, and the learn-claude-code lessons | Take home |
 
 Labs that change code have a `starter.py` in their folder: the mini J5 to start from, with TODOs where you write code. Run it from `lab/` so `.env` is found:
 

@@ -5,7 +5,7 @@ outline: 87
 review: keep
 ---
 
-# Extra · Inspect Claude Code's request
+# E01 · Inspect Claude Code's request
 
 <div class="lab-meta"><span class="lvl easy">Easy</span><code>lab/extras/inspect-claude-code</code></div>
 

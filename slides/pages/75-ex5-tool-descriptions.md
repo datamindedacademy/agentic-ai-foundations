@@ -5,7 +5,7 @@ outline: 75
 review: keep
 ---
 
-# Exercise 5 · Tool descriptions and a mini eval
+# C05 · Tool descriptions and a mini eval
 
 <div class="lab-meta"><span class="lvl medium">Medium</span><code>lab/5-tool-descriptions</code></div>
 

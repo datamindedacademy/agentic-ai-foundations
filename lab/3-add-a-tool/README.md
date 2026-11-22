@@ -1,4 +1,4 @@
-# 3: Add a tool (15 min, main exercise)
+# C03: Add a tool (15 min, main exercise)
 
 ## Goal
 
@@ -43,7 +43,7 @@ messages ──▶ model ──▶ stop_reason == "tool_use"? ──no──▶ 
 
 ## Done when
 
-J5 answers the umbrella question with your fake weather, and you can point at the matching `id` and `tool_use_id` in the viewer. Keep `starter.py`: lab 4 breaks it.
+J5 answers the umbrella question with your fake weather, and you can point at the matching `id` and `tool_use_id` in the viewer. Keep `starter.py`: C04 breaks it.
 
 <details><summary>Solution</summary>
 

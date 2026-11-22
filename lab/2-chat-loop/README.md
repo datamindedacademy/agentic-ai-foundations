@@ -1,4 +1,4 @@
-# 2: The model has no memory (10 min, easy)
+# C02: The model has no memory (10 min, easy)
 
 ## Goal
 
@@ -14,7 +14,7 @@ See that the model has no memory: the harness keeps the history and resends all 
    1. `Hi, my name is <your name>.`
    2. `What is the capital of Belgium?`
    3. `What is my name?`
-3. Fill in the table from `usage` in the viewer. Turn 1 should look like your `hi` from lab 1.
+3. Fill in the table from `usage` in the viewer. Turn 1 should look like your `hi` from C01.
 
    | Turn | input_tokens | output_tokens |
    |---|---|---|

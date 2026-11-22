@@ -1,4 +1,4 @@
-# Extra: Take-home projects
+# E06: Take-home projects
 
 **Difficulty: Take home** · an evening or two
 
@@ -17,7 +17,7 @@ Pick one project.
 
 ### A. Mini Claude Code
 
-1. Start from J5 v2, or from your agent from [lab 4](../../4-break-it/) (it already has the `MAX_STEPS` guard).
+1. Start from J5 v2, or from your agent from [C04](../../4-break-it/) (it already has the `MAX_STEPS` guard).
 2. Add a context budget ([context-budget](../context-budget/)) and a permission policy ([permission-policy](../permission-policy/)).
 3. Write a real system prompt: who J5 is, how to use each tool, when to stop, how to answer.
 4. Use it for a real (small) task in a throwaway repo, and compare your request in the proxy with Claude Code's [`02_first_turn.json`](../../proxy/captures/02_first_turn.json).
@@ -62,7 +62,7 @@ Also: point Claude Code at an OpenRouter model ([docs/claude-code.md](../../docs
 
 <details><summary>Solution sketches</summary>
 
-**A. Mini Claude Code:** `MAX_STEPS` from lab 4, `compact()` or `trim()` from context-budget, `check_permission()` from permission-policy, and a system prompt of a page or so. Your prompt will still be a fraction of Claude Code's 27k characters: most of theirs is tool guidance, safety rules and style.
+**A. Mini Claude Code:** `MAX_STEPS` from C04, `compact()` or `trim()` from context-budget, `check_permission()` from permission-policy, and a system prompt of a page or so. Your prompt will still be a fraction of Claude Code's 27k characters: most of theirs is tool guidance, safety rules and style.
 
 **B. Talk-to-your-data:**
 

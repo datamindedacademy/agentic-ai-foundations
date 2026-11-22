@@ -5,7 +5,7 @@ outline: 88
 review: keep
 ---
 
-# Extra · Your own tool for your own data
+# E02 · Your own tool for your own data
 
 <div class="lab-meta"><span class="lvl medium">Medium</span><code>lab/extras/own-data-tool</code></div>
 

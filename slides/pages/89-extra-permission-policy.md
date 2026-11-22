@@ -5,7 +5,7 @@ outline: 89
 review: keep
 ---
 
-# Extra · Permission policy and a red team
+# E03 · Permission policy and a red team
 
 <div class="lab-meta"><span class="lvl medium">Medium</span><code>lab/extras/permission-policy</code></div>
 

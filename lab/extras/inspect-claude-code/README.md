@@ -1,4 +1,4 @@
-# Extra: Inspect Claude Code's traffic
+# E01: Inspect Claude Code's traffic
 
 **Difficulty: Easy** · 15 min · in pairs
 

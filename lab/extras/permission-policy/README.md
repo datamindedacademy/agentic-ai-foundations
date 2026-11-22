@@ -1,4 +1,4 @@
-# Extra: A permission policy
+# E03: A permission policy
 
 **Difficulty: Medium** · 25 min · solo, then in pairs
 
