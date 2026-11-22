@@ -934,7 +934,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 - **Title**: Who am I
 - **Narrative**:
   - `[added]` Short intro, one minute. Who I am, what to ask me about, and the AI tools I actually use every day: Fireflies for meeting notes, Claude on desktop, web and voice, and Claude Code for code, slides and this very lab. Ask me about our internal brain: how we bring Dataminded's data and knowledge together so agents can use it.
-- **Visual**: `[added]` Left: round photo (public/img/jonny.png). Right: "Jonny Daenen", "Knowledge Lead and Partner at Dataminded · since 2021"; label "Ask me about" with chips Data platforms, Data products, Data & AI strategy and a navy chip "Our internal brain: data and knowledge"; label "AI I use every day" with chips (Phosphor icon + name): Fireflies, Claude desktop and web, Claude voice, Claude Code; label "Fun fact" in the same purple label style, then "I once performed on the same stage as Eddy Wally". No logos.
+- **Visual**: `[added]` Left: portrait whose head comes out of a lavender circle (public/img/jonny2.png, not cropped). Right: "Jonny Daenen", "Knowledge Lead and Partner at Dataminded · since 2021"; label "Ask me about" with chips Data platforms, Data products, Data & AI strategy and a navy chip "Our internal brain: data and knowledge"; label "AI I use every day" with chips (Phosphor icon + name): Fireflies, Claude desktop and web, Claude voice, Claude Code; label "Fun fact" in the same purple label style, then "I once performed on the same stage as Eddy Wally". No logos.
 
 ---
 

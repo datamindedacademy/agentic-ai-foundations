@@ -7,7 +7,7 @@ review: new
 # Who am I
 
 <div class="me">
-<img src="/img/jonny.png" alt="Jonny Daenen" class="photo" />
+<img src="/img/jonny2.png" alt="Jonny Daenen" class="photo" />
 <div class="info">
 <div class="name">Jonny Daenen</div>
 <div class="role">Knowledge Lead and Partner at Dataminded · since 2021</div>
@@ -25,8 +25,8 @@ review: new
 </div>
 
 <style>
-.me { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 2.2rem; align-items: center; margin-top: 0.6rem; }
-.me .photo { width: 13rem; height: 13rem; border-radius: 50%; object-fit: cover; }
+.me { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 2.2rem; align-items: center; margin-top: 0.6rem; }
+.me .photo { width: 15rem; height: auto; }
 .me .name { font-family: 'El Messiri', Arial, serif; font-size: 2rem; font-weight: 700; color: var(--dm-navy); line-height: 1.1; }
 .me .role { font-size: 1.15rem; color: var(--dm-muted); margin-bottom: 0.6rem; }
 .me .lb { font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--dm-purple); margin: 1.2rem 0 0.45rem; }
