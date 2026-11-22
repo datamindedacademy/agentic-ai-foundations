@@ -11,7 +11,7 @@ review: keep
 <div><b>2</b><span>The model has no memory</span><em class="lvl easy">Easy</em></div>
 <div><b>3</b><span>Add get_weather to J5 v2</span><em class="lvl core">Main</em></div>
 <div><b>4</b><span>Break it</span><em class="lvl medium">Medium</em></div>
-<div><b>5</b><span>Descriptions and a bake-off</span><em class="lvl medium">Medium</em></div>
+<div><b>5</b><span>Tool descriptions and a mini eval</span><em class="lvl medium">Medium</em></div>
 </div>
 
 <p class="yt-foot">Your own pace, any order after 1 · folders in <code>lab/</code></p>

@@ -1,6 +1,6 @@
 ---
 tag: Build our own
-outline: 78
+outline: 79
 source: '<a href="https://docs.claude.com/en/docs/agent-sdk/overview">Claude Agent SDK</a> · <a href="https://openai.github.io/openai-agents-python/">OpenAI Agents SDK</a> · <a href="https://langchain-ai.github.io/langgraph/">LangGraph</a>'
 review: new
 reviewNote: "Reworked: boxes per level; moved to the end, after Should you build your own?"

@@ -1175,7 +1175,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 - **Title**: Your turn
 - **Narrative**:
   - `[added]` About an hour of hands-on, but no clock: work at your own pace. Exercise 1 first, so everyone has a working setup; after that, skip what you've already done and pick what interests you. Exercises 3 and 4 build on each other. Rough times for planning: 10, 10, 15, 15, 15 minutes; fast finishers go to the extras at the end of the deck. Every folder has a README with the steps, questions and a solution.
-- **Visual**: `[added]` Section divider on the gradient. Title "Your turn", then a list of the five exercises with level (no times): 1 Set up (Easy, 10 min), 2 The model has no memory (Easy, 10 min), 3 Add get_weather to J5 v2 (Main, 15 min), 4 Break it (Medium, 15 min), 5 Descriptions and a bake-off (Medium, 15 min). Below: "~65 min · lab/1-setup-check to 5-tool-descriptions".
+- **Visual**: `[added]` Section divider on the gradient. Title "Your turn", then a list of the five exercises with level (no times): 1 Set up (Easy, 10 min), 2 The model has no memory (Easy, 10 min), 3 Add get_weather to J5 v2 (Main, 15 min), 4 Break it (Medium, 15 min), 5 Tool descriptions and a mini eval (Medium, 15 min). Below: "~65 min · lab/1-setup-check to 5-tool-descriptions".
 - **Linked content**: lab/README.md
 
 ---
@@ -1227,10 +1227,10 @@ This is a first version. Every slide below was drafted by Claude from the origin
 ## 75. Exercise 5
 
 - **Section**: Your turn
-- **Title**: Exercise 5 · Descriptions and a bake-off
+- **Title**: Exercise 5 · Tool descriptions and a mini eval
 - **Narrative**:
-  - `[added]` Fifteen minutes. The model picks tools by their descriptions, so descriptions are code. starter.py has get_weather and an overlapping get_forecast(city, days), both described as "Gets weather." Score five questions, rewrite only the descriptions, score again. Expected: umbrella in Ghent now → get_weather; rain in Leuven this weekend → get_forecast; what's in README.md → read_file, not bash cat; weather in Ghent and Brussels → get_weather twice; capital of Belgium → no tool. Then the bake-off: the same five questions on other MODEL_IDs; what is the cheapest model that gets all five?
-- **Visual**: `[added]` Lab slide format: difficulty label and folder (no time pill: no time pressure); goal; numbered steps; "Done when"; "In the proxy". Medium, `lab/5-tool-descriptions`. Goal: "Make the model pick the right tool, without changing code." Steps: 1 Run `starter.py`: two overlapping weather tools, both "Gets weather." 2 Score the five questions on the right. 3 Rewrite only the descriptions, score again. 4 Bake-off: the same five on other `MODEL_ID`s. Right: the five questions with the expected tool (Umbrella in Ghent now? → get_weather; Rain in Leuven this weekend? → get_forecast; What's in README.md? → read_file; Ghent and Brussels weather? → get_weather ×2; Capital of Belgium? → no tool). Done when: the score went up, same code. In the proxy: the `tools` the model sees.
+  - `[added]` Fifteen minutes. The model picks tools by their descriptions, so descriptions are code. starter.py has get_weather and an overlapping get_forecast(city, days), both described as "Gets weather." Score five questions, rewrite only the descriptions, score again. Expected: umbrella in Ghent now → get_weather; rain in Leuven this weekend → get_forecast; what's in README.md → read_file, not bash cat; weather in Ghent and Brussels → get_weather twice; capital of Belgium → no tool. Then the model comparison, a poor man's benchmark: the same five questions on other MODEL_IDs; what is the cheapest model that gets all five?
+- **Visual**: `[added]` Lab slide format: difficulty label and folder (no time pill: no time pressure); goal; numbered steps; "Done when"; "In the proxy". Medium, `lab/5-tool-descriptions`. Goal: "Make the model pick the right tool, without changing code." Steps: 1 Run `starter.py`: two overlapping weather tools, both "Gets weather." 2 Score the five questions on the right. 3 Rewrite only the descriptions, score again. 4 Compare models: the same five on other `MODEL_ID`s. Right: the five questions with the expected tool (Umbrella in Ghent now? → get_weather; Rain in Leuven this weekend? → get_forecast; What's in README.md? → read_file; Ghent and Brussels weather? → get_weather ×2; Capital of Belgium? → no tool). Done when: the score went up, same code. In the proxy: the `tools` the model sees.
 - **Linked content**: lab/5-tool-descriptions/README.md
 
 ---
@@ -1260,7 +1260,18 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 78. Which framework?
+## 78. Claude Code's harness
+
+- **Section**: Wrap-up
+- **Title**: Claude Code: the same picture, fully loaded
+- **Narrative**:
+  - `[added]` Same picture as at the start, now for a finished product. Every box you built today is in Claude Code too (green), and around it a lot more: subagents, plan mode, hooks and auto-compact in the orchestration; search, web and a to-do list among the tools; allow, ask and deny rules, permission modes and a sandbox instead of y/n every time; system reminders and cache markers in the context; CLAUDE.md, auto memory and resume as memory; MCP servers, skills, plugins and slash commands as extensions; and a small model for side calls besides the main Claude model. Every box adds a bit to the 65,741 characters. Verify the feature list against the current docs before presenting.
+- **Visual**: `[added]` Stefan's harness picture, laid out top to bottom to fit the detail: an Entrypoint bar (Terminal, VS Code and JetBrains, Desktop and web, GitHub and Slack), a dashed Harness frame with six panels in two rows (Orchestration, Tools, Permissions / Context, Memory, Extensions), each listing its features as chips, and an LLM bar (a Claude model; a small model for side calls). Chips for what J5 also has are green (the agent loop, Bash, Read/Write/Edit, Ask y/n, System prompt, The whole history, Terminal, A Claude model); a legend chip "J5 has it too" sits in the entrypoint bar.
+- **Linked content**: [Claude Code docs](https://docs.claude.com/en/docs/claude-code/overview) · proxy/captures/
+
+---
+
+## 79. Which framework?
 
 - **Section**: Build our own
 - **Title**: Which framework? First pick your level
@@ -1274,7 +1285,18 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 79. Thank you
+## 80. What's next this week
+
+- **Section**: Wrap-up
+- **Title**: What's next this week
+- **Narrative**:
+  - `[added]` Where today comes back during the week: context engineering (what goes into those 65,741 characters), talk to your data (a tool over your own data), agent evaluation (exercise 5's mini eval, done properly), agents in production (the proxy view at scale: tracing, cost, guardrails), agentic SDLC (coding agents like Claude Code in a real team), and the capstone (build your own agent for real, starting from a framework). The slots follow Stefan's week slide, which is still marked to be checked.
+- **Visual**: `[added]` Six rows: day in purple capitals, module in bold, and one line linking it to today. Mon pm · Tue am: Context engineering, RAG, MCP and skills; Tue pm: Talk to your data; Wed am: Agent evaluation; Wed pm: Agents in production; Thu am: Agentic SDLC; Thu pm · Fri am (navy row): Capstone.
+- **Linked content**: The week (slide 2)
+
+---
+
+## 81. Thank you
 
 - **Type**: End
 - **Title**: Thank you
@@ -1284,7 +1306,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 80. What an LLM does
+## 82. What an LLM does
 
 - **Section**: Build our own
 - **Title**: An LLM only guesses the next token
@@ -1294,7 +1316,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 81. An API around the LLM
+## 83. An API around the LLM
 
 - **Section**: Build our own
 - **Title**: An API wraps the LLM
@@ -1305,7 +1327,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 82. The agent loop
+## 84. The agent loop
 
 - **Section**: Build our own
 - **Title**: The flow we're going to build
@@ -1315,7 +1337,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 83. Extra: pick a model
+## 85. Extra: pick a model
 
 - **Section**: Extras
 - **Title**: One key, five models
@@ -1326,7 +1348,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 84. Extra: workshop keys
+## 86. Extra: workshop keys
 
 - **Section**: Extras
 - **Title**: Rules for the workshop keys
@@ -1338,7 +1360,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 85. Extra: inspect Claude Code
+## 87. Extra: inspect Claude Code
 
 - **Section**: Extras
 - **Title**: Extra · Inspect Claude Code's request
@@ -1349,7 +1371,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 86. Extra: own data
+## 88. Extra: own data
 
 - **Section**: Extras
 - **Title**: Extra · Your own tool for your own data
@@ -1360,7 +1382,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 87. Extra: permission policy
+## 89. Extra: permission policy
 
 - **Section**: Extras
 - **Title**: Extra · Permission policy and a red team
@@ -1371,7 +1393,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 88. Extra: context budget
+## 90. Extra: context budget
 
 - **Section**: Extras
 - **Title**: Extra · Context budget
@@ -1382,7 +1404,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 89. Extra: what Jev is
+## 91. Extra: what Jev is
 
 - **Section**: Extras
 - **Title**: A model that picks instead of writes
@@ -1394,7 +1416,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 90. Extra: Jev, how it works
+## 92. Extra: Jev, how it works
 
 - **Section**: Extras
 - **Title**: Jev: questions in, probabilities out
@@ -1404,7 +1426,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 91. Extra: Jev, one real call
+## 93. Extra: Jev, one real call
 
 - **Section**: Extras
 - **Title**: One real Jev call, as JSON
@@ -1414,7 +1436,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 92. Extra: Jev router
+## 94. Extra: Jev router
 
 - **Section**: Extras
 - **Title**: Extra · Jev router
@@ -1426,7 +1448,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 93. Extra: take home
+## 95. Extra: take home
 
 - **Section**: Extras
 - **Title**: Take home · Build a bigger one
@@ -1437,11 +1459,11 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 94. The labs
+## 96. The labs
 
 - **Section**: Reference
 - **Title**: Five exercises, plus extras
 - **Narrative**:
   - `[added]` Reference slide at the end of the deck, for people continuing at home. The five exercises follow the talk; exercise 3 is the main one; the extras go further. Everyone works at their own pace. Stuck? Every folder has a solution, and each J5 version is in agent/mini/ and agent/maxi/.
-- **Visual**: `[added]` Table of the five exercises: number and name, what you learn, level, time; exercise 3 highlighted in navy: 1 Set up (your own call, visible in the proxy; Easy; 10 min), 2 No memory (memory is the list you resend; Easy; 10 min), 3 Add get_weather to J5 v2 (the tool loop; Main; 15 min), 4 Break it (how the loop fails; Medium; 15 min), 5 Descriptions and a bake-off (descriptions pick the tool; Medium; 15 min). Below: a row of extras chips: Inspect Claude Code (Easy), Own data (Medium), Permission policy (Medium), Context budget (Advanced), Jev router (Advanced), Take home. Then one line "Everything is in lab/ · github.com/datamindedacademy/agentic-ai-foundations" and a full-width code block with the two terminals.
+- **Visual**: `[added]` Table of the five exercises: number and name, what you learn, level, time; exercise 3 highlighted in navy: 1 Set up (your own call, visible in the proxy; Easy; 10 min), 2 No memory (memory is the list you resend; Easy; 10 min), 3 Add get_weather to J5 v2 (the tool loop; Main; 15 min), 4 Break it (how the loop fails; Medium; 15 min), 5 Tool descriptions and a mini eval (descriptions pick the tool; Medium; 15 min). Below: a row of extras chips: Inspect Claude Code (Easy), Own data (Medium), Permission policy (Medium), Context budget (Advanced), Jev router (Advanced), Take home. Then one line "Everything is in lab/ · github.com/datamindedacademy/agentic-ai-foundations" and a full-width code block with the two terminals.
 - **Linked content**: Repo: github.com/datamindedacademy/agentic-ai-foundations · J5 and the labs build on github.com/shareAI-lab/learn-claude-code (MIT)

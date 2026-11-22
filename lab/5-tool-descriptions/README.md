@@ -23,7 +23,7 @@ Raise the agent's score on picking the right tool by changing nothing but the to
    | 5 | What is the capital of Belgium? | no tool | | |
 4. Rewrite **only** the `description` strings in `TOOLS` in `my_agent.py`. No other code changes, no system prompt changes.
 5. Restart J5 and score round 2.
-6. **Bake-off.** Keep your round 2 descriptions and run the same five questions on at least three models, including the default. `MODEL_ID` set inline wins over `.env`:
+6. **Compare models** (a poor man's benchmark). Keep your round 2 descriptions and run the same five questions on at least three models, including the default. `MODEL_ID` set inline wins over `.env`:
    ```bash
    MODEL_ID=anthropic/claude-haiku-5.5 uv run --project agent python 5-tool-descriptions/my_agent.py
    ```
@@ -49,11 +49,11 @@ Raise the agent's score on picking the right tool by changing nothing but the to
 - The `tools` array: your new descriptions, word for word. That is the only thing the model knows about your tools.
 - The response: which `tool_use` `name` it picked, and the `input` (does it fill `days` for the weekend?).
 - Question 4: two `tool_use` blocks in one response, or two calls in a row.
-- The `model` field in each request and `usage` in each response: that is your bake-off data.
+- The `model` field in each request and `usage` in each response: that is your comparison data.
 
 ## Done when
 
-The score went up without changing any code but the descriptions, and your bake-off table names the cheapest model that gets all five.
+The score went up without changing any code but the descriptions, and your comparison table names the cheapest model that gets all five.
 
 <details><summary>Solution</summary>
 
@@ -77,6 +77,6 @@ The score went up without changing any code but the descriptions, and your bake-
 
    Question 5 needs no tool. With "when to use" wording, no description fits "capital of Belgium", which makes a needless tool call less likely. Expect small models (qwen 9b, ministral 3b) to gain the most from better descriptions; strong models may score well even with vague ones. Results vary from run to run: ask each question twice if you have time.
 3. A **mini eval**: fixed inputs, an expected behaviour, a score, and a change you measure against it. Real harness teams run the same thing at scale before they change a prompt, a tool or a model.
-4. **The bake-off** is the same eval with the model as the variable. Haiku and DeepSeek will likely get all five with good descriptions, qwen 9b to get most, and ministral 3b to miss some (often question 4 or 5). The cost per question is a fraction of a cent for all of them, so on five questions the differences are tiny; multiply by thousands of calls a day and they are not. A small model that passes is the cheaper choice, but only for this test: harder questions need a new eval, not a guess. Results vary from run to run, so a model that scores 5 once may not do it every time.
+4. **The model comparison** is the same eval with the model as the variable. Haiku and DeepSeek will likely get all five with good descriptions, qwen 9b to get most, and ministral 3b to miss some (often question 4 or 5). The cost per question is a fraction of a cent for all of them, so on five questions the differences are tiny; multiply by thousands of calls a day and they are not. A small model that passes is the cheaper choice, but only for this test: harder questions need a new eval, not a guess. Results vary from run to run, so a model that scores 5 once may not do it every time.
 
 </details>

@@ -388,86 +388,96 @@ outline: 77
 ---
 
 ---
-src: ./pages/78-which-framework.md
+src: ./pages/78-claude-code-harness.md
 outline: 78
 ---
 
 ---
-src: ./pages/79-thank.md
+src: ./pages/79-which-framework.md
 outline: 79
 ---
 
 ---
-src: ./pages/80-llm-next-token.md
+src: ./pages/80-whats-next.md
 outline: 80
 ---
 
 ---
-src: ./pages/81-api-wraps-llm.md
+src: ./pages/81-thank.md
 outline: 81
 ---
 
 ---
-src: ./pages/82-the-agent-loop.md
+src: ./pages/82-llm-next-token.md
 outline: 82
 ---
 
 ---
-src: ./pages/83-pick-a-model.md
+src: ./pages/83-api-wraps-llm.md
 outline: 83
 ---
 
 ---
-src: ./pages/84-workshop-keys.md
+src: ./pages/84-the-agent-loop.md
 outline: 84
 ---
 
 ---
-src: ./pages/85-extra-inspect-claude-code.md
+src: ./pages/85-pick-a-model.md
 outline: 85
 ---
 
 ---
-src: ./pages/86-extra-own-data-tool.md
+src: ./pages/86-workshop-keys.md
 outline: 86
 ---
 
 ---
-src: ./pages/87-extra-permission-policy.md
+src: ./pages/87-extra-inspect-claude-code.md
 outline: 87
 ---
 
 ---
-src: ./pages/88-extra-context-budget.md
+src: ./pages/88-extra-own-data-tool.md
 outline: 88
 ---
 
 ---
-src: ./pages/89-jev-what-it-is.md
+src: ./pages/89-extra-permission-policy.md
 outline: 89
 ---
 
 ---
-src: ./pages/90-jev-how-it-works.md
+src: ./pages/90-extra-context-budget.md
 outline: 90
 ---
 
 ---
-src: ./pages/91-jev-one-real-call.md
+src: ./pages/91-jev-what-it-is.md
 outline: 91
 ---
 
 ---
-src: ./pages/92-extra-jev-router.md
+src: ./pages/92-jev-how-it-works.md
 outline: 92
 ---
 
 ---
-src: ./pages/93-extra-take-home.md
+src: ./pages/93-jev-one-real-call.md
 outline: 93
 ---
 
 ---
-src: ./pages/94-the-labs.md
+src: ./pages/94-extra-jev-router.md
 outline: 94
+---
+
+---
+src: ./pages/95-extra-take-home.md
+outline: 95
+---
+
+---
+src: ./pages/96-the-labs.md
+outline: 96
 ---

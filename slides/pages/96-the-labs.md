@@ -1,7 +1,7 @@
 ---
 tag: Reference
 source: 'Repo: <a href="https://github.com/datamindedacademy/agentic-ai-foundations">datamindedacademy/agentic-ai-foundations</a> · J5 and the labs build on <a href="https://github.com/shareAI-lab/learn-claude-code">shareAI-lab/learn-claude-code</a> (MIT)'
-outline: 94
+outline: 96
 review: keep
 ---
 
@@ -15,7 +15,7 @@ review: keep
 <tr><td>2 · No memory</td><td>Memory is the list you resend</td><td>Easy</td><td>10 min</td></tr>
 <tr class="hi"><td>3 · Add get_weather</td><td>The tool loop</td><td>Main</td><td>15 min</td></tr>
 <tr><td>4 · Break it</td><td>How the loop fails</td><td>Medium</td><td>15 min</td></tr>
-<tr><td>5 · Descriptions, bake-off</td><td>Descriptions pick the tool</td><td>Medium</td><td>15 min</td></tr>
+<tr><td>5 · Descriptions, mini eval</td><td>Descriptions pick the tool</td><td>Medium</td><td>15 min</td></tr>
 </tbody>
 </table>
 </div>
