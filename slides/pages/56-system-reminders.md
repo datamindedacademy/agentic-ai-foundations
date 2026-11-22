@@ -3,7 +3,7 @@ tag: What's in a "hi"
 source: 'proxy/captures/01_session_title.json · 02_first_turn.json · 03_tool_call.json (Claude Code 2.1, April 2026)'
 outline: 56
 review: new
-reviewNote: "Reworked: merged slide, plainer title and headings"
+reviewNote: "Reworked: shorter lines, key words in bold"
 ---
 
 # What Claude Code adds to your "hi"
@@ -11,28 +11,30 @@ reviewNote: "Reworked: merged slide, plainer title and headings"
 <div class="grid grid-cols-3 gap-5 mt-6 cmp3">
 <div class="c">
 <div class="hd"><span class="i-ph-chat-text-bold"></span>In your message</div>
-<ul><li>Every skill, with its description</li><li>The lines you selected in VS Code</li><li>Today's date</li><li>Your memory files</li></ul>
+<ul><li>Every <b>skill</b> description</li><li><b>Selected lines</b> in VS Code</li><li>Today's <b>date</b></li><li>Your <b>memory</b> files</li></ul>
 </div>
 <div v-click="1" class="c">
-<div class="hd"><span class="i-ph-scroll-bold"></span>In the system prompt</div>
-<ul><li>"Only use emojis if the user explicitly requests it."</li><li>Risky commands to confirm first: <code>rm -rf</code>, force-push</li><li>How its memory works</li></ul>
+<div class="hd"><span class="i-ph-scroll-bold"></span>System prompt</div>
+<ul><li><b>No emojis</b> unless asked</li><li><b>Risky commands</b> to confirm, e.g. <code>rm -rf</code></li><li>How its <b>memory</b> works</li></ul>
 </div>
 <div v-click="2" class="c navy">
-<div class="hd"><span class="i-ph-eye-slash-bold"></span>Hidden from the UI</div>
-<ul><li>A side call to a small model, to name the session</li><li>The whole history, every turn</li><li>Cache markers to make repeats cheaper</li></ul>
+<div class="hd"><span class="i-ph-eye-slash-bold"></span>Never shown</div>
+<ul><li>A <b>side call</b> to name the session</li><li>The <b>whole history</b>, every turn</li><li><b>Cache markers</b> for cheaper repeats</li></ul>
 </div>
 </div>
 
 <style>
-.cmp3 .c { min-height: 19rem; padding: 1.1rem 1.2rem; background: var(--dm-card); border: 1px solid var(--dm-card-border); border-radius: 12px; }
-.cmp3 .hd { display: flex; align-items: center; gap: 0.55rem; font-size: 1.4rem; font-weight: 700; color: var(--dm-navy); margin-bottom: 0.8rem; }
-.cmp3 .hd [class^="i-ph"] { font-size: 1.8rem; color: var(--dm-purple); }
+.cmp3 .c { min-height: 15.5rem; padding: 1rem 1.2rem; background: var(--dm-card); border: 1px solid var(--dm-card-border); border-radius: 12px; }
+.cmp3 .hd { display: flex; align-items: center; gap: 0.55rem; white-space: nowrap; font-size: 1.35rem; font-weight: 700; color: var(--dm-navy); margin-bottom: 0.8rem; }
+.cmp3 .hd [class^="i-ph"] { flex: none; font-size: 1.7rem; color: var(--dm-purple); }
 .cmp3 ul { margin: 0 !important; padding-left: 1.1rem !important; }
 .cmp3 li { font-size: 1.25rem; line-height: 1.35; color: var(--dm-muted); margin: 0.85rem 0 !important; }
 .cmp3 .navy { background: var(--dm-navy); border-color: var(--dm-navy); }
 .cmp3 .navy .hd { color: #fff; }
 .cmp3 .navy .hd [class^="i-ph"] { color: var(--dm-lavender); }
 .cmp3 .navy li { color: #e5e6ff; }
+.cmp3 li b { color: var(--dm-navy); }
+.cmp3 .navy li b { color: #fff; }
 </style>
 
 <!--

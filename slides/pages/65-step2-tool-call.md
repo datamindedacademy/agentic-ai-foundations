@@ -73,7 +73,7 @@ TOOLS = [{
 .tc2 .lb { font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--dm-purple); margin-bottom: 0.3rem; }
 .tc2 .slidev-code { font-size: 1.05rem !important; line-height: 1.45 !important; padding: 0.7rem 1rem !important; }
 .tc2 .slidev-code .highlighted { font-weight: 700; background: #e5e6ff; border-radius: 3px; }
-.tc2 .slidev-code .dishonored { opacity: 0.65 !important; }
+.tc2 .slidev-code .dishonored { opacity: 1 !important; }
 .ts { display: flex; gap: 0.7rem; align-items: flex-start; padding: 0.5rem 0.9rem; background: var(--dm-card); border: 1px solid var(--dm-card-border); border-radius: 10px; font-size: 1rem; line-height: 1.35; color: var(--dm-muted); }
 .ts b { display: block; font-size: 1.1rem; color: var(--dm-navy); }
 .ts .n { flex: none; margin-top: 0.1rem; width: 1.4rem; height: 1.4rem; border-radius: 999px; background: var(--dm-purple); color: #fff; font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; justify-content: center; }

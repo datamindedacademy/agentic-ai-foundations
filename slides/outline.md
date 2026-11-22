@@ -934,7 +934,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 - **Title**: Who am I
 - **Narrative**:
   - `[added]` Short intro, one minute. Who I am, what to ask me about, and the AI tools I actually use every day: Fireflies for meeting notes, Claude on desktop, web and voice, and Claude Code for code, slides and this very lab. Ask me about our internal brain: how we bring Dataminded's data and knowledge together so agents can use it.
-- **Visual**: `[added]` Left: round photo (public/img/jonny.png). Right: "Jonny Daenen", "Knowledge Lead and Partner at Dataminded · since 2021"; label "Ask me about" with chips Data platforms, Data products, Data & AI strategy and a navy chip "Our internal brain: data and knowledge"; label "AI I use every day" with chips (Phosphor icon + name): Fireflies, Claude desktop, Claude web, Claude voice, Claude Code; label "Fun fact" in the same purple label style, then "I once performed on the same stage as Eddy Wally". No logos.
+- **Visual**: `[added]` Left: round photo (public/img/jonny.png). Right: "Jonny Daenen", "Knowledge Lead and Partner at Dataminded · since 2021"; label "Ask me about" with chips Data platforms, Data products, Data & AI strategy and a navy chip "Our internal brain: data and knowledge"; label "AI I use every day" with chips (Phosphor icon + name): Fireflies, Claude desktop and web, Claude voice, Claude Code; label "Fun fact" in the same purple label style, then "I once performed on the same stage as Eddy Wally". No logos.
 
 ---
 
@@ -1023,7 +1023,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 - **Title**: What Claude Code adds to your "hi"
 - **Narrative**:
   - `[added]` Three places where extra context comes from. Inside your message: system-reminder blocks with the skills, your VS Code selection, the date and your CLAUDE.md memory; to the model all of it is "the user". Click 1, the system prompt: the emoji rule, a list of risky actions to confirm first, a section on memory. Click 2, never in the UI: a side call to Haiku for the session title, the whole history every turn, cache markers. Recheck against a fresh capture before presenting. (Merged from three slides after the 20 Nov review.)
-- **Visual**: `[added]` Three cards, one per click: In your message (skills, VS Code selection, date, memory files); In the system prompt (the emoji rule quote, risky commands rm -rf and force-push, how memory works); navy: Hidden from the UI (a side call to a small model to name the session, the whole history every turn, cache markers to make repeats cheaper).
+- **Visual**: `[added]` Three cards, one per click, key words in bold: In your message (every skill description, selected lines in VS Code, today's date, your memory files); System prompt (no emojis unless asked, risky commands to confirm e.g. `rm -rf`, how its memory works); navy: Never shown (a side call to name the session, the whole history every turn, cache markers for cheaper repeats).
 - **Linked content**: Source: proxy/captures/02_first_turn.json, messages[0].content
 - **TODO**: `[verify]` That CLAUDE.md memory arrives as a system-reminder in the current Claude Code version; the capture has no CLAUDE.md.
 
@@ -1078,7 +1078,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 - **Title**: Step 1: a simple chat loop
 - **Narrative**:
   - Live-code this from an empty file, about 10 lines. Load MODEL from .env (os.environ["MODEL_ID"] after load_dotenv()). Key insight: memory is just the list you resend. `[added]` Build it one click at a time, the flow on the left and the code on the right: a client and a system prompt, an empty history, read your input, call the model with the whole history, append the answer, print the text, and only then wrap it in `while True`. That's J5 v0, j5_00_vanilla.py. Why the for-loop at the end: qwen3.5-9b on OpenRouter answers with a thinking block before the text block, so r.content[0].text crashes. Show a thinking block in the call viewer: the model "thinks out loud" and it all goes back into the history.
-- **Visual**: `[added]` Pill "J5 v0 · agent/mini/j5_00_vanilla.py". Left: a vertical flow of seven numbered boxes: A client and a system prompt → Start an empty history → Read your input → Call the model with the history → Append the answer → Print the text → Loop back to "read". Right: the chat loop in large type (about 1rem), wrapped to short lines. One click per step: the flow box and its lines of code appear together, and the current step stays bright while the earlier steps fade (opacity 0.3); `while True:` appears last, above the already indented body. A last click clears the highlight. The comment on the print loop reads "skip the thinking block". Under the flow: "Memory is just the list you resend."
+- **Visual**: `[added]` Pill "J5 v0 · agent/mini/j5_00_vanilla.py". Left: a vertical flow of seven numbered boxes: Client and system prompt → Start an empty history → Read your input → Call the model → Append the answer → Print the text → Loop back to "read". Right: the chat loop in large type (about 1rem), wrapped to short lines. One click per step: the flow box and its lines of code appear together, and the current step stays bright while the earlier steps fade (opacity 0.3); `while True:` appears last, above the already indented body. A last click clears the highlight. The comment on the print loop reads "skip the thinking block". Under the flow: "Memory is just the list you resend."
 - **Linked content**: Same loop: agent/mini/j5_00_vanilla.py · with logging and tokens: agent/maxi/j5_00_vanilla.py
 
 ---
@@ -1169,7 +1169,18 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 70. Your turn
+## 70. The whole agent loop
+
+- **Section**: Build our own
+- **Title**: The whole agent, in 20 lines
+- **Narrative**:
+  - `[added]` Before the exercises: this is all of it, agent_loop plus the chat loop from J5 v2 (lines 72 to 92, long lines wrapped). Call the model with history and tools; keep the answer; no tool asked means done; run every tool through the y/n prompt; send the results back in one user turn and loop. Everything else in J5, and in Claude Code, is decoration around this.
+- **Visual**: `[added]` Left: the code with line numbers (1 to 20). Right: six notes keyed to line numbers: 3–4 call the model with the history and the tools; 5 keep its answer in the history; 9–10 no tool asked? done, back to you; 12–15 run every tool it asked for; 16 send the results back, loop again; navy 17–20 the chat loop around it.
+- **Linked content**: lab/agent/mini/j5_02_tools.py
+
+---
+
+## 71. Your turn
 
 - **Type**: Section divider
 - **Title**: Your turn
@@ -1180,7 +1191,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 71. C01
+## 72. C01
 
 - **Section**: Your turn
 - **Title**: C01 · Set up
@@ -1191,7 +1202,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 72. C02
+## 73. C02
 
 - **Section**: Your turn
 - **Title**: C02 · The model has no memory
@@ -1202,7 +1213,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 73. C03
+## 74. C03
 
 - **Section**: Your turn
 - **Title**: C03 · Add get_weather to J5 v2
@@ -1213,7 +1224,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 74. C04
+## 75. C04
 
 - **Section**: Your turn
 - **Title**: C04 · Break it
@@ -1224,7 +1235,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 75. C05
+## 76. C05
 
 - **Section**: Your turn
 - **Title**: C05 · Tool descriptions and a mini eval
@@ -1235,7 +1246,17 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 76. Takeaways
+## 77. Extras
+
+- **Type**: Section divider
+- **Title**: Extras
+- **Narrative**:
+  - `[added]` For whoever finishes early or continues at home. Every extra has a folder in lab/extras/ with steps, questions and a solution, and its own slide at the end of the deck; they are independent. The repo stays public; at home use your own OpenRouter key.
+- **Visual**: `[added]` Section divider on the gradient, same layout as Your turn: E01 Inspect Claude Code's request (Easy), E02 Your own tool for your own data (Medium), E03 Permission policy and a red team (Medium), E04 Context budget (Advanced), E05 Jev router (Advanced), E06 Build a bigger one (Take home), E07 Remember across restarts (Easy). Footer: folders in lab/extras/ · the repo stays up after today.
+
+---
+
+## 78. Takeaways
 
 - **Section**: Wrap-up
 - **Title**: Three answers
@@ -1249,7 +1270,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 77. Should you build your own?
+## 79. Should you build your own?
 
 - **Section**: Wrap-up
 - **Title**: Should you build your own?
@@ -1260,7 +1281,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 78. Claude Code's harness
+## 80. Claude Code's harness
 
 - **Section**: Wrap-up
 - **Title**: Claude Code: the same picture, fully loaded
@@ -1271,7 +1292,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 79. Which framework?
+## 81. Which framework?
 
 - **Section**: Build our own
 - **Title**: Which framework? First pick your level
@@ -1285,7 +1306,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 80. What's next this week
+## 82. What's next this week
 
 - **Section**: Wrap-up
 - **Title**: What's next this week
@@ -1296,7 +1317,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 81. Thank you
+## 83. Thank you
 
 - **Type**: End
 - **Title**: Thank you
@@ -1306,7 +1327,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 82. What an LLM does
+## 84. What an LLM does
 
 - **Section**: Build our own
 - **Title**: An LLM only guesses the next token
@@ -1316,7 +1337,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 83. An API around the LLM
+## 85. An API around the LLM
 
 - **Section**: Build our own
 - **Title**: An API wraps the LLM
@@ -1327,7 +1348,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 84. The agent loop
+## 86. The agent loop
 
 - **Section**: Build our own
 - **Title**: The flow we're going to build
@@ -1337,7 +1358,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 85. Extra: pick a model
+## 87. Extra: pick a model
 
 - **Section**: Extras
 - **Title**: One key, five models
@@ -1348,7 +1369,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 86. Extra: workshop keys
+## 88. Extra: workshop keys
 
 - **Section**: Extras
 - **Title**: Rules for the workshop keys
@@ -1360,7 +1381,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 87. Extra: inspect Claude Code
+## 89. Extra: inspect Claude Code
 
 - **Section**: Extras
 - **Title**: E01 · Inspect Claude Code's request
@@ -1371,7 +1392,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 88. Extra: own data
+## 90. Extra: own data
 
 - **Section**: Extras
 - **Title**: E02 · Your own tool for your own data
@@ -1382,7 +1403,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 89. Extra: permission policy
+## 91. Extra: permission policy
 
 - **Section**: Extras
 - **Title**: E03 · Permission policy and a red team
@@ -1393,7 +1414,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 90. Extra: context budget
+## 92. Extra: context budget
 
 - **Section**: Extras
 - **Title**: E04 · Context budget
@@ -1404,7 +1425,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 91. Extra: what Jev is
+## 93. Extra: what Jev is
 
 - **Section**: Extras
 - **Title**: A model that picks instead of writes
@@ -1416,7 +1437,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 92. Extra: Jev, how it works
+## 94. Extra: Jev, how it works
 
 - **Section**: Extras
 - **Title**: Jev: questions in, probabilities out
@@ -1426,7 +1447,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 93. Extra: Jev, one real call
+## 95. Extra: Jev, one real call
 
 - **Section**: Extras
 - **Title**: One real Jev call, as JSON
@@ -1436,7 +1457,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 94. Extra: Jev router
+## 96. Extra: Jev router
 
 - **Section**: Extras
 - **Title**: E05 · Jev router
@@ -1448,7 +1469,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 95. Extra: take home
+## 97. Extra: take home
 
 - **Section**: Extras
 - **Title**: E06 · Take home: build a bigger one
@@ -1459,7 +1480,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 96. Extra: save the history
+## 98. Extra: save the history
 
 - **Section**: Extras
 - **Title**: E07 · Remember across restarts
@@ -1467,14 +1488,3 @@ This is a first version. Every slide below was drafted by Claude from the origin
   - `[added]` Easy, about 20 minutes. Memory is a list, so making it survive a restart is saving that list to .j5/history.json after every turn and loading it at start. The catch: response.content holds SDK objects that json can't write; block.model_dump(exclude_none=True) turns them into dicts. Saving the history saves the conversation, not tokens: the first call after a restart resends everything. The file holds everything, thinking and tool output included, which is why .j5/ is git-ignored. Claude Code does the same with claude --resume.
 - **Visual**: `[added]` Lab slide format: difficulty label and folder; goal; numbered steps; "Done when"; "In the proxy". Easy, `lab/extras/E07-save-history`. Goal: "J5 remembers your name after a restart." Steps: 1 Tell J5 your name, restart it, ask again: it forgot. 2 Save `history` to `.j5/history.json` after every turn; why does `json.dumps` fail? 3 Load the file when J5 starts; add `/clear`. 4 Open the file: what is in there besides your messages? Done when: J5 knows your name after a restart. In the proxy: the first call after a restart resends the old turns.
 - **Linked content**: lab/extras/E07-save-history/
-
----
-
-## 97. The labs
-
-- **Section**: Reference
-- **Title**: Five exercises, plus extras
-- **Narrative**:
-  - `[added]` Reference slide at the end of the deck, for people continuing at home. The five exercises follow the talk; C03 is the main one; the extras go further. Everyone works at their own pace. Stuck? Every folder has a solution, and each J5 version is in agent/mini/ and agent/maxi/.
-- **Visual**: `[added]` Table of the five exercises: number and name, what you learn, level, time; C03 highlighted in navy: 1 Set up (your own call, visible in the proxy; Easy; 10 min), 2 No memory (memory is the list you resend; Easy; 10 min), 3 Add get_weather to J5 v2 (the tool loop; Main; 15 min), 4 Break it (how the loop fails; Medium; 15 min), 5 Tool descriptions and a mini eval (descriptions pick the tool; Medium; 15 min). Below: a row of extras chips: Inspect Claude Code (Easy), Own data (Medium), Permission policy (Medium), Context budget (Advanced), Jev router (Advanced), Take home. Then one line "Everything is in lab/ · github.com/datamindedacademy/agentic-ai-foundations" and a full-width code block with the two terminals.
-- **Linked content**: Repo: github.com/datamindedacademy/agentic-ai-foundations · J5 and the labs build on github.com/shareAI-lab/learn-claude-code (MIT)

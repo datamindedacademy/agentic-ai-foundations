@@ -1,6 +1,6 @@
 ---
 tag: Build our own
-outline: 79
+outline: 81
 source: '<a href="https://docs.claude.com/en/docs/agent-sdk/overview">Claude Agent SDK</a> · <a href="https://openai.github.io/openai-agents-python/">OpenAI Agents SDK</a> · <a href="https://langchain-ai.github.io/langgraph/">LangGraph</a>'
 review: new
 reviewNote: "Reworked: fewer words per level, one box per click"
@@ -28,14 +28,14 @@ reviewNote: "Reworked: fewer words per level, one box per click"
 <div class="axis"><span>more control</span><div class="line"></div><span>more out of the box</span></div>
 
 <style>
-.lv5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.7rem; margin-top: 1.6rem; }
-.lv5 .box { position: relative; display: flex; flex-direction: column; gap: 0.15rem; padding: 0.9rem 0.85rem; min-height: 15.5rem; background: var(--dm-card); border: 1px solid var(--dm-card-border); border-radius: 12px; }
+.lv5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.8rem; margin-top: 1.4rem; }
+.lv5 .box { position: relative; display: flex; flex-direction: column; gap: 0.3rem; padding: 1rem 0.9rem; min-height: 18.5rem; background: var(--dm-card); border: 1px solid var(--dm-card-border); border-radius: 12px; }
 .lv5 .n { width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--dm-purple); color: #fff; font-weight: 700; font-size: 1rem; display: flex; align-items: center; justify-content: center; margin-bottom: 0.3rem; }
 .lv5 .nm { font-size: 1.25rem; font-weight: 700; line-height: 1.2; color: var(--dm-navy); min-height: 3rem; }
-.lv5 .k { margin-top: 0.4rem; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--dm-purple); }
+.lv5 .k { margin-top: 0.8rem; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--dm-purple); }
 .lv5 .v { font-size: 1.1rem; line-height: 1.3; color: var(--dm-navy); }
-.lv5 .ex { margin-top: 0.4rem; font-size: 0.95rem; color: var(--dm-muted); }
-.lv5 .when { margin-top: auto; padding-top: 0.6rem; font-size: 1.05rem; font-weight: 700; line-height: 1.25; color: var(--dm-purple); }
+.lv5 .ex { margin-top: 0.8rem; font-size: 0.95rem; color: var(--dm-muted); }
+.lv5 .when { margin-top: auto; padding-top: 1rem; font-size: 1.05rem; font-weight: 700; line-height: 1.25; color: var(--dm-purple); }
 .lv5 .today { background: var(--dm-navy); border-color: var(--dm-navy); }
 .lv5 .today .nm, .lv5 .today .v { color: #fff; }
 .lv5 .today .k, .lv5 .today .when { color: var(--dm-lavender); }

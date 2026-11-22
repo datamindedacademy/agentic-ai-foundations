@@ -1,7 +1,7 @@
 ---
 tag: Your turn
 source: 'lab/C02-chat-loop/README.md'
-outline: 72
+outline: 73
 review: new
 reviewNote: "Reworked: clearer steps, the goal is how J5 remembers"
 ---

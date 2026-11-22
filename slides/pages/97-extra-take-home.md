@@ -1,7 +1,7 @@
 ---
 tag: Extras
 source: 'lab/extras/E06-take-home/ · <a href="https://github.com/shareAI-lab/learn-claude-code">github.com/shareAI-lab/learn-claude-code</a> (17 lessons)'
-outline: 95
+outline: 97
 review: keep
 ---
 
