@@ -2,7 +2,7 @@
 
 The harness module runs every model through [OpenRouter](https://openrouter.ai). OpenRouter speaks the same Messages API as Anthropic, so J5 (and Claude Code) work unchanged: only the base URL, the key and the model id differ.
 
-You get a **workshop key** from the trainer: capped at a small budget, limited to the models below, and switched off after the session. Organisers: see [openrouter-setup.md](openrouter-setup.md).
+You get a **workshop key** from the trainer: capped per day, limited to the models below, and switched off after the week.
 
 ## Configure
 
@@ -16,7 +16,9 @@ MODEL_ID=qwen/qwen3.5-9b
 
 Note the `/api` at the end: OpenRouter's Messages API lives under `https://openrouter.ai/api`, and the proxy forwards the path as is.
 
-In Codespaces you can skip editing `.env` for the key: add a [Codespaces secret](https://docs.github.com/en/codespaces/managing-your-codespaces/managing-your-account-specific-secrets-for-github-codespaces) named `ANTHROPIC_API_KEY` for this repository. Shell variables win over `.env`.
+In Codespaces you can skip editing `.env` for the key: when you create the codespace, GitHub asks for `LLM_API_KEY` (a [Codespaces secret](https://docs.github.com/en/codespaces/managing-your-codespaces/managing-your-account-specific-secrets-for-github-codespaces), declared in the devcontainer, with the same name as in the other modules of the week). Paste the key from your card there; every terminal copies it into `ANTHROPIC_API_KEY`, which wins over `.env`.
+
+Skipped it? Nothing breaks at startup, but J5's first call comes back with **401** in the proxy, because `.env` still holds the placeholder. Paste the key into `lab/.env` and run J5 again; no rebuild needed. Or add the secret later (GitHub → Settings → Codespaces) and rebuild the codespace.
 
 Then start the proxy, which points at `https://openrouter.ai` by default:
 

@@ -15,7 +15,7 @@ reviewNote: "Extra"
 <div class="rl"><span class="n">2</span><div><b>Workshop exercises only</b>No bulk scripts, no load tests.</div></div>
 <div class="rl"><span class="n">3</span><div><b>Play by the providers' rules</b>OpenRouter's terms and the model makers' policies apply.</div></div>
 <div class="rl"><span class="n">4</span><div><b>Someone else's servers</b>No company code, personal data or secrets.</div></div>
-<div class="rl"><span class="n">5</span><div><b>Small budget, off after the session</b>Lost card, leaked key, no credit? Tell us.</div></div>
+<div class="rl"><span class="n">5</span><div><b>About €10 a day, off after Friday</b>Lost card, leaked key, no credit? Tell us.</div></div>
 </div>
 </div>
 
@@ -26,7 +26,7 @@ reviewNote: "Extra"
 </style>
 
 <!--
-Hand out a card to everyone. The full rules: don't share, post or commit the key (no repos, Slack or screenshots); no bulk scripts or load tests, and don't try to get around the limits; OpenRouter's terms and the model makers' usage policies apply (nothing illegal, harmful or abusive, no jailbreaks); no company code, personal data or secrets in your prompts. Rule 4 is the real lesson: a remote model means your prompt leaves your laptop. If a key leaks (e.g. pushed to GitHub): uv run tools/openrouter_keys.py list to find it, then disable it in the OpenRouter dashboard; out of credit: hand out a spare card. Guardrails already block other models and cap every key at a small budget.
+Hand out a card to everyone. The full rules: don't share, post or commit the key (no repos, Slack or screenshots); no bulk scripts or load tests, and don't try to get around the limits; OpenRouter's terms and the model makers' usage policies apply (nothing illegal, harmful or abusive, no jailbreaks); no company code, personal data or secrets in your prompts. Rule 4 is the real lesson: a remote model means your prompt leaves your laptop. If a key leaks (e.g. pushed to GitHub): uv run openrouter_keys.py list in the private academy-openrouter-keys repo to find it, then disable it in the OpenRouter dashboard; out of credit: hand out a spare card. Guardrails already block other models and cap every key at about €10 a day.
 
-TODO: Image missing: the workshop key card. Make an Academy version of the card and replace the placeholder. Confirm the budget per key for the Academy (the meetup used $1).
+TODO: Image missing: the workshop key card. Make an Academy version of the card and replace the placeholder. Budget per key: about €10 a day, €50 over the week (academy-openrouter-keys repo).
 -->

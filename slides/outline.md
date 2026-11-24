@@ -1089,7 +1089,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 - **Title**: Run it through the proxy
 - **Narrative**:
   - `[added]` Same proxy as the story, now in front of OpenRouter. .env already points ANTHROPIC_BASE_URL at http://127.0.0.1:8080/api, so J5 talks to the proxy without knowing it. Type "hi", then open the viewer: one POST per turn, the messages list grows by two each turn, and usage shows the input tokens. Compare with what Claude Code sent.
-- **Visual**: `[added]` Top: the small flow Terminal → J5 → Proxy :8080 (viewer :8082) → OpenRouter (qwen/qwen3.5-9b). Middle: a navy code block with the two commands: `proxy/start.sh` (terminal 1) and `uv run --project agent python agent/mini/j5_00_vanilla.py` (terminal 2). Bottom: three cards "In the viewer", each with a short explanation: One POST per turn (every message you type is one call to the model); `messages` grows by two (your question and the answer are added each turn); `usage.input_tokens` climbs (the whole history goes along again, and you pay for it again).
+- **Visual**: `[added]` Top: the same harness drawing as slides 26 and 54 (HarnessSchema), harness labelled J5, no tools yet (chat only), the model qwen/qwen3.5-9b · OpenRouter, and the Proxy :8080 pill on the wire between harness and model. Middle: a navy code block with the two commands: `proxy/start.sh` (terminal 1) and `uv run --project agent python agent/mini/j5_00_vanilla.py` (terminal 2). Bottom: three cards "In the viewer", each with a short explanation: One POST per turn (every message you type is one call to the model); `messages` grows by two (your question and the answer are added each turn); `usage.input_tokens` climbs (the whole history goes along again, and you pay for it again).
 - **Linked content**: docs/talk-runbook.md · .env: ANTHROPIC_BASE_URL=http://127.0.0.1:8080/api
 
 ---
@@ -1292,17 +1292,14 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 81. Which framework?
+## 81. Harnesses differ in how much of the stack they provide
 
 - **Section**: Build our own
-- **Title**: Which framework? First pick your level
+- **Title**: Harnesses differ in how much of the stack they provide
 - **Narrative**:
-  - `[added]` The first question is always which framework to use. There are five levels, and each one hides more of the harness. At the bottom is the plain HTTP API: JSON in, JSON out. One step up are the model SDKs from Anthropic and OpenAI: a typed client for that same API, nothing more. Then the vendor agent SDKs, the Claude Agent SDK and the OpenAI Agents SDK, where the loop, the tool calls and the context handling are built in. Then the agent frameworks that work with any model: LangGraph, Pydantic AI, CrewAI, Microsoft Agent Framework, Google's ADK. At the top, finished agent products such as Claude Code and Codex, where you only configure prompts, skills and MCP servers.
-  - `[added]` Today we stay at level 2: J5 uses the Anthropic Python SDK and writes the loop itself. The proxy shows level 1, the raw HTTP that every level above ends up sending. Once you've seen those two, every level above is easier to judge, because you know what it does for you and what it hides.
-  - `[added]` Hosted agent platforms (Claude Managed Agents, OpenAI AgentKit, AWS Bedrock AgentCore) run a level 3 or 4 agent on someone else's servers. OpenRouter is not a level: it's a gateway that serves many models behind one API.
-- **Visual**: `[added]` Five boxes side by side, one per click, from more control (left) to more out of the box (right). Per box: number, level, "You write", one example, and "pick it when" in purple at the bottom: 1 HTTP API (everything, in JSON; Messages API; see the wire; badge "the proxy"), 2 Model SDK (the loop, tools, context; anthropic, openai; full control; navy, badge "today: J5"), 3 Agent framework (agents and tools; Agno, LangGraph, Pydantic AI; any model, some structure; badge "later: Agno", used in the agent evaluation module), 4 Vendor agent SDK (instructions; Claude Agent SDK; Claude Code in your app), 5 Agent product (config and skills; Claude Code, Cursor; just get work done). An axis below: more control ↔ more out of the box.
-- **Linked content**: [Claude Agent SDK](https://docs.claude.com/en/docs/agent-sdk/overview), [OpenAI Agents SDK](https://openai.github.io/openai-agents-python/), [LangGraph](https://langchain-ai.github.io/langgraph/)
-- **TODO**: `[verify]` Check the product names and the examples per level before presenting; the framework landscape moves fast.
+  - `[added]` Back to Stefan's harness map (slide 35), the same slide imported again so his edits come through. Now that you built J5, place it: J5 sits on the Anthropic API SDK row, where you write the loop, the memory and the tools yourself. Agno, one row lower, is the framework we use later this week (agent evaluation). Claude Code, which we eavesdropped on, is in the ready-made group.
+- **Visual**: `[added]` Stefan's slide 35, imported from `pages/35-harnesses-differ-in-how-much.md` (no copy), with the section tag "Build our own" instead of the timeline.
+- **Linked content**: The harness map (slide 35)
 
 ---
 
@@ -1312,7 +1309,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 - **Title**: What's next this week
 - **Narrative**:
   - `[added]` Where today comes back during the week: context engineering (what goes into those 65,741 characters), talk to your data (a tool over your own data, like E02), agent evaluation (C05's mini eval, done properly), agents in production (the proxy view at scale: tracing, cost, guardrails), agentic SDLC (coding agents like Claude Code in a real team), and the capstone (build your own agent for real, starting from a framework). The slots follow Stefan's week slide, which is still marked to be checked.
-- **Visual**: `[added]` Six rows: day in purple capitals, module in bold, and one line linking it to today. Mon pm · Tue am: Context engineering, RAG, MCP and skills; Tue pm: Talk to your data; Wed am: Agent evaluation; Wed pm: Agents in production; Thu am: Agentic SDLC; Thu pm · Fri am (navy row): Capstone.
+- **Visual**: `[added]` Five white day cards (Mon–Fri) with a slight, alternating rotation, in the style of the bootcamp visual. Each card: day name, then a Morning and an Afternoon slot with the module in bold and a short handwritten purple line. Mon is navy (today); the capstone slots (Thu pm, Fri am) are purple. Mon: Agentic AI foundations (you built J5) / Context engineering and RAG (what goes in). Tue: Context engineering: MCP and skills (more tools) / Talk to your data (your own data). Wed: Agent evaluation (prove it works) / Agents in production (run it for real). Thu: Agentic SDLC (your team) / Capstone (build it). Fri: Capstone (ship it) / Outlook and hot topics (what comes next).
 - **Linked content**: The week (slide 2)
 
 ---
@@ -1374,8 +1371,8 @@ This is a first version. Every slide below was drafted by Claude from the origin
 - **Section**: Extras
 - **Title**: Rules for the workshop keys
 - **Narrative**:
-  - `[added]` Hand out a card to everyone. Rule 4 is the real lesson: a remote model means your prompt leaves your laptop. If a key leaks (e.g. pushed to GitHub): uv run tools/openrouter_keys.py list to find it, then disable it in the OpenRouter dashboard; out of credit: hand out a spare card. Guardrails already block other models and cap every key at a small budget.
-- **Visual**: Left: the key card picture, tilted. Right: five numbered rules, one short line each: 1 One card, one person (don't share, post or commit the key). 2 Workshop exercises only (no bulk scripts, no load tests). 3 Play by the providers' rules (OpenRouter's terms and the model makers' policies apply). 4 Someone else's servers (no company code, personal data or secrets). 5 `[added]` Small budget, off after the session (lost card, leaked key, no credit? Tell us). The full wording of each rule goes in the notes.
+  - `[added]` Hand out a card to everyone. Rule 4 is the real lesson: a remote model means your prompt leaves your laptop. If a key leaks (e.g. pushed to GitHub): uv run openrouter_keys.py list in the private academy-openrouter-keys repo to find it, then disable it in the OpenRouter dashboard; out of credit: hand out a spare card. Guardrails already block other models and cap every key at about €10 a day.
+- **Visual**: Left: the key card picture, tilted. Right: five numbered rules, one short line each: 1 One card, one person (don't share, post or commit the key). 2 Workshop exercises only (no bulk scripts, no load tests). 3 Play by the providers' rules (OpenRouter's terms and the model makers' policies apply). 4 Someone else's servers (no company code, personal data or secrets). 5 `[added]` About €10 a day, off after Friday (lost card, leaked key, no credit? Tell us). The full wording of each rule goes in the notes.
 - **Linked content**: `[added]` Keys work only with the workshop models (docs/openrouter.md) · switched off after the session · the card shown is an example
 - **TODO**: Image missing: the workshop key card (QR code, the three .env lines, an example key, Dataminded logo). Make an Academy version of the card and replace the placeholder. Confirm the budget per key for the Academy (the meetup used $1).
 

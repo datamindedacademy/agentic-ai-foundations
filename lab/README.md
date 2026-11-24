@@ -13,7 +13,7 @@ flowchart LR
 |---|---|
 | [`agent/`](agent/) | **J5**, a minimal coding agent in three steps: chat only → bash tool → file tools. [`mini/`](agent/mini/) is just the loop; [`maxi/`](agent/maxi/) adds logging and token tracking. Own environment (`agent/pyproject.toml`) |
 | [`proxy/`](proxy/) | mitmproxy in reverse mode, a live call viewer (`viewer.py`) and `sse_clean.py`, plus scrubbed sample captures of Claude Code. Own environment (`proxy/pyproject.toml`) |
-| [`docs/`](docs/) | [The model (OpenRouter)](docs/openrouter.md), [Claude Code through the proxy](docs/claude-code.md), [workshop keys for organisers](docs/openrouter-setup.md), [talk runbook](docs/talk-runbook.md) |
+| [`docs/`](docs/) | [The model (OpenRouter)](docs/openrouter.md), [Claude Code through the proxy](docs/claude-code.md), [talk runbook](docs/talk-runbook.md) |
 | [`../slides/`](../slides/) | The slides: the harness part follows the foundations part in one deck |
 | [`tools/`](tools/) | Organiser script to hand out and revoke OpenRouter workshop keys |
 
