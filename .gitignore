@@ -16,9 +16,3 @@ flows/
 !slides/ai-foundations.pdf
 .DS_Store
 !slides/ai-foundations-review.pdf
-
-# Private meeting transcripts: never commit
-slides/transcript.txt
-slides/sofia-jonny-video.txt
-slides/Speaker 1:*
-*transcript*.txt
