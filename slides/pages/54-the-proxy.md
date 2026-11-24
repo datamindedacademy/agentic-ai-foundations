@@ -2,22 +2,19 @@
 tag: The story
 source: 'Reverse mode: no certificates · proxy/README.md · docs/talk-runbook.md'
 outline: 54
-review: keep
-reviewNote: "Live demo"
+review: edit
+reviewNote: "Jesus: same anchor drawing, the proxy sits on the wire to the model"
 ---
 
 # So I put a proxy in the middle
 
 <div class="demo-badge"><span class="i-ph-presentation-chart-bold"></span>Demo</div>
 
-<div class="flow mt-4">
-<div class="sn navy"><span class="i-ph-terminal-window-bold"></span><b>Terminal</b><span class="sub">you type</span></div>
-<div v-click="1" class="step"><div class="arr">→</div><div class="sn"><span class="i-ph-robot-bold"></span><b>Harness</b><span class="sub">Claude Code, runs the tools</span></div></div>
-<div v-click="2" class="step"><div class="arr">→</div><div class="sn navy"><span class="i-ph-eye-bold"></span><b>Proxy :8080</b><span class="sub">live call viewer :8082</span></div></div>
-<div v-click="3" class="step"><div class="arr">→</div><div class="sn"><span class="i-ph-cloud-bold"></span><b>Model</b><span class="sub">Anthropic API</span></div></div>
+<div class="mt-0">
+<HarnessSchema :hl="['harness']" harness-label="Claude Code" entry='Terminal: "hi"' :agent-frame="false" orchestration="Its loop" memory="Its memory" tools="Its tools" llm="Claude · Anthropic API" proxy="Proxy :8080" />
 </div>
 
-<div v-click="4" class="mt-8 cmd">
+<div v-click="1" class="mt-1 cmd">
 
 ```bash
 UPSTREAM=https://api.anthropic.com proxy/start.sh   # terminal 1: proxy
@@ -27,11 +24,11 @@ ANTHROPIC_BASE_URL=http://127.0.0.1:8080 claude     # terminal 2: Claude Code
 </div>
 
 <style>
-.cmd .slidev-code { font-size: 1rem !important; line-height: 1.55 !important; }
+.cmd .slidev-code { font-size: 0.9rem !important; line-height: 1.45 !important; padding: 0.5rem 1rem !important; }
 </style>
 
 <!--
-To see why, I pointed Claude Code back at Anthropic, with a proxy in between that records every call. Build the picture one box per click: you type in a terminal, the harness turns it into an HTTP call, the proxy shows every call, the model answers. Reverse mode means the agent thinks the proxy IS the API, so no certificate install on anyone's laptop. Open the call viewer on http://127.0.0.1:8082 (keep "follow newest" ticked) and type "hi!": the call appears while the model is still thinking.
+To see why, I pointed Claude Code back at Anthropic, with a proxy in between that records every call. Same picture as before, the model is Claude again. The proxy sits on the wire between the harness and the model, the one place where the whole context passes by. Click 1: the two commands. Reverse mode means the agent thinks the proxy IS the API, so no certificate install on anyone's laptop. Open the call viewer on http://127.0.0.1:8082 (keep "follow newest" ticked) and type "hi!": the call appears while the model is still thinking.
 
 For the Claude Code demo, start the proxy with UPSTREAM=https://api.anthropic.com (see docs/talk-runbook.md). Don't open request headers in mitmweb (:8081): it shows your login token. In the labs the same proxy sits in front of OpenRouter.
 

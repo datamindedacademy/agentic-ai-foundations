@@ -6,7 +6,7 @@ review: new
 reviewNote: "New: where we end up, J5 v2 running (click the terminal to replay)"
 ---
 
-# Where we end up: <span class="dm-accent">J5</span>
+# Where we end up: <span class="dm-accent">J5</span>, our own agent
 
 <div class="grid" style="grid-template-columns: minmax(0, 1fr) 14rem; gap: 1.2rem; align-items: center; margin-top: 0.4rem">
 <J5Demo />

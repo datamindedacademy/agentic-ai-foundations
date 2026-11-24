@@ -1,9 +1,9 @@
 ---
 tag: Build our own
 outline: 81
-source: '<a href="https://docs.claude.com/en/docs/agent-sdk/overview">Claude Agent SDK</a> · <a href="https://openai.github.io/openai-agents-python/">OpenAI Agents SDK</a> · <a href="https://langchain-ai.github.io/langgraph/">LangGraph</a>'
+source: '<a href="https://docs.agno.com">Agno</a> · <a href="https://docs.claude.com/en/docs/agent-sdk/overview">Claude Agent SDK</a> · <a href="https://openai.github.io/openai-agents-python/">OpenAI Agents SDK</a> · <a href="https://langchain-ai.github.io/langgraph/">LangGraph</a>'
 review: new
-reviewNote: "Reworked: fewer words per level, one box per click"
+reviewNote: "Jesus: Agno added, used later in the week"
 ---
 
 # Which framework? First pick your level
@@ -12,7 +12,7 @@ reviewNote: "Reworked: fewer words per level, one box per click"
 <div v-for="(l, i) in [
   { n: 1, name: 'HTTP API', write: 'Everything, in JSON', ex: 'Messages API', when: 'See the wire', badge: 'the proxy' },
   { n: 2, name: 'Model SDK', write: 'The loop, tools, context', ex: 'anthropic, openai', when: 'Full control', badge: 'today: J5', today: true },
-  { n: 3, name: 'Agent framework', write: 'Agents and tools', ex: 'LangGraph, Pydantic AI', when: 'Any model, some structure' },
+  { n: 3, name: 'Agent framework', write: 'Agents and tools', ex: 'Agno, LangGraph, Pydantic AI', when: 'Any model, some structure', badge: 'later: Agno' },
   { n: 4, name: 'Vendor agent SDK', write: 'Instructions', ex: 'Claude Agent SDK', when: 'Claude Code in your app' },
   { n: 5, name: 'Agent product', write: 'Config and skills', ex: 'Claude Code, Cursor', when: 'Just get work done' },
 ]" :key="l.n" v-click="i + 1" class="box" :class="{ today: l.today }">
@@ -50,7 +50,7 @@ reviewNote: "Reworked: fewer words per level, one box per click"
 <!--
 One box per level, one click each, from the most control (left) to the most out of the box (right). Per box: what you still write yourself, an example, and when you'd pick it.
 
-The first question is always which framework to use. There are five levels, and each one hides more of the harness. At the bottom is the plain HTTP API: JSON in, JSON out. One step up are the model SDKs from Anthropic and OpenAI: a typed client for that same API, nothing more. Then the agent frameworks that work with any model: LangGraph, Pydantic AI, CrewAI, Microsoft Agent Framework, Google's ADK. They give you the loop, but you still define the agents, the tools and the flow. Then the vendor agent SDKs, the Claude Agent SDK and the OpenAI Agents SDK: the vendor's own agent as a library, with the loop, built-in tools and context handling (for the Claude Agent SDK: the harness of Claude Code). You add instructions and extra tools. At the top, finished agent products such as Claude Code and Codex, where you only configure prompts, skills and MCP servers.
+The first question is always which framework to use. There are five levels, and each one hides more of the harness. At the bottom is the plain HTTP API: JSON in, JSON out. One step up are the model SDKs from Anthropic and OpenAI: a typed client for that same API, nothing more. Then the agent frameworks that work with any model: Agno (the one we use later this week, in the agent evaluation module), LangGraph, Pydantic AI, CrewAI, Microsoft Agent Framework, Google's ADK. They give you the loop, but you still define the agents, the tools and the flow. Then the vendor agent SDKs, the Claude Agent SDK and the OpenAI Agents SDK: the vendor's own agent as a library, with the loop, built-in tools and context handling (for the Claude Agent SDK: the harness of Claude Code). You add instructions and extra tools. At the top, finished agent products such as Claude Code and Codex, where you only configure prompts, skills and MCP servers.
 
 Today we stay at level 2: J5 uses the Anthropic Python SDK and writes the loop itself. The proxy shows level 1, the raw HTTP that every level above ends up sending. Once you've seen those two, every level above is easier to judge, because you know what it does for you and what it hides.
 

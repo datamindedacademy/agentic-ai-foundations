@@ -2,15 +2,15 @@
 tag: The story
 source: '<a href="https://lmstudio.ai">lmstudio.ai</a> · screenshots: LM Studio 0.4, November 2026'
 outline: 51
-review: new
-reviewNote: "Reworked: one slide, three steps, real screenshots"
+review: edit
+reviewNote: "Jesus: the why up front: a small, fast model on my laptop"
 ---
 
 # Once upon a time, on a train…
 
 <div class="grid st" style="grid-template-columns: 15rem minmax(0, 1fr); gap: 1.4rem; align-items: center">
 <div class="flex flex-col gap-3">
-<div class="s" :class="{ on: $clicks === 0 }"><span class="i-ph-train-bold"></span><div><b>Diest → Aarschot</b>No reception. A model on my laptop?</div></div>
+<div class="s" :class="{ on: $clicks === 0 }"><span class="i-ph-train-bold"></span><div><b>Diest → Aarschot</b>No reception. I want a small, fast model on my laptop</div></div>
 <div class="s" :class="{ on: $clicks === 1 }"><span class="i-ph-chat-circle-dots-bold"></span><div><b>LM Studio + Qwen</b>A 9B model, 6 GB, chatting offline</div></div>
 <div class="s" :class="{ on: $clicks >= 2 }"><span class="i-ph-plugs-connected-bold"></span><div><b>It has a server</b>Speaking the Anthropic API</div></div>
 </div>

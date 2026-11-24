@@ -2,43 +2,44 @@
 tag: What's in a "hi"
 source: 'proxy/captures/01_session_title.json · 02_first_turn.json · 03_tool_call.json (Claude Code 2.1, April 2026)'
 outline: 56
-review: new
-reviewNote: "Reworked: shorter lines, key words in bold"
+review: edit
+reviewNote: "Jesus: the extras mapped onto the drawing, one part per click"
+clicks: 5
 ---
 
 # What Claude Code adds to your "hi"
 
-<div class="grid grid-cols-3 gap-5 mt-6 cmp3">
-<div class="c">
-<div class="hd"><span class="i-ph-chat-text-bold"></span>In your message</div>
-<ul><li>Every <b>skill</b> description</li><li><b>Selected lines</b> in VS Code</li><li>Today's <b>date</b></li><li>Your <b>memory</b> files</li></ul>
+<div class="grid cca mt-4" style="grid-template-columns: auto 18rem; gap: 1.4rem; align-items: center">
+<HarnessSchema :hl="[['', 'entry', 'tools', 'orchestration', 'memory', 'llm'][$clicks]]" harness-label="Claude Code" entry="Terminal or IDE" orchestration="Its loop" memory="Its memory" tools="Its tools" llm="Claude" />
+<div class="flex flex-col gap-2">
+<div v-show="$clicks === 0" class="pt hint"><span class="i-ph-cursor-click-bold"></span><div>Click through the picture: what Claude Code puts in each part</div></div>
+<div v-for="(it, i) in [
+  { part: 'Entrypoint', icon: 'i-ph-chat-circle-text-bold', html: 'Your message gets extras: every <b>skill</b>, your <b>selection</b>, the <b>date</b>' },
+  { part: 'Tools', icon: 'i-ph-wrench-bold', html: '<b>9 tools</b> with long descriptions: <b>half</b> the call' },
+  { part: 'Orchestration', icon: 'i-ph-flow-arrow-bold', html: 'A <b>27k-character</b> system prompt, and a <b>side call</b> to name the session' },
+  { part: 'Memory', icon: 'i-ph-database-bold', html: 'The <b>whole history</b> every turn, plus <b>CLAUDE.md</b>' },
+  { part: 'LLM', icon: 'i-ph-brain-bold', html: 'Reads <b>~16k tokens</b> before your &quot;hi&quot;' },
+]" :key="i" v-show="$clicks === i + 1" class="pt on">
+<span :class="it.icon"></span><div><b class="hd">{{ it.part }}</b><span v-html="it.html"></span></div>
 </div>
-<div v-click="1" class="c">
-<div class="hd"><span class="i-ph-scroll-bold"></span>System prompt</div>
-<ul><li><b>No emojis</b> unless asked</li><li><b>Risky commands</b> to confirm, e.g. <code>rm -rf</code></li><li>How its <b>memory</b> works</li></ul>
-</div>
-<div v-click="2" class="c navy">
-<div class="hd"><span class="i-ph-eye-slash-bold"></span>Never shown</div>
-<ul><li>A <b>side call</b> to name the session</li><li>The <b>whole history</b>, every turn</li><li><b>Cache markers</b> for cheaper repeats</li></ul>
 </div>
 </div>
 
 <style>
-.cmp3 .c { min-height: 15.5rem; padding: 1rem 1.2rem; background: var(--dm-card); border: 1px solid var(--dm-card-border); border-radius: 12px; }
-.cmp3 .hd { display: flex; align-items: center; gap: 0.55rem; white-space: nowrap; font-size: 1.35rem; font-weight: 700; color: var(--dm-navy); margin-bottom: 0.8rem; }
-.cmp3 .hd [class^="i-ph"] { flex: none; font-size: 1.7rem; color: var(--dm-purple); }
-.cmp3 ul { margin: 0 !important; padding-left: 1.1rem !important; }
-.cmp3 li { font-size: 1.25rem; line-height: 1.35; color: var(--dm-muted); margin: 0.85rem 0 !important; }
-.cmp3 .navy { background: var(--dm-navy); border-color: var(--dm-navy); }
-.cmp3 .navy .hd { color: #fff; }
-.cmp3 .navy .hd [class^="i-ph"] { color: var(--dm-lavender); }
-.cmp3 .navy li { color: #e5e6ff; }
-.cmp3 li b { color: var(--dm-navy); }
-.cmp3 .navy li b { color: #fff; }
+.cca .pt { display: flex; gap: 0.7rem; align-items: flex-start; padding: 0.9rem 1rem; background: var(--dm-card); border: 1px solid var(--dm-card-border); border-radius: 12px; font-size: 1.3rem; line-height: 1.4; color: var(--dm-muted); }
+.cca .pt .hd { display: block; margin-bottom: 0.3rem; font-size: 1.4rem; color: var(--dm-navy); }
+.cca .pt :deep(b), .cca .pt b { color: var(--dm-navy); }
+.cca .pt [class^="i-ph"] { flex: none; font-size: 1.8rem; color: var(--dm-purple); margin-top: 0.1rem; }
+.cca .pt.on { border: 2px solid #fc6b51; background: #fff1ed; }
 </style>
 
 <!--
-Three places where extra context comes from. Inside your own message: before your "hi!", Claude Code adds system-reminder blocks with the skills, the line you had selected in VS Code, the date, and your CLAUDE.md memory. To the model, all of that is "the user". Click 1, the system prompt, 27,000 characters: read a line or two out loud. The emoji rule explains why Claude Code never uses emojis; there's a list of risky actions to confirm first (rm -rf, force-push, git reset --hard) and a whole section on its file-based memory. Click 2, what you never see: before your answer it asks Haiku for a 3–7 word session title (01_session_title.json), it resends the whole history every turn (03_tool_call.json), and it marks the stable prefix with cache_control so those 16k tokens aren't paid in full every time.
+Same picture again, now filled with what Claude Code adds. One click per part: the part lights up in the drawing and its card shows on the right.
+Click 1, entrypoint: before your "hi!", Claude Code adds system-reminder blocks with the skills, the line you had selected in VS Code and the date. To the model, all of that is "the user".
+Click 2, tools: 9 tool definitions with long descriptions, about half of the 65k characters.
+Click 3, orchestration: the system prompt, 27,000 characters: read a line or two out loud. The emoji rule explains why Claude Code never uses emojis; there's a list of risky actions to confirm first (rm -rf, force-push, git reset --hard). And a call you never see: before your answer it asks Haiku for a 3–7 word session title (01_session_title.json).
+Click 4, memory: it resends the whole history every turn (03_tool_call.json), plus your CLAUDE.md, and marks the stable prefix with cache_control so those 16k tokens aren't paid in full every time.
+Click 5, the LLM: it reads all of that, about 16k tokens, before it writes a word about your "hi". On a 9B laptop model that was the 3 minutes.
 
 VERIFY: The capture is from Claude Code 2.1 (April 2026). Recheck against a fresh capture before presenting, and check that CLAUDE.md memory still arrives as a system-reminder.
 -->
