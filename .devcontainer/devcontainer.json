@@ -4,6 +4,13 @@
   "features": {
     "ghcr.io/va-h/devcontainers-features/uv:1": {}
   },
+  // Codespaces asks for this when the codespace is created and sets it as an
+  // environment variable in every shell.
+  "secrets": {
+    "OPENROUTER_API_KEY": {
+      "description": "OpenRouter API key from the card your trainer handed out."
+    }
+  },
   "postCreateCommand": "uv sync",
   "customizations": {
     "vscode": {
