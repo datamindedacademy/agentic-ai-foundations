@@ -1,10 +1,15 @@
 # Agentic AI foundations
 
 [![Dataminded Academy](https://raw.githubusercontent.com/datamindedacademy/branding/main/assets/badge.svg)](https://github.com/datamindedacademy)
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/datamindedacademy/agentic-ai-foundations)
 
 AI Academy module: see through the hype, what agentic systems are and how they work.
 
 The slides live in `slides/` and use [Slidev](https://sli.dev) with the local Dataminded theme in `slides/theme/`.
+
+## Setup
+
+Open the repo in a GitHub Codespace. It needs an OpenRouter API key in `OPENROUTER_API_KEY`, which Codespaces asks for when you create the codespace. Your trainer hands out the key on a card at the start of the course. In a local dev container, run `export OPENROUTER_API_KEY=...` in the terminal instead.
 
 ## Files
 
