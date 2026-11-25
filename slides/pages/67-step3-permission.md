@@ -1,7 +1,7 @@
 ---
 tag: Build our own
 source: 'agent/mini/j5_01_bash.py · agent/maxi/j5_01_bash.py (the blocklist)'
-outline: 67
+outline: 68
 review: keep
 ---
 

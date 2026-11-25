@@ -1,12 +1,12 @@
 ---
 layout: section
-outline: 3
+outline: 4
 ---
 
 # Some examples
 
-Two agents we built in practice
+Three agents we built in practice
 
 <!--
-Before the theory, two real examples of agentic AI that we built, so you have something concrete to hang the concepts on.
+Before the theory, three real examples of agentic AI that we built, so you have something concrete to hang the concepts on.
 -->

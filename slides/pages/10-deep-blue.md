@@ -1,6 +1,6 @@
 ---
 tag: Timeline
-outline: 10
+outline: 11
 timeline: deepblue
 source: 'Images: Kasparov vs Deep Blue (<a href="https://www.britannica.com/topic/Deep-Blue">Britannica</a>)'
 ---

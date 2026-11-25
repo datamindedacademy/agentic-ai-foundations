@@ -1,7 +1,7 @@
 ---
 tag: Build our own
 source: 'agent/mini/j5_00_vanilla.py · proxy/captures/02_first_turn.json'
-outline: 63
+outline: 64
 review: keep
 reviewNote: "The second aha: 148 vs 65,741 characters"
 ---

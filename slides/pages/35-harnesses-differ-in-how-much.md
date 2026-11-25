@@ -1,11 +1,11 @@
 ---
 tag: From LLM to agent
-outline: 35
+outline: 36
 timeline: agents
 ---
 
 
-# Harnesses differ in how much of the stack they provide
+# Harnesses at different abstraction levels
 
 
 <div class="mx mt-1">

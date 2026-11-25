@@ -1,7 +1,8 @@
 ---
 tag: Timeline
-outline: 30
+outline: 31
 timeline: mcp
+concepts: ['MCP']
 ---
 
 # MCP lets a vendor build the interface once for every agent

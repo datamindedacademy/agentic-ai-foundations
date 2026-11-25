@@ -1,7 +1,8 @@
 ---
 tag: Timeline
-outline: 14
+outline: 15
 timeline: boom
+concepts: ['Reinforcement learning']
 ---
 
 # AlphaGo taught itself Go and beat the world champion
@@ -11,7 +12,7 @@ timeline: boom
 <div>
 <div class="rl">
 <div class="nd a1" style="left: 0; top: 1.8rem"><span class="i-ph-grid-four-bold"></span><span>Board state</span></div>
-<div class="nd ag" style="left: 7.4rem; top: 1.2rem"><svg viewBox="0 0 60 36" class="nn"><g style="stroke:#b9bad6;stroke-width:0.8"><line x1="8" y1="6" x2="30" y2="3"/><line x1="8" y1="6" x2="30" y2="13"/><line x1="8" y1="6" x2="30" y2="23"/><line x1="8" y1="6" x2="30" y2="33"/><line x1="8" y1="18" x2="30" y2="3"/><line x1="8" y1="18" x2="30" y2="13"/><line x1="8" y1="18" x2="30" y2="23"/><line x1="8" y1="18" x2="30" y2="33"/><line x1="8" y1="30" x2="30" y2="3"/><line x1="8" y1="30" x2="30" y2="13"/><line x1="8" y1="30" x2="30" y2="23"/><line x1="8" y1="30" x2="30" y2="33"/><line x1="30" y1="3" x2="52" y2="12"/><line x1="30" y1="3" x2="52" y2="26"/><line x1="30" y1="13" x2="52" y2="12"/><line x1="30" y1="13" x2="52" y2="26"/><line x1="30" y1="23" x2="52" y2="12"/><line x1="30" y1="23" x2="52" y2="26"/><line x1="30" y1="33" x2="52" y2="12"/><line x1="30" y1="33" x2="52" y2="26"/></g><g style="fill:#543EDC"><circle cx="8" cy="6" r="3.2"/><circle cx="8" cy="18" r="3.2"/><circle cx="8" cy="30" r="3.2"/><circle cx="30" cy="3" r="3.2"/><circle cx="30" cy="13" r="3.2"/><circle cx="30" cy="23" r="3.2"/><circle cx="30" cy="33" r="3.2"/><circle cx="52" cy="12" r="3.2"/><circle cx="52" cy="26" r="3.2"/></g></svg><span>Model</span><small>AlphaGo</small></div>
+<div class="nd ag" style="left: 7.4rem; top: 1.2rem"><span class="i-ph-brain-bold"></span><span>Model</span><small>AlphaGo</small></div>
 <div class="nd a1" style="left: 16.8rem; top: 1.8rem"><span class="i-ph-hand-pointing-bold"></span><span>Next move</span></div>
 <svg viewBox="0 0 24 14" class="rl-svg"><g style="fill:none;stroke:#080635;stroke-width:0.09"><line x1="5.7" y1="3.5" x2="7.3" y2="3.5"/><path d="M7.0 3.25 L7.35 3.5 L7.0 3.75"/><line x1="15.1" y1="3.5" x2="16.7" y2="3.5"/><path d="M16.4 3.25 L16.75 3.5 L16.4 3.75"/></g></svg>
 <div v-click="1" class="rl-loop">

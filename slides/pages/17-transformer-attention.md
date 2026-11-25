@@ -1,6 +1,6 @@
 ---
 tag: Timeline
-outline: 17
+outline: 18
 timeline: transformer
 source: '<a href="https://en.wikipedia.org/wiki/Attention_Is_All_You_Need">Attention Is All You Need</a> (Wikipedia)'
 ---
@@ -33,7 +33,7 @@ source: '<a href="https://en.wikipedia.org/wiki/Attention_Is_All_You_Need">Atten
 <div class="lc arr" style="grid-column:11;grid-row:2"><svg viewBox="0 0 20 24" style="width: 0.8rem; height: 1rem"><g style="fill:none;stroke:#080635;stroke-width:2"><line x1="10" y1="22" x2="10" y2="4"/><path d="M4 10 L10 3 L16 10"/></g></svg></div>
 <div class="lc arr" style="grid-column:11;grid-row:4"><svg viewBox="0 0 20 24" style="width: 0.8rem; height: 1rem"><g style="fill:none;stroke:#080635;stroke-width:2"><line x1="10" y1="22" x2="10" y2="4"/><path d="M4 10 L10 3 L16 10"/></g></svg></div>
 <div class="lc inp" style="grid-column:11;grid-row:5"><span>sofa</span></div>
-<div class="lc tblock" style="grid-column: 1 / 12; grid-row: 3"><span class="i-ph-brain-bold"></span></div>
+<div class="lc tblock" style="grid-column: 1 / 12; grid-row: 3"><span class="i-ph-brain-bold"></span><span class="mt">Transformer</span></div>
 <svg v-click="1" viewBox="0 0 43 4" class="arcs17" style="grid-column: 1 / 12; grid-row: 6"><path d="M40.5 0 Q25.3 5.56 10.1 0" style="fill:none;stroke:#543EDC;stroke-width:0.3;opacity:1.0;stroke-linecap:round"/><path d="M40.5 0 Q29.1 4.42 17.7 0" style="fill:none;stroke:#543EDC;stroke-width:0.12;opacity:0.5;stroke-linecap:round"/><path d="M40.5 0 Q21.5 6.70 2.5 0" style="fill:none;stroke:#543EDC;stroke-width:0.07;opacity:0.35;stroke-linecap:round"/><path d="M40.5 0 Q32.9 3.28 25.299999999999997 0" style="fill:none;stroke:#543EDC;stroke-width:0.07;opacity:0.35;stroke-linecap:round"/><path d="M40.5 0 Q36.7 2.14 32.9 0" style="fill:none;stroke:#543EDC;stroke-width:0.07;opacity:0.35;stroke-linecap:round"/></svg>
 <div v-click="1" class="lc blbl" style="grid-column: 1 / 12; grid-row: 7"><span class="dm-purple-t">Every word looks at every other word directly: "sofa" pays most attention to "cat"</span></div>
 </div>
@@ -45,19 +45,21 @@ source: '<a href="https://en.wikipedia.org/wiki/Attention_Is_All_You_Need">Atten
 
 
 <style>
-.prob { display: flex; gap: 0.6rem; align-items: center; padding: 0.5rem 0.8rem; background: var(--dm-card); border: 1px solid var(--dm-card-border); border-radius: 10px; font-size: 0.7rem; color: var(--dm-navy); }
+.prob { display: flex; gap: 0.6rem; align-items: center; padding: 0.5rem 0.8rem; background: var(--dm-card); border: 1px solid var(--dm-card-border); border-radius: 10px; font-size: 0.85rem; line-height: 1.35; color: var(--dm-navy); }
 .prob .n { flex: none; display: inline-flex; width: 1.4rem; height: 1.4rem; align-items: center; justify-content: center; border-radius: 999px; background: var(--dm-purple); color: #fff; font-size: 0.8rem; }
 .lc.tblock { height: 2.8rem; border: 2px solid var(--dm-purple); border-radius: 12px; background: #f4f3ff; }
 .lc.tblock [class^="i-ph"] { font-size: 1.7rem; color: var(--dm-purple); }
+.lc.tblock { gap: 0.5rem; }
+.lc.tblock .mt { line-height: 1; position: relative; top: -0.45rem; font-size: 1rem; font-weight: 700; color: var(--dm-purple); }
 .arcs17 { width: 43rem; height: 4rem; margin-top: 0.1rem; overflow: visible; }
-.dm-purple-t { color: var(--dm-purple); font-weight: 700; font-size: 0.75rem; }
+.dm-purple-t { color: var(--dm-purple); font-weight: 700; font-size: 0.9rem; }
 </style>
 
 <style>
 .lstm-row { display: grid; grid-template-columns: 5rem 2.6rem 5rem 2.6rem 5rem 2.6rem 5rem 2.6rem 5rem 2.6rem 5rem; justify-content: center; margin-top: 1.6rem; }
 .lc { display: flex; align-items: center; justify-content: center; }
 .lc.arr { height: 1.1rem; }
-.lc.inp span, .lc.out span { padding: 0.2rem 0; width: 3.4rem; text-align: center; border-radius: 8px; font-size: 0.72rem; font-weight: 600; }
+.lc.inp span, .lc.out span { padding: 0.2rem 0; width: 3.4rem; text-align: center; border-radius: 8px; font-size: 0.85rem; font-weight: 600; }
 .lc.inp span { background: #fff; border: 1px solid var(--dm-card-border); color: var(--dm-navy); }
 .lc.out span { background: var(--dm-purple); border: 1px solid var(--dm-purple); color: #fff; }
 .lc.blbl { margin-top: 0.4rem; }

@@ -1,7 +1,7 @@
 ---
 tag: Build our own
 source: 'agent/mini/j5_02_tools.py · based on learn-claude-code s02'
-outline: 69
+outline: 70
 review: keep
 ---
 

@@ -1,7 +1,7 @@
 ---
 tag: Extras
 source: 'lab/extras/E01-inspect-claude-code/README.md'
-outline: 89
+outline: 90
 review: keep
 ---
 

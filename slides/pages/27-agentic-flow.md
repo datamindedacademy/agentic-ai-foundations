@@ -1,7 +1,8 @@
 ---
 tag: From LLM to agent
-outline: 27
+outline: 28
 timeline: tools
+concepts: ['Agent loop', 'Conversational turn']
 ---
 
 

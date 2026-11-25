@@ -1,6 +1,6 @@
 ---
 tag: Timeline
-outline: 9
+outline: 10
 timeline: perceptron
 source: '<a href="https://en.wikipedia.org/wiki/Perceptron">Perceptron</a> (Wikipedia)'
 ---

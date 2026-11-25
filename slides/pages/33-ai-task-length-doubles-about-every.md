@@ -1,6 +1,6 @@
 ---
 tag: History
-outline: 33
+outline: 34
 timeline: agents
 source: '<a href="https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/">METR: Measuring AI Ability to Complete Long Tasks</a> (2025)'
 ---

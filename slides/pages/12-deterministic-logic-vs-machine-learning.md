@@ -1,8 +1,9 @@
 ---
 tag: History
-outline: 12
+outline: 13
 timeline: boom
 source: '<a href="https://www.kaggle.com/c/titanic">Kaggle: Titanic</a>'
+concepts: ['Machine learning']
 ---
 
 

@@ -2,7 +2,7 @@
 // Review markers for the "Build your own agent" part: a coloured corner triangle per slide.
 // Set `review: cut | edit | keep | new` (and optionally `reviewNote`) in a slide's frontmatter.
 // Hidden in PDF exports. Delete the review part (and the frontmatter keys) once the review round is done.
-// Also: a "you are here" box on an imported slide we can't edit (slide 81 reuses Stefan's 35):
+// Also: a "you are here" box on an imported slide we can't edit (slide 82 reuses Stefan's 36):
 // here: { label, top, left, width, height, click } in slide pixels (980 wide), shown from that click on.
 const LABELS: Record<string, string> = { cut: 'CUT', edit: 'EDIT', keep: 'KEEP', new: 'NEW' }
 // Hidden in the normal PDF export; shown in the reviewer PDF (VITE_REVIEW=1, see npm run pdf:review).

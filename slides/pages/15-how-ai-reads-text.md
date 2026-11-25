@@ -1,8 +1,9 @@
 ---
 tag: Timeline
-outline: 15
+outline: 16
 timeline: boom
 source: 'Tokenizer to try: <a href="https://platform.openai.com/tokenizer">OpenAI Tokenizer</a>'
+concepts: ['Token', 'Embedding']
 ---
 
 # How AI reads text: from words to numbers

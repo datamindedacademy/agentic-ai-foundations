@@ -2,11 +2,12 @@
 // One chat turn. from="user" shows its avatar on the right, from="bot" on the left.
 // The bot avatar sits on a white circle; without an avatar it falls back to a robot icon.
 // `badge` sets the background of the bot badge, to tell two different bots apart.
-defineProps<{ from: 'user' | 'bot', avatar?: string, name?: string, badge?: string }>()
+// `thinking` styles a bot turn as hidden reasoning: dashed lavender bubble, monospace.
+defineProps<{ from: 'user' | 'bot', avatar?: string, name?: string, badge?: string, thinking?: boolean }>()
 </script>
 
 <template>
-  <div class="dm-msg" :class="from">
+  <div class="dm-msg" :class="[from, { thinking }]">
     <div v-if="from === 'bot'" class="dm-msg-bot" :style="badge ? { background: badge } : undefined" aria-label="assistant">
       <img v-if="avatar" :src="avatar" alt="">
       <!-- Phosphor robot-bold -->
@@ -34,6 +35,7 @@ defineProps<{ from: 'user' | 'bot', avatar?: string, name?: string, badge?: stri
 }
 .dm-msg.user .dm-msg-bubble { background: var(--dm-purple); color: #fff; border-bottom-right-radius: 4px; }
 .dm-msg.bot .dm-msg-bubble { background: #fff; color: var(--dm-navy); border: 1px solid var(--dm-card-border); border-bottom-left-radius: 4px; }
+.dm-msg.thinking .dm-msg-bubble { background: #f4f3ff; color: var(--dm-purple); border: 1.5px dashed var(--dm-purple); font-family: monospace; }
 .dm-msg-name { font-size: 0.7rem; font-weight: 700; opacity: 0.75; margin-bottom: 0.15rem; }
 .dm-msg-bubble :deep(p) { margin: 0; }
 .dm-msg-bubble :deep(strong) { color: inherit; }

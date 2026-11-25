@@ -1,8 +1,7 @@
 ---
 tag: The LLM
-outline: 19
+outline: 20
 timeline: gpt3
-source: 'Ouyang et al., <a href="https://arxiv.org/abs/2203.02155">Training language models to follow instructions (InstructGPT)</a>, 2022'
 ---
 
 # Three steps turn a text predictor into an assistant

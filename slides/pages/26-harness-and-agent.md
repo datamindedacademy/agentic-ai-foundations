@@ -1,7 +1,8 @@
 ---
 tag: From LLM to agent
-outline: 26
+outline: 27
 timeline: tools
+concepts: ['Agent', 'Harness', 'Tool']
 ---
 
 

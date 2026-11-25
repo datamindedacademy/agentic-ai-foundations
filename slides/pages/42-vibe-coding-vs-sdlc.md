@@ -1,6 +1,8 @@
 ---
 tag: Agentic software delivery
-outline: 42
+outline: 43
+source: '<a href="https://martinfowler.com/articles/harness-engineering.html">Birgitta Böckeler: Harness engineering for coding agent users</a> (martinfowler.com). Meme: <a href="https://programmerhumor.io/ai-memes/how-to-be-a-vibe-coder-g2lw">programmerhumor.io</a>'
+concepts: ['SDLC']
 ---
 
 

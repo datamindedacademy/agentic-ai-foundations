@@ -1,6 +1,6 @@
 ---
 tag: Timeline
-outline: 16
+outline: 17
 timeline: boom
 ---
 
@@ -9,41 +9,41 @@ timeline: boom
 <div class="lstm-row">
 <div class="lc out" style="grid-column:1;grid-row:1"><span>cat</span></div>
 <div class="lc arr" style="grid-column:1;grid-row:2"><svg viewBox="0 0 20 24" style="width: 0.8rem; height: 1rem"><g style="fill:none;stroke:#080635;stroke-width:2"><line x1="10" y1="22" x2="10" y2="4"/><path d="M4 10 L10 3 L16 10"/></g></svg></div>
-<div class="lc cell" style="grid-column:1;grid-row:3"><span class="i-ph-brain-bold"></span></div>
+<div class="lc cell" style="grid-column:1;grid-row:3"><span class="i-ph-brain-bold"></span><span class="mt">RNN</span></div>
 <div class="lc arr" style="grid-column:1;grid-row:4"><svg viewBox="0 0 20 24" style="width: 0.8rem; height: 1rem"><g style="fill:none;stroke:#080635;stroke-width:2"><line x1="10" y1="22" x2="10" y2="4"/><path d="M4 10 L10 3 L16 10"/></g></svg></div>
 <div class="lc inp" style="grid-column:1;grid-row:5"><span>The</span></div>
 <div class="lc mm" style="grid-column:2;grid-row:3"><svg viewBox="0 0 40 16" style="width: 2rem; height: 0.9rem"><g style="fill:none;stroke:#080635;stroke-width:2"><line x1="2" y1="8" x2="36" y2="8"/><path d="M29 3 L37 8 L29 13"/></g></svg></div>
 <div class="lc out" style="grid-column:3;grid-row:1"><span>sat</span></div>
 <div class="lc arr" style="grid-column:3;grid-row:2"><svg viewBox="0 0 20 24" style="width: 0.8rem; height: 1rem"><g style="fill:none;stroke:#080635;stroke-width:2"><line x1="10" y1="22" x2="10" y2="4"/><path d="M4 10 L10 3 L16 10"/></g></svg></div>
-<div class="lc cell" style="grid-column:3;grid-row:3"><span class="i-ph-brain-bold"></span></div>
+<div class="lc cell" style="grid-column:3;grid-row:3"><span class="i-ph-brain-bold"></span><span class="mt">RNN</span></div>
 <div class="lc arr" style="grid-column:3;grid-row:4"><svg viewBox="0 0 20 24" style="width: 0.8rem; height: 1rem"><g style="fill:none;stroke:#080635;stroke-width:2"><line x1="10" y1="22" x2="10" y2="4"/><path d="M4 10 L10 3 L16 10"/></g></svg></div>
 <div class="lc inp" style="grid-column:3;grid-row:5"><span>cat</span></div>
 <div class="lc mm" style="grid-column:4;grid-row:3"><svg viewBox="0 0 40 16" style="width: 2rem; height: 0.9rem"><g style="fill:none;stroke:#080635;stroke-width:2"><line x1="2" y1="8" x2="36" y2="8"/><path d="M29 3 L37 8 L29 13"/></g></svg></div>
 <div v-click="1" class="lc bcell" style="grid-column:3;grid-row:6"><div class="bar" style="height: 2.6rem"></div></div>
 <div class="lc out" style="grid-column:5;grid-row:1"><span>on</span></div>
 <div class="lc arr" style="grid-column:5;grid-row:2"><svg viewBox="0 0 20 24" style="width: 0.8rem; height: 1rem"><g style="fill:none;stroke:#080635;stroke-width:2"><line x1="10" y1="22" x2="10" y2="4"/><path d="M4 10 L10 3 L16 10"/></g></svg></div>
-<div class="lc cell" style="grid-column:5;grid-row:3"><span class="i-ph-brain-bold"></span></div>
+<div class="lc cell" style="grid-column:5;grid-row:3"><span class="i-ph-brain-bold"></span><span class="mt">RNN</span></div>
 <div class="lc arr" style="grid-column:5;grid-row:4"><svg viewBox="0 0 20 24" style="width: 0.8rem; height: 1rem"><g style="fill:none;stroke:#080635;stroke-width:2"><line x1="10" y1="22" x2="10" y2="4"/><path d="M4 10 L10 3 L16 10"/></g></svg></div>
 <div class="lc inp" style="grid-column:5;grid-row:5"><span>sat</span></div>
 <div class="lc mm" style="grid-column:6;grid-row:3"><svg viewBox="0 0 40 16" style="width: 2rem; height: 0.9rem"><g style="fill:none;stroke:#080635;stroke-width:2"><line x1="2" y1="8" x2="36" y2="8"/><path d="M29 3 L37 8 L29 13"/></g></svg></div>
 <div v-click="1" class="lc bcell" style="grid-column:5;grid-row:6"><div class="bar" style="height: 2.0rem"></div></div>
 <div class="lc out" style="grid-column:7;grid-row:1"><span>the</span></div>
 <div class="lc arr" style="grid-column:7;grid-row:2"><svg viewBox="0 0 20 24" style="width: 0.8rem; height: 1rem"><g style="fill:none;stroke:#080635;stroke-width:2"><line x1="10" y1="22" x2="10" y2="4"/><path d="M4 10 L10 3 L16 10"/></g></svg></div>
-<div class="lc cell" style="grid-column:7;grid-row:3"><span class="i-ph-brain-bold"></span></div>
+<div class="lc cell" style="grid-column:7;grid-row:3"><span class="i-ph-brain-bold"></span><span class="mt">RNN</span></div>
 <div class="lc arr" style="grid-column:7;grid-row:4"><svg viewBox="0 0 20 24" style="width: 0.8rem; height: 1rem"><g style="fill:none;stroke:#080635;stroke-width:2"><line x1="10" y1="22" x2="10" y2="4"/><path d="M4 10 L10 3 L16 10"/></g></svg></div>
 <div class="lc inp" style="grid-column:7;grid-row:5"><span>on</span></div>
 <div class="lc mm" style="grid-column:8;grid-row:3"><svg viewBox="0 0 40 16" style="width: 2rem; height: 0.9rem"><g style="fill:none;stroke:#080635;stroke-width:2"><line x1="2" y1="8" x2="36" y2="8"/><path d="M29 3 L37 8 L29 13"/></g></svg></div>
 <div v-click="1" class="lc bcell" style="grid-column:7;grid-row:6"><div class="bar" style="height: 1.45rem"></div></div>
 <div class="lc out" style="grid-column:9;grid-row:1"><span>sofa</span></div>
 <div class="lc arr" style="grid-column:9;grid-row:2"><svg viewBox="0 0 20 24" style="width: 0.8rem; height: 1rem"><g style="fill:none;stroke:#080635;stroke-width:2"><line x1="10" y1="22" x2="10" y2="4"/><path d="M4 10 L10 3 L16 10"/></g></svg></div>
-<div class="lc cell" style="grid-column:9;grid-row:3"><span class="i-ph-brain-bold"></span></div>
+<div class="lc cell" style="grid-column:9;grid-row:3"><span class="i-ph-brain-bold"></span><span class="mt">RNN</span></div>
 <div class="lc arr" style="grid-column:9;grid-row:4"><svg viewBox="0 0 20 24" style="width: 0.8rem; height: 1rem"><g style="fill:none;stroke:#080635;stroke-width:2"><line x1="10" y1="22" x2="10" y2="4"/><path d="M4 10 L10 3 L16 10"/></g></svg></div>
 <div class="lc inp" style="grid-column:9;grid-row:5"><span>the</span></div>
 <div class="lc mm" style="grid-column:10;grid-row:3"><svg viewBox="0 0 40 16" style="width: 2rem; height: 0.9rem"><g style="fill:none;stroke:#080635;stroke-width:2"><line x1="2" y1="8" x2="36" y2="8"/><path d="M29 3 L37 8 L29 13"/></g></svg></div>
 <div v-click="1" class="lc bcell" style="grid-column:9;grid-row:6"><div class="bar" style="height: 0.95rem"></div></div>
 <div class="lc out" style="grid-column:11;grid-row:1"><span>.</span></div>
 <div class="lc arr" style="grid-column:11;grid-row:2"><svg viewBox="0 0 20 24" style="width: 0.8rem; height: 1rem"><g style="fill:none;stroke:#080635;stroke-width:2"><line x1="10" y1="22" x2="10" y2="4"/><path d="M4 10 L10 3 L16 10"/></g></svg></div>
-<div class="lc cell" style="grid-column:11;grid-row:3"><span class="i-ph-brain-bold"></span></div>
+<div class="lc cell" style="grid-column:11;grid-row:3"><span class="i-ph-brain-bold"></span><span class="mt">RNN</span></div>
 <div class="lc arr" style="grid-column:11;grid-row:4"><svg viewBox="0 0 20 24" style="width: 0.8rem; height: 1rem"><g style="fill:none;stroke:#080635;stroke-width:2"><line x1="10" y1="22" x2="10" y2="4"/><path d="M4 10 L10 3 L16 10"/></g></svg></div>
 <div class="lc inp" style="grid-column:11;grid-row:5"><span>sofa</span></div>
 <div v-click="1" class="lc bcell" style="grid-column:11;grid-row:6"><div class="bar" style="height: 0.55rem"></div></div>
@@ -61,7 +61,9 @@ timeline: boom
 .lc { display: flex; align-items: center; justify-content: center; }
 .lc.arr { height: 1.1rem; }
 .lc.cell { height: 2.8rem; border: 2px solid var(--dm-purple); border-radius: 12px; background: #f4f3ff; }
-.lc.cell [class^="i-ph"] { font-size: 1.7rem; color: var(--dm-purple); }
+.lc.cell [class^="i-ph"] { font-size: 1.5rem; color: var(--dm-purple); }
+.lc.cell { gap: 0.3rem; }
+.lc.cell .mt { line-height: 1; position: relative; top: -0.45rem; font-size: 0.85rem; font-weight: 700; color: var(--dm-purple); }
 .lc.inp span, .lc.out span { padding: 0.2rem 0; width: 3.4rem; text-align: center; border-radius: 8px; font-size: 0.72rem; font-weight: 600; }
 .lc.inp span { background: #fff; border: 1px solid var(--dm-card-border); color: var(--dm-navy); }
 .lc.out span { background: var(--dm-purple); border: 1px solid var(--dm-purple); color: #fff; }

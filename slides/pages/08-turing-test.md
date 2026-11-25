@@ -1,6 +1,6 @@
 ---
 tag: Timeline
-outline: 8
+outline: 9
 timeline: turing
 source: '<a href="https://en.wikipedia.org/wiki/Turing_test">Turing test</a> (Wikipedia): diagram by Juan Alberto Sánchez Margallo (CC BY 2.5), portrait by Elliott &amp; Fry (public domain)'
 ---

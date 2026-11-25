@@ -1,7 +1,8 @@
 ---
 tag: Timeline
-outline: 32
+outline: 33
 timeline: context
+concepts: ['Skill']
 ---
 
 # Context engineering decides what the agent sees
@@ -10,10 +11,7 @@ timeline: context
 <div class="grid gap-4 mt-2" style="grid-template-columns: 2fr 5fr">
 <div>
 <div v-click="1" class="h">Why: three limits of the LLM</div>
-<div v-click="1" class="cd">
-<div class="t"><span class="i-ph-gauge-bold ico"></span> Limited attention</div>
-<img src="/img/attention-llm.png" class="w-full object-contain" style="max-height: 4.2rem" alt="LLM context degradation: performance drops as context length grows">
-</div>
+<div v-click="1" class="cd"><div class="t"><span class="i-ph-gauge-bold ico"></span> Limited attention</div>More context, worse answers.</div>
 <div v-click="2" class="cd"><div class="t"><span class="i-ph-snowflake-bold ico"></span> Frozen</div>Knowledge stops at the cut-off.</div>
 <div v-click="3" class="cd"><div class="t"><span class="i-ph-buildings-bold ico"></span> Generic</div>No company data.</div>
 </div>

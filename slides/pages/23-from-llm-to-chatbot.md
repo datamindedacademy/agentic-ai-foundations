@@ -1,6 +1,6 @@
 ---
 tag: From LLM to agent
-outline: 23
+outline: 24
 timeline: chatgpt
 ---
 
@@ -11,7 +11,7 @@ timeline: chatgpt
 <div class="cb mt-1">
 <div v-click class="row"><div><div class="bub user"><img src="/avatars/person-6.png" alt="Sofie"><div><div class="who">Sofie</div>What is a data product?</div></div></div><div class="dir">→</div><div>
 
-```json {4}
+```json {3-4}
 { "model": "gpt-4.1-mini",
   "messages": [
     { "role": "system", "content": "You are a helpful assistant." },
@@ -21,7 +21,7 @@ timeline: chatgpt
 </div></div>
 <div v-click class="row"><div><div class="bub bot"><img src="/avatars/bot.png" alt="Chatbot"><div><div class="who">Chatbot</div>A dataset with a clear owner.</div></div></div><div class="dir">←</div><div>
 
-```json {2}
+```json {1-2}
 { "role": "assistant",
   "content": "A dataset with a clear owner and documentation.",
   "usage": { "prompt_tokens": 18 } }
@@ -30,7 +30,7 @@ timeline: chatgpt
 </div></div>
 <div v-click class="row"><div><div class="bub user"><img src="/avatars/person-6.png" alt="Sofie"><div><div class="who">Sofie</div>Give an example.</div></div></div><div class="dir">→</div><div>
 
-```json {5}
+```json {2-5}
 { "model": "gpt-4.1-mini", "messages": [
   { "role": "system", "content": "You are a helpful assistant." },
   { "role": "user", "content": "What is a data product?" },
@@ -41,7 +41,7 @@ timeline: chatgpt
 </div></div>
 <div v-click class="row"><div><div class="bub bot"><img src="/avatars/bot.png" alt="Chatbot"><div><div class="who">Chatbot</div>An orders table, owned by sales.</div></div></div><div class="dir">←</div><div>
 
-```json {2}
+```json {1-2}
 { "role": "assistant",
   "content": "An orders table, owned by the sales team.",
   "usage": { "prompt_tokens": 47 } }

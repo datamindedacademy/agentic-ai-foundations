@@ -1,11 +1,11 @@
 ---
 tag: The LLM
-outline: 18
+outline: 19
 timeline: transformer
 ---
 
 
-# LLM architecture
+# From transformer to large language model
 
 <div class="mt-2">
 <svg viewBox="0 0 900 350" class="w-full" style="max-height: 21rem">
@@ -86,132 +86,8 @@ timeline: transformer
 <g v-click="3">
 <text style="font-size: 15px; font-weight: 700; fill: var(--dm-navy)" x="475" y="18" text-anchor="middle">Neural network (transformer)</text>
 <text style="font-size: 11px; fill: var(--dm-muted)" x="475" y="36" text-anchor="middle">billions of parameters</text>
-<line x1="360" y1="80" x2="450" y2="70" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="360" y1="80" x2="450" y2="112" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="360" y1="80" x2="450" y2="154" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="360" y1="80" x2="450" y2="196" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="360" y1="80" x2="450" y2="238" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="360" y1="80" x2="450" y2="280" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="360" y1="128" x2="450" y2="70" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="360" y1="128" x2="450" y2="112" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="360" y1="128" x2="450" y2="154" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="360" y1="128" x2="450" y2="196" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="360" y1="128" x2="450" y2="238" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="360" y1="128" x2="450" y2="280" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="360" y1="176" x2="450" y2="70" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="360" y1="176" x2="450" y2="112" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="360" y1="176" x2="450" y2="154" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="360" y1="176" x2="450" y2="196" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="360" y1="176" x2="450" y2="238" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="360" y1="176" x2="450" y2="280" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="360" y1="224" x2="450" y2="70" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="360" y1="224" x2="450" y2="112" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="360" y1="224" x2="450" y2="154" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="360" y1="224" x2="450" y2="196" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="360" y1="224" x2="450" y2="238" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="360" y1="224" x2="450" y2="280" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="360" y1="272" x2="450" y2="70" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="360" y1="272" x2="450" y2="112" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="360" y1="272" x2="450" y2="154" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="360" y1="272" x2="450" y2="196" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="360" y1="272" x2="450" y2="238" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="360" y1="272" x2="450" y2="280" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="450" y1="70" x2="540" y2="70" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="450" y1="70" x2="540" y2="112" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="450" y1="70" x2="540" y2="154" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="450" y1="70" x2="540" y2="196" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="450" y1="70" x2="540" y2="238" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="450" y1="70" x2="540" y2="280" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="450" y1="112" x2="540" y2="70" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="450" y1="112" x2="540" y2="112" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="450" y1="112" x2="540" y2="154" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="450" y1="112" x2="540" y2="196" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="450" y1="112" x2="540" y2="238" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="450" y1="112" x2="540" y2="280" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="450" y1="154" x2="540" y2="70" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="450" y1="154" x2="540" y2="112" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="450" y1="154" x2="540" y2="154" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="450" y1="154" x2="540" y2="196" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="450" y1="154" x2="540" y2="238" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="450" y1="154" x2="540" y2="280" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="450" y1="196" x2="540" y2="70" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="450" y1="196" x2="540" y2="112" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="450" y1="196" x2="540" y2="154" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="450" y1="196" x2="540" y2="196" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="450" y1="196" x2="540" y2="238" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="450" y1="196" x2="540" y2="280" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="450" y1="238" x2="540" y2="70" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="450" y1="238" x2="540" y2="112" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="450" y1="238" x2="540" y2="154" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="450" y1="238" x2="540" y2="196" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="450" y1="238" x2="540" y2="238" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="450" y1="238" x2="540" y2="280" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="450" y1="280" x2="540" y2="70" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="450" y1="280" x2="540" y2="112" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="450" y1="280" x2="540" y2="154" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="450" y1="280" x2="540" y2="196" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="450" y1="280" x2="540" y2="238" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="450" y1="280" x2="540" y2="280" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="540" y1="70" x2="620" y2="72" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="540" y1="70" x2="620" y2="114" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="540" y1="70" x2="620" y2="156" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="540" y1="70" x2="620" y2="198" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="540" y1="70" x2="620" y2="240" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="540" y1="70" x2="620" y2="282" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="540" y1="112" x2="620" y2="72" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="540" y1="112" x2="620" y2="114" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="540" y1="112" x2="620" y2="156" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="540" y1="112" x2="620" y2="198" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="540" y1="112" x2="620" y2="240" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="540" y1="112" x2="620" y2="282" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="540" y1="154" x2="620" y2="72" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="540" y1="154" x2="620" y2="114" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="540" y1="154" x2="620" y2="156" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="540" y1="154" x2="620" y2="198" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="540" y1="154" x2="620" y2="240" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="540" y1="154" x2="620" y2="282" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="540" y1="196" x2="620" y2="72" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="540" y1="196" x2="620" y2="114" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="540" y1="196" x2="620" y2="156" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="540" y1="196" x2="620" y2="198" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="540" y1="196" x2="620" y2="240" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="540" y1="196" x2="620" y2="282" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="540" y1="238" x2="620" y2="72" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="540" y1="238" x2="620" y2="114" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="540" y1="238" x2="620" y2="156" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="540" y1="238" x2="620" y2="198" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="540" y1="238" x2="620" y2="240" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="540" y1="238" x2="620" y2="282" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="540" y1="280" x2="620" y2="72" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="540" y1="280" x2="620" y2="114" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="540" y1="280" x2="620" y2="156" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="540" y1="280" x2="620" y2="198" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="540" y1="280" x2="620" y2="240" stroke="var(--dm-card-border)" stroke-width="1"/>
-<line x1="540" y1="280" x2="620" y2="282" stroke="var(--dm-card-border)" stroke-width="1"/>
-<circle cx="360" cy="80" r="9" fill="#fff" stroke="var(--dm-purple)" stroke-width="2.5"/>
-<circle cx="360" cy="128" r="9" fill="#fff" stroke="var(--dm-purple)" stroke-width="2.5"/>
-<circle cx="360" cy="176" r="9" fill="#fff" stroke="var(--dm-purple)" stroke-width="2.5"/>
-<circle cx="360" cy="224" r="9" fill="#fff" stroke="var(--dm-purple)" stroke-width="2.5"/>
-<circle cx="360" cy="272" r="9" fill="#fff" stroke="var(--dm-purple)" stroke-width="2.5"/>
-<circle cx="450" cy="70" r="9" fill="#fff" stroke="var(--dm-purple)" stroke-width="2.5"/>
-<circle cx="450" cy="112" r="9" fill="#fff" stroke="var(--dm-purple)" stroke-width="2.5"/>
-<circle cx="450" cy="154" r="9" fill="#fff" stroke="var(--dm-purple)" stroke-width="2.5"/>
-<circle cx="450" cy="196" r="9" fill="#fff" stroke="var(--dm-purple)" stroke-width="2.5"/>
-<circle cx="450" cy="238" r="9" fill="#fff" stroke="var(--dm-purple)" stroke-width="2.5"/>
-<circle cx="450" cy="280" r="9" fill="#fff" stroke="var(--dm-purple)" stroke-width="2.5"/>
-<circle cx="540" cy="70" r="9" fill="#fff" stroke="var(--dm-purple)" stroke-width="2.5"/>
-<circle cx="540" cy="112" r="9" fill="#fff" stroke="var(--dm-purple)" stroke-width="2.5"/>
-<circle cx="540" cy="154" r="9" fill="#fff" stroke="var(--dm-purple)" stroke-width="2.5"/>
-<circle cx="540" cy="196" r="9" fill="#fff" stroke="var(--dm-purple)" stroke-width="2.5"/>
-<circle cx="540" cy="238" r="9" fill="#fff" stroke="var(--dm-purple)" stroke-width="2.5"/>
-<circle cx="540" cy="280" r="9" fill="#fff" stroke="var(--dm-purple)" stroke-width="2.5"/>
-<circle cx="620" cy="72" r="9" fill="#fff" stroke="var(--dm-purple)" stroke-width="2.5"/>
-<circle cx="620" cy="114" r="9" fill="#fff" stroke="var(--dm-purple)" stroke-width="2.5"/>
-<circle cx="620" cy="156" r="9" fill="#fff" stroke="var(--dm-purple)" stroke-width="2.5"/>
-<circle cx="620" cy="198" r="9" fill="#fff" stroke="var(--dm-purple)" stroke-width="2.5"/>
-<circle cx="620" cy="240" r="9" fill="#fff" stroke="var(--dm-purple)" stroke-width="2.5"/>
-<circle cx="620" cy="282" r="9" fill="#fff" stroke="var(--dm-purple)" stroke-width="2.5"/>
-<circle cx="620" cy="72" r="9" fill="var(--dm-purple)"/>
+<rect x="352" y="55" width="276" height="240" rx="18" fill="#f4f3ff" stroke="var(--dm-purple)" stroke-width="2.5"/>
+<foreignObject x="352" y="55" width="276" height="240"><div class="llm-brain"><span class="i-ph-brain-bold"></span><b>Transformer</b></div></foreignObject>
 </g>
 <g v-click="4">
 <text style="font-size: 15px; font-weight: 700; fill: var(--dm-navy)" x="770" y="18" text-anchor="middle">Next token</text>
@@ -248,6 +124,12 @@ timeline: transformer
 </g>
 </svg>
 </div>
+
+
+<style>
+.llm-brain { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.4rem; color: var(--dm-purple); font-size: 1.2rem; }
+.llm-brain [class^="i-ph"] { font-size: 5rem; color: var(--dm-purple); }
+</style>
 
 <!--
 The transformer is the engine, but an LLM is more than the engine. This slide shows the whole path from text to the next token.

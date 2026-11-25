@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Stefan's "Harness and agent" schema (slide 26), as a component so the lab can reuse
+// Stefan's "Harness and agent" schema (slide 27), as a component so the lab can reuse
 // the same picture and light up the part a step adds.
 // hl: parts to highlight ('entry' | 'orchestration' | 'memory' | 'tools' | 'llm' | 'harness')
 // hide: parts to leave out ('tools' | 'memory'); gate: show a y/n gate on the tool call

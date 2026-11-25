@@ -1,6 +1,6 @@
 ---
 tag: From LLM to agent
-outline: 25
+outline: 26
 timeline: tools
 ---
 
@@ -11,11 +11,10 @@ timeline: tools
 <div class="cb mt-1">
 <div v-click class="row"><div><div class="bub user"><img src="/avatars/person-6.png" alt="Sofie"><div><div class="who">Sofie</div>Net revenue per region last quarter?</div></div></div><div class="dir">→</div><div>
 
-```json {2-5,7}
+```json {2-4,6}
 { "model": "gpt-4.1-mini",
   "tools": [{ "name": "run_sql",
-    "description": "Run a read-only SQL query on the sales database
-                    and return the rows. Use it for revenue questions.",
+    "description": "Run a read-only SQL query on the sales database and return the rows.",
     "parameters": { "query": "the SQL query to run" } }],
   "messages": [ { "role": "system", ... },
     { "role": "user", "content": "Net revenue per region last quarter?" } ] }

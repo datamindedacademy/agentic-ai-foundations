@@ -1,6 +1,6 @@
 ---
 layout: section
-outline: 7
+outline: 8
 ---
 
 # A timeline of AI

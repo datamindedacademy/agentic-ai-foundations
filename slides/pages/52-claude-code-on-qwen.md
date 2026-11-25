@@ -1,6 +1,6 @@
 ---
 tag: The story
-outline: 52
+outline: 53
 review: edit
 reviewNote: "Jesus: back to the anchor drawing: Claude Code is the harness, Qwen in LM Studio the LLM"
 ---

@@ -1,7 +1,8 @@
 ---
 tag: The LLM
-outline: 22
+outline: 23
 timeline: chatgpt
+concepts: ['Prompt']
 ---
 
 

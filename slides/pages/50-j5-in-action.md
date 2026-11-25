@@ -1,5 +1,5 @@
 ---
-outline: 50
+outline: 51
 tag: Build your own agent
 source: 'lab/agent/maxi/j5_02_tools.py · replay of a session, output illustrative'
 review: new

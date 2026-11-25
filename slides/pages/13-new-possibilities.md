@@ -1,6 +1,6 @@
 ---
 tag: History
-outline: 13
+outline: 14
 timeline: boom
 ---
 
@@ -23,8 +23,31 @@ timeline: boom
 </div>
 </div>
 
-<img v-click="4" src="/img/cnn-cat-dog.png" class="w-full h-42 object-contain mt-4" alt="Pixels go through convolution, pooling and a neural network, which outputs cat or dog">
-<div v-click="4" class="text-xs dm-muted text-center">Machine learning: the network learns which pixel patterns mean cat or dog from thousands of labelled photos</div>
+<svg v-click="4" viewBox="0 0 900 190" class="w-full mt-3" style="max-height: 10.5rem" role="img" aria-label="Pixels go through a convolutional neural network, which outputs cat or dog">
+  <defs><marker id="cnnarr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#080635"/></marker></defs>
+  <g><rect x="130" y="25" width="15" height="15" style="fill: rgb(112,112,112)"/><rect x="145" y="25" width="15" height="15" style="fill: rgb(68,68,68)"/><rect x="160" y="25" width="15" height="15" style="fill: rgb(131,131,131)"/><rect x="175" y="25" width="15" height="15" style="fill: rgb(196,196,196)"/><rect x="190" y="25" width="15" height="15" style="fill: rgb(42,42,42)"/><rect x="205" y="25" width="15" height="15" style="fill: rgb(48,48,48)"/><rect x="220" y="25" width="15" height="15" style="fill: rgb(167,167,167)"/><rect x="235" y="25" width="15" height="15" style="fill: rgb(54,54,54)"/><rect x="130" y="40" width="15" height="15" style="fill: rgb(123,123,123)"/><rect x="145" y="40" width="15" height="15" style="fill: rgb(179,179,179)"/><rect x="160" y="40" width="15" height="15" style="fill: rgb(44,44,44)"/><rect x="175" y="40" width="15" height="15" style="fill: rgb(159,159,159)"/><rect x="190" y="40" width="15" height="15" style="fill: rgb(84,84,84)"/><rect x="205" y="40" width="15" height="15" style="fill: rgb(39,39,39)"/><rect x="220" y="40" width="15" height="15" style="fill: rgb(52,52,52)"/><rect x="235" y="40" width="15" height="15" style="fill: rgb(141,141,141)"/><rect x="130" y="55" width="15" height="15" style="fill: rgb(137,137,137)"/><rect x="145" y="55" width="15" height="15" style="fill: rgb(47,47,47)"/><rect x="160" y="55" width="15" height="15" style="fill: rgb(91,91,91)"/><rect x="175" y="55" width="15" height="15" style="fill: rgb(53,53,53)"/><rect x="190" y="55" width="15" height="15" style="fill: rgb(171,171,171)"/><rect x="205" y="55" width="15" height="15" style="fill: rgb(138,138,138)"/><rect x="220" y="55" width="15" height="15" style="fill: rgb(45,45,45)"/><rect x="235" y="55" width="15" height="15" style="fill: rgb(174,174,174)"/><rect x="130" y="70" width="15" height="15" style="fill: rgb(61,61,61)"/><rect x="145" y="70" width="15" height="15" style="fill: rgb(87,87,87)"/><rect x="160" y="70" width="15" height="15" style="fill: rgb(191,191,191)"/><rect x="175" y="70" width="15" height="15" style="fill: rgb(190,190,190)"/><rect x="190" y="70" width="15" height="15" style="fill: rgb(179,179,179)"/><rect x="205" y="70" width="15" height="15" style="fill: rgb(45,45,45)"/><rect x="220" y="70" width="15" height="15" style="fill: rgb(177,177,177)"/><rect x="235" y="70" width="15" height="15" style="fill: rgb(179,179,179)"/><rect x="130" y="85" width="15" height="15" style="fill: rgb(131,131,131)"/><rect x="145" y="85" width="15" height="15" style="fill: rgb(42,42,42)"/><rect x="160" y="85" width="15" height="15" style="fill: rgb(86,86,86)"/><rect x="175" y="85" width="15" height="15" style="fill: rgb(41,41,41)"/><rect x="190" y="85" width="15" height="15" style="fill: rgb(172,172,172)"/><rect x="205" y="85" width="15" height="15" style="fill: rgb(64,64,64)"/><rect x="220" y="85" width="15" height="15" style="fill: rgb(104,104,104)"/><rect x="235" y="85" width="15" height="15" style="fill: rgb(137,137,137)"/><rect x="130" y="100" width="15" height="15" style="fill: rgb(66,66,66)"/><rect x="145" y="100" width="15" height="15" style="fill: rgb(168,168,168)"/><rect x="160" y="100" width="15" height="15" style="fill: rgb(60,60,60)"/><rect x="175" y="100" width="15" height="15" style="fill: rgb(176,176,176)"/><rect x="190" y="100" width="15" height="15" style="fill: rgb(108,108,108)"/><rect x="205" y="100" width="15" height="15" style="fill: rgb(173,173,173)"/><rect x="220" y="100" width="15" height="15" style="fill: rgb(76,76,76)"/><rect x="235" y="100" width="15" height="15" style="fill: rgb(56,56,56)"/><rect x="130" y="115" width="15" height="15" style="fill: rgb(178,178,178)"/><rect x="145" y="115" width="15" height="15" style="fill: rgb(176,176,176)"/><rect x="160" y="115" width="15" height="15" style="fill: rgb(193,193,193)"/><rect x="175" y="115" width="15" height="15" style="fill: rgb(78,78,78)"/><rect x="190" y="115" width="15" height="15" style="fill: rgb(125,125,125)"/><rect x="205" y="115" width="15" height="15" style="fill: rgb(54,54,54)"/><rect x="220" y="115" width="15" height="15" style="fill: rgb(170,170,170)"/><rect x="235" y="115" width="15" height="15" style="fill: rgb(46,46,46)"/><rect x="130" y="130" width="15" height="15" style="fill: rgb(174,174,174)"/><rect x="145" y="130" width="15" height="15" style="fill: rgb(45,45,45)"/><rect x="160" y="130" width="15" height="15" style="fill: rgb(188,188,188)"/><rect x="175" y="130" width="15" height="15" style="fill: rgb(82,82,82)"/><rect x="190" y="130" width="15" height="15" style="fill: rgb(157,157,157)"/><rect x="205" y="130" width="15" height="15" style="fill: rgb(166,166,166)"/><rect x="220" y="130" width="15" height="15" style="fill: rgb(139,139,139)"/><rect x="235" y="130" width="15" height="15" style="fill: rgb(110,110,110)"/><rect x="130" y="25" width="120" height="120" style="fill: none; stroke: #080635; stroke-width: 2"/></g>
+  <line x1="268" y1="85" x2="392" y2="85" style="stroke: #080635; stroke-width: 2" marker-end="url(#cnnarr)"/>
+  <rect x="400" y="25" width="190" height="120" rx="14" style="fill: #f4f3ff; stroke: #543EDC; stroke-width: 2.5"/>
+  <foreignObject x="400" y="25" width="190" height="120"><div class="cnn-brain"><span class="i-ph-brain-bold"></span><b>CNN</b></div></foreignObject>
+  <line x1="598" y1="65" x2="636" y2="65" style="stroke: #4a4868; stroke-width: 1.5" marker-end="url(#cnnarr)"/>
+  <text x="700" y="71" text-anchor="end" style="fill: #080635; font-size: 16px; font-weight: 700; font-family: monospace">cat</text>
+  <rect x="710" y="54" width="138" height="22" rx="4" style="fill: #543EDC"/>
+  <text x="854" y="70" style="fill: #080635; font-size: 13px; font-weight: 700">92%</text>
+  <line x1="598" y1="115" x2="636" y2="115" style="stroke: #4a4868; stroke-width: 1.5" marker-end="url(#cnnarr)"/>
+  <text x="700" y="121" text-anchor="end" style="fill: #080635; font-size: 16px; font-family: monospace">dog</text>
+  <rect x="710" y="104" width="12" height="22" rx="4" style="fill: #e5e6ff"/>
+  <text x="728" y="120" style="fill: #4a4868; font-size: 13px">8%</text>
+  <text x="190" y="168" text-anchor="middle" style="fill: #4a4868; font-size: 13px; font-weight: 700">Pixels</text>
+  <text x="495" y="168" text-anchor="middle" style="fill: #4a4868; font-size: 13px; font-weight: 700">Convolutional neural network</text>
+  <text x="760" y="168" text-anchor="middle" style="fill: #4a4868; font-size: 13px; font-weight: 700">Output: probability per class</text>
+</svg>
+<div v-click="4" class="text-xs dm-muted text-center mt-2">Machine learning: the network learns which pixel patterns mean cat or dog from thousands of labelled photos</div>
+
+
+<style>
+.cnn-brain { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.2rem; color: var(--dm-navy); font-size: 1rem; }
+.cnn-brain [class^="i-ph"] { font-size: 3.2rem; color: var(--dm-purple); }
+</style>
 
 <!--
 Some problems can't be solved with exact logic at all. Try telling a cat from a dog in a photo.

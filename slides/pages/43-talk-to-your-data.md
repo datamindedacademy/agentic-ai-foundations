@@ -1,6 +1,6 @@
 ---
 tag: Talk to your data
-outline: 43
+outline: 44
 ---
 
 
@@ -9,10 +9,10 @@ outline: 43
 <div class="grid grid-cols-2 gap-8 mt-2 items-start">
 <div v-click="1">
 <Chat>
-<ChatMsg from="user" avatar="/avatars/person-6.png" name="Sofie">What was net revenue per region last quarter, compared to target?</ChatMsg>
-<ChatMsg from="bot" avatar="/avatars/bot.png" name="Data assistant">Q3 net revenue: Benelux €4.2M (103% of target), DACH €3.1M (94%), France €2.4M (88%). Source: finance KPIs, refreshed today at 06:00.</ChatMsg>
+<ChatMsg from="user" avatar="/avatars/person-6.png" name="Sofie">Net revenue per region last quarter, vs target?</ChatMsg>
+<ChatMsg from="bot" avatar="/avatars/bot.png" name="Data assistant">Benelux €4.2M (103%), DACH €3.1M (94%), France €2.4M (88%).</ChatMsg>
 <ChatMsg from="user" avatar="/avatars/person-6.png" name="Sofie">Why is France below target?</ChatMsg>
-<ChatMsg from="bot" avatar="/avatars/bot.png" name="Data assistant">France had 12% fewer orders in August while the average order value stayed flat. The drop sits in the Lyon and Marseille stores. Shall I break it down per store?</ChatMsg>
+<ChatMsg from="bot" avatar="/avatars/bot.png" name="Data assistant">12% fewer orders in August, mostly in Lyon and Marseille.</ChatMsg>
 </Chat>
 </div>
 <div class="flex flex-col gap-3">

@@ -1,7 +1,8 @@
 ---
 tag: From LLM to agent
-outline: 24
+outline: 25
 timeline: chatgpt
+concepts: ['Context window']
 ---
 
 

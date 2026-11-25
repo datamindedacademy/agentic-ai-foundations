@@ -1,7 +1,7 @@
 ---
 tag: What's in a "hi"
 source: 'proxy/captures/02_first_turn.json (Claude Code 2.1, April 2026) · ~4 characters per token'
-outline: 55
+outline: 56
 review: new
 reviewNote: "Reworked: '~16k tokens before hi' moved in from the cut slide"
 ---

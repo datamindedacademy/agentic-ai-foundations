@@ -1,7 +1,7 @@
 ---
 tag: Extras
 source: 'Works with your workshop key · $0.04 per million input tokens · typesafe/jev-1.14 on OpenRouter'
-outline: 93
+outline: 94
 review: keep
 reviewNote: "Extra"
 ---
