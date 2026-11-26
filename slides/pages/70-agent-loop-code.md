@@ -2,8 +2,6 @@
 outline: 71
 tag: Build our own
 source: 'lab/agent/mini/j5_02_tools.py, lines 72 to 92 (long lines wrapped for the slide)'
-review: new
-reviewNote: "New: the whole agent loop on one slide, with line numbers"
 ---
 
 # The whole agent, in <span class="dm-accent">20 lines</span>

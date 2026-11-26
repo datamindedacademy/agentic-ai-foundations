@@ -2,7 +2,6 @@
 tag: Extras
 source: 'lab/extras/E05-jev-router/ · the Jev slides above'
 outline: 97
-review: keep
 ---
 
 # E05 · Jev router

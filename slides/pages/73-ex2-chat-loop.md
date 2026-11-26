@@ -2,8 +2,6 @@
 tag: Your turn
 source: 'lab/C02-chat-loop/README.md'
 outline: 74
-review: new
-reviewNote: "Reworked: clearer steps, the goal is how J5 remembers"
 ---
 
 # C02 · The model has no memory

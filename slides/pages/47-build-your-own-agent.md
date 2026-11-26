@@ -1,7 +1,6 @@
 ---
 layout: section
 outline: 48
-review: keep
 ---
 
 # Build your own agent

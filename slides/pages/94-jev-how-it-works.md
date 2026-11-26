@@ -1,8 +1,6 @@
 ---
 tag: Extras
 outline: 95
-review: keep
-reviewNote: "Extra"
 ---
 
 # Jev: questions in, probabilities out

@@ -1,7 +1,6 @@
 ---
 layout: section
 outline: 72
-review: keep
 ---
 
 # Your turn

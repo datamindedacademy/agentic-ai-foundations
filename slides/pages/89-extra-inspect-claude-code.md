@@ -2,7 +2,6 @@
 tag: Extras
 source: 'lab/extras/E01-inspect-claude-code/README.md'
 outline: 90
-review: keep
 ---
 
 # E01 · Inspect Claude Code's request

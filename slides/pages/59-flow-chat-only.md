@@ -1,8 +1,6 @@
 ---
 tag: Build our own
 outline: 60
-review: new
-reviewNote: "Reworked: drawn on Stefan's picture, no tools"
 ---
 
 # Start without tools: a chat loop

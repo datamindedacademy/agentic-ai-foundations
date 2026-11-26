@@ -2,8 +2,6 @@
 outline: 81
 tag: Wrap-up
 source: 'Claude Code docs: <a href="https://docs.claude.com/en/docs/claude-code/overview">docs.claude.com/en/docs/claude-code</a> · what the proxy shows in proxy/captures/'
-review: new
-reviewNote: "New: Claude Code as the same harness picture; fewer, bigger chips"
 ---
 
 # Claude Code: the same picture, <span class="dm-accent">fully loaded</span>

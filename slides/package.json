@@ -6,7 +6,6 @@
     "dev": "slidev slides.md --open",
     "build": "slidev build slides.md",
     "pdf": "slidev export slides.md --output ai-foundations.pdf --timeout 120000 --wait 30000",
-    "pdf:review": "VITE_REVIEW=1 slidev export slides.md --output ai-foundations-review.pdf --timeout 120000 --wait 30000",
     "pptx": "slidev export slides.md --format pptx --output ai-foundations.pptx --timeout 60000"
   },
   "devDependencies": {

@@ -2,7 +2,6 @@
 tag: Your turn
 source: 'lab/C04-break-it/'
 outline: 76
-review: keep
 ---
 
 # C04 · Break it

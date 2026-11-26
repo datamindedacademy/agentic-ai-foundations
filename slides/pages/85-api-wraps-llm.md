@@ -2,8 +2,6 @@
 tag: Build our own
 source: '<a href="https://docs.claude.com/en/api/messages">docs.claude.com: Messages API</a>'
 outline: 86
-review: keep
-reviewNote: "Moved to the extras"
 ---
 
 # An API wraps the LLM

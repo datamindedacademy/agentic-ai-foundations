@@ -2,7 +2,6 @@
 tag: Extras
 source: 'lab/extras/E02-own-data-tool/'
 outline: 91
-review: keep
 ---
 
 # E02 · Your own tool for your own data

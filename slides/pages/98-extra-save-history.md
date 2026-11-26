@@ -2,8 +2,6 @@
 outline: 99
 tag: Extras
 source: 'lab/extras/E07-save-history/'
-review: new
-reviewNote: "New extra: history that survives a restart"
 ---
 
 # E07 · Remember across restarts

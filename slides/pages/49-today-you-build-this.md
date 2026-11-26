@@ -1,8 +1,6 @@
 ---
 outline: 50
 tag: Build your own agent
-review: new
-reviewNote: "Jesus: J5 is now introduced here, as our own agent built for this course"
 ---
 
 # Today you build <span class="dm-accent">the harness</span>

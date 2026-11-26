@@ -2,7 +2,6 @@
 tag: Build our own
 source: 'agent/mini/j5_02_tools.py · based on learn-claude-code s02'
 outline: 70
-review: keep
 ---
 
 # Step 4: a table of tools

@@ -1,8 +1,6 @@
 ---
 outline: 78
 layout: section
-review: new
-reviewNote: "New: the extras, as an overview like Your turn"
 ---
 
 # Extras

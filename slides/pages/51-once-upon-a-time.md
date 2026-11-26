@@ -2,8 +2,6 @@
 tag: The story
 source: '<a href="https://lmstudio.ai">lmstudio.ai</a> · screenshots: LM Studio 0.4, November 2026'
 outline: 52
-review: edit
-reviewNote: "Jesus: the why up front: a small, fast model on my laptop"
 ---
 
 # Once upon a time, on a train…

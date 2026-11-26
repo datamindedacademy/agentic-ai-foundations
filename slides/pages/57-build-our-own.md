@@ -1,8 +1,6 @@
 ---
 layout: statement
 outline: 58
-review: new
-reviewNote: "Jesus: the why is stated (small fast model + see every call), and whether it is wise is answered at the end"
 ---
 
 <div style="font-size: 5rem; line-height: 1.2; margin-bottom: 1.2rem">🦸‍♂️</div>

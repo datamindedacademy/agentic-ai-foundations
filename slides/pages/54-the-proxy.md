@@ -2,8 +2,6 @@
 tag: The story
 source: 'Reverse mode: no certificates · proxy/README.md · docs/talk-runbook.md'
 outline: 55
-review: edit
-reviewNote: "Jesus: same anchor drawing, the proxy sits on the wire to the model"
 ---
 
 # So I put a proxy in the middle

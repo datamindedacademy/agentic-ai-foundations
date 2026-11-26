@@ -2,8 +2,6 @@
 tag: Build our own
 source: 'Anthropic Messages API: POST /v1/messages · OpenRouter serves it at /api/v1/messages'
 outline: 61
-review: new
-reviewNote: "Reworked: bridge to Stefan's slide 23, same call in Anthropic's format"
 ---
 
 # The same call, in Anthropic's format

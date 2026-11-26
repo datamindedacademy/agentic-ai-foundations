@@ -1,8 +1,6 @@
 ---
 tag: Extras
 outline: 96
-review: keep
-reviewNote: "Extra"
 ---
 
 # One real Jev call, as JSON

@@ -1,8 +1,6 @@
 ---
 outline: 80
 tag: Wrap-up
-review: new
-reviewNote: Closing message from the review - "don't, except to learn"
 ---
 
 # Should you build <span class="dm-accent">your own</span>?

@@ -2,8 +2,6 @@
 tag: Your turn
 source: 'lab/C03-add-a-tool/README.md'
 outline: 75
-review: new
-reviewNote: "Added: bonus step with a real weather API (Open-Meteo)"
 ---
 
 # C03 · Add get_weather to J5 v2

@@ -2,8 +2,6 @@
 tag: Build our own
 source: 'docs/talk-runbook.md · .env: ANTHROPIC_BASE_URL=http://127.0.0.1:8080/api'
 outline: 63
-review: edit
-reviewNote: "Same drawing as the story (54): now J5 and the workshop model behind the proxy"
 ---
 
 # Run it through the proxy

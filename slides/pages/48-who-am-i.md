@@ -1,7 +1,6 @@
 ---
 tag: Build your own agent
 outline: 49
-review: new
 ---
 
 # Who am I

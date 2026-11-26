@@ -448,17 +448,14 @@ outline: 84
 
 ---
 src: ./pages/84-llm-next-token.md
+hide: true
 outline: 85
 ---
 
 ---
 src: ./pages/85-api-wraps-llm.md
+hide: true
 outline: 86
----
-
----
-src: ./pages/86-the-agent-loop.md
-outline: 87
 ---
 
 ---
@@ -468,6 +465,7 @@ outline: 88
 
 ---
 src: ./pages/88-workshop-keys.md
+hide: true
 outline: 89
 ---
 

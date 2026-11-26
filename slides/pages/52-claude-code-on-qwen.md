@@ -1,8 +1,6 @@
 ---
 tag: The story
 outline: 53
-review: edit
-reviewNote: "Jesus: back to the anchor drawing: Claude Code is the harness, Qwen in LM Studio the LLM"
 ---
 
 # So I pointed Claude Code at it

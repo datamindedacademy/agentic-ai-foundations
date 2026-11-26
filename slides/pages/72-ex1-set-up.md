@@ -2,7 +2,6 @@
 tag: Your turn
 source: 'lab/C01-setup-check/README.md'
 outline: 73
-review: keep
 ---
 
 # C01 · Set up

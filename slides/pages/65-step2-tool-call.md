@@ -2,7 +2,6 @@
 tag: Build our own
 source: 'agent/mini/j5_01_bash.py · with logging: agent/maxi/j5_01_bash.py'
 outline: 66
-review: keep
 ---
 
 # Step 2: add a tool call

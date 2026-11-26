@@ -2,7 +2,6 @@
 tag: Extras
 source: 'lab/extras/E04-context-budget/'
 outline: 93
-review: keep
 ---
 
 # E04 · Context budget

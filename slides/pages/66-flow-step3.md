@@ -1,8 +1,6 @@
 ---
 tag: Build our own
 outline: 67
-review: new
-reviewNote: "Reworked: drawn on Stefan's picture, y/n gate on the tool call"
 ---
 
 # Step 3 adds: ask before you run

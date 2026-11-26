@@ -1,8 +1,6 @@
 ---
 tag: Build our own
 outline: 69
-review: new
-reviewNote: "Reworked: drawn on Stefan's picture, Tools becomes the tool table"
 ---
 
 # Step 4 adds: a table of tools

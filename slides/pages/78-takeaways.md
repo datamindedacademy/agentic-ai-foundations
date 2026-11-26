@@ -2,7 +2,6 @@
 tag: Wrap-up
 source: 'The proxy, J5 and all labs: lab/ in <a href="https://github.com/datamindedacademy/agentic-ai-foundations">github.com/datamindedacademy/agentic-ai-foundations</a>'
 outline: 79
-review: keep
 ---
 
 # Three answers

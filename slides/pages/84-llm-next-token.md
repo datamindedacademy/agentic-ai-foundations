@@ -1,8 +1,6 @@
 ---
 tag: Build our own
 outline: 85
-review: keep
-reviewNote: "Moved to the extras"
 ---
 
 # An LLM only guesses the next token

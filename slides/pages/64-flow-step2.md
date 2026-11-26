@@ -1,8 +1,6 @@
 ---
 tag: Build our own
 outline: 65
-review: new
-reviewNote: "Reworked: drawn on Stefan's picture, Tools lights up"
 ---
 
 # Step 2 adds: the model can ask for a tool

@@ -2,8 +2,6 @@
 outline: 51
 tag: Build your own agent
 source: 'lab/agent/maxi/j5_02_tools.py · replay of a session, output illustrative'
-review: new
-reviewNote: "New: where we end up, J5 v2 running (click the terminal to replay)"
 ---
 
 # Where we end up: <span class="dm-accent">J5</span>, our own agent

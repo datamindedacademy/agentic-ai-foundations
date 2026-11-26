@@ -1,8 +1,6 @@
 ---
 layout: statement
 outline: 54
-review: keep
-reviewNote: "The punchline of the story"
 ---
 
 # <span class="dm-accent">3 minutes 22 seconds</span> for "hi"
