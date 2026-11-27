@@ -2,7 +2,7 @@
 tag: History
 outline: 13
 timeline: boom
-clicks: 3
+clicks: 4
 concepts: ['Neural network']
 ---
 

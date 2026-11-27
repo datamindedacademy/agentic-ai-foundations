@@ -6,11 +6,12 @@ outline: 42
 
 # Coding agents
 
-<div class="grid grid-cols-4 gap-3 mt-3">
-<div v-click="1" class="pn"><div class="hd"><span class="i-ph-rocket-launch-bold ico"></span> Fast adopters</div>Developers are tech people. They try new tools early and share what works.</div>
-<div v-click="2" class="pn"><div class="hd"><span class="i-ph-brackets-curly-bold ico"></span> Structured languages</div>Strict syntax and clear conventions make code easy for an agent to read and write.</div>
-<div v-click="3" class="pn"><div class="hd"><span class="i-ph-check-circle-bold ico"></span> Verifiable outcome</div>Tests, compilers and linters say pass or fail, so the agent checks its own work.</div>
-<div v-click="4" class="pn"><div class="hd"><span class="i-ph-books-bold ico"></span> Plenty of examples</div>Open-source code, documentation and Stack Overflow filled the training data.</div>
+<div v-click="1" class="cap mt0">Why?</div>
+<div class="grid grid-cols-4 gap-3">
+<div v-click="1" class="pn"><div class="hd"><span class="i-ph-rocket-launch-bold ico"></span> Fast adopters</div></div>
+<div v-click="2" class="pn"><div class="hd"><span class="i-ph-brackets-curly-bold ico"></span> Structured languages</div></div>
+<div v-click="3" class="pn"><div class="hd"><span class="i-ph-check-circle-bold ico"></span> Verifiable outcome</div></div>
+<div v-click="4" class="pn"><div class="hd"><span class="i-ph-books-bold ico"></span> Plenty of examples</div></div>
 </div>
 <div v-click="5" class="cap">The developer desktop, step by step</div>
 <div class="strip">
@@ -49,7 +50,7 @@ outline: 42
 
 <style>
 .pn { padding: 0.6rem 0.8rem; background: var(--dm-card); border: 1px solid var(--dm-card-border); border-radius: 10px; font-size: 0.7rem; line-height: 1.4; }
-.pn .hd { font-weight: 700; display: flex; align-items: center; gap: 0.35rem; margin-bottom: 0.25rem; font-size: 0.72rem; }
+.pn .hd { font-weight: 700; display: flex; align-items: center; gap: 0.35rem; font-size: 0.72rem; }
 .pn .hd .ico { color: var(--dm-purple); font-size: 1rem; }
 .strip { display: grid; grid-template-columns: 1fr 1rem 1fr 1rem 1fr 1rem 1fr 1rem 1fr; gap: 0.2rem; align-items: center; }
 .strip img { width: 100%; }
@@ -65,6 +66,7 @@ outline: 42
 .strip .tlc.future { border-top-color: transparent; background: linear-gradient(var(--dm-purple), var(--dm-purple)) 0 0 / 50% 2px no-repeat, repeating-linear-gradient(90deg, var(--dm-purple) 0 7px, transparent 7px 14px) 100% 0 / 50% 2px no-repeat; background-origin: border-box; }
 .strip .tlc.future i { top: -0.33rem; }
 .strip .ar2 { border-top: 2px solid var(--dm-purple); align-self: start; margin: 0 -0.25rem; }
+.cap.mt0 { margin-top: 0.4rem; }
 .cap { font-size: 0.7rem; font-weight: 700; color: var(--dm-muted); margin: 1.6rem 0 0.4rem; text-transform: uppercase; letter-spacing: 0.05em; }
 </style>
 

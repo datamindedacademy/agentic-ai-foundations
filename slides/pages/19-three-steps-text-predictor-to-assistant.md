@@ -4,7 +4,7 @@ outline: 20
 timeline: gpt3
 ---
 
-# Three steps turn a text predictor into an assistant
+# Training an LLM in 3 steps
 
 <div class="steps19 mt-2">
 <div v-click="1" class="st">

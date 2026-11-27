@@ -16,7 +16,7 @@ timeline: tools
   "tools": [{ "name": "run_sql",
     "description": "Run a read-only SQL query on the sales database and return the rows.",
     "parameters": { "query": "the SQL query to run" } }],
-  "messages": [ { "role": "system", ... },
+  "messages": [
     { "role": "user", "content": "Net revenue per region last quarter?" } ] }
 ```
 
@@ -24,7 +24,7 @@ timeline: tools
 <div v-click class="row"><div><div class="bub step"><span class="i-ph-gear-six-bold ico"></span><div><div class="who">LLM, not shown to Sofie</div>Asks to run run_sql</div></div></div><div class="dir">←</div><div>
 
 ```json {1-3}
-{ "role": "assistant", "tool_calls": [{ "id": "call_1", "name": "run_sql",
+{ "role": "assistant", "tool_calls": [{ "name": "run_sql",
     "arguments": { "query": "SELECT region, SUM(revenue) AS revenue, MAX(target) AS target
                              FROM sales WHERE quarter = '2026-Q3' GROUP BY region" } }],
   "finish_reason": "tool_calls" }
@@ -33,11 +33,12 @@ timeline: tools
 </div></div>
 <div v-click class="row"><div><div class="bub step"><span class="i-ph-database-bold ico"></span><div><div class="who">Harness, not shown to Sofie</div>Runs the query</div></div></div><div class="dir">→</div><div>
 
-```json {3-4}
-{ "model": "gpt-4.1-mini", "tools": [ run_sql ],
-  "messages": [ system, user, assistant tool_calls,
-    { "role": "tool", "tool_call_id": "call_1",
-      "content": "region,revenue,target\nBenelux,4.2,4.1\nFrance,2.4,2.7" } ] }
+```json {2-5}
+{ "model": "gpt-4.1-mini", "tools": [ run_sql ], "messages": [
+  { "role": "user", "content": "Net revenue per region last quarter?" },
+  { "role": "assistant", "tool_calls": [{ "name": "run_sql", "arguments": { ... } }] },
+  { "role": "tool",
+    "content": "region,revenue,target\nBenelux,4.2,4.1\nFrance,2.4,2.7" } ] }
 ```
 
 </div></div>
@@ -69,9 +70,9 @@ timeline: tools
 
 <!--
 Back to Sofie's question from the talk to your data module: net revenue per region last quarter. A bare LLM cannot know this (see the chatbot slide). With a tool it can.
-Step 1: the harness sends her question as before, plus a list of tools the model may use. Here one tool: run_sql, with a name, a description and a JSON schema of its parameters. The model only sees this description, never the database itself.
+Step 1: the harness sends her question as before (the system prompt is left out here to keep it short), plus a list of tools the model may use. Here one tool: run_sql, with a name, a description and a JSON schema of its parameters. The model only sees this description, never the database itself.
 Step 2: the model does not answer. It returns a tool call: run the tool run_sql with this SQL query. The finish_reason tool_calls tells the harness that it has work to do. In the real API the arguments arrive as a JSON string.
-Step 3: the harness, not the model, runs the query on the sales database and sends a new request: the full history, the tool call and a new message with role tool that holds the result.
+Step 3: the harness, not the model, runs the query on the sales database and sends a new request. As on the chatbot slide, the context grows: Sofie's question, the tool call and a new message with role tool that holds the result. Every message is sent again.
 Step 4: now the model has the numbers in its context and writes the answer for Sofie. Steps 2 and 3 stay invisible to her.
 This is the key idea of tools: the model only decides which tool to call with which input. The harness executes it, and decides what is allowed: a read-only user, only certain tables, approval before anything is changed.
 The numbers and the query are illustrative.

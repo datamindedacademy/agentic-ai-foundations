@@ -5,7 +5,7 @@ timeline: agents
 ---
 
 
-# AI gets embraced
+# If you don't want to choose
 
 <div class="grid grid-cols-3 gap-3 mt-1">
 <div class="integ"><div class="integ-img"><img src="/img/integ-claude-welcome.png" alt="Welcome screen of the Claude app: Good evening, with a message box asking how Claude can help"></div><div><div class="text-xs dm-muted font-bold uppercase tracking-wide">Chat app</div><div class="font-bold">Claude</div></div></div>

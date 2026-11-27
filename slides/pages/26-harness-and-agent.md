@@ -39,7 +39,6 @@ concepts: ['Agent', 'Harness', 'Tool']
 <div class="hd"><span class="i-ph-hand-bold"></span> Hands: make changes</div>
 <div class="text-xs">Send an email, update a CRM record, create a ticket, run code.</div>
 </div>
-<div v-click="5" class="ctx-part navy">Tools make the agent agentic: it no longer only talks, it looks things up and acts.</div>
 </div>
 </div>
 

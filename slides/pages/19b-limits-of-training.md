@@ -4,7 +4,7 @@ outline: 20
 timeline: gpt3
 ---
 
-# A trained LLM has three limits
+# An LLM has limits
 
 <div class="lim20 mt-2">
 <div v-click="1" class="lc">

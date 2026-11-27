@@ -3,6 +3,7 @@ tag: Timeline
 outline: 18
 timeline: transformer
 source: '<a href="https://en.wikipedia.org/wiki/Attention_Is_All_You_Need">Attention Is All You Need</a> (Wikipedia)'
+concepts: ['Transformer']
 ---
 
 # The transformer lets every word look at every other word

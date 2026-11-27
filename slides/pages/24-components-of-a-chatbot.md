@@ -28,10 +28,6 @@ concepts: ['Context window']
 </div>
 <div class="text-xs dm-muted mt-2">After every turn the orchestration stores the full list in memory, one record per session.</div>
 </div>
-<div v-click="5" class="ctx-part">
-<div class="hd"><span class="i-ph-frame-corners-bold"></span> The context window</div>
-<div class="text-xs">The maximum number of tokens an LLM can handle in one call. When the context grows past it, the orchestration trims or summarises the oldest turns.</div>
-</div>
 </div>
 </div>
 

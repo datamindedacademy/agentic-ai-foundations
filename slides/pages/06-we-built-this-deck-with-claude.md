@@ -9,17 +9,14 @@ outline: 7
 <div class="grid mt-2" style="grid-template-columns: 0.9fr 1.3rem 1.6fr 1.3rem 0.95fr; gap: 0.3rem">
 <div v-click="1" class="pn">
 <div class="hd"><span class="i-ph-list-bullets-bold ico"></span> 1. We write an outline</div>
-One section per slide: title, narrative, visual and sources. The outline is the source of truth.
 </div>
 <div v-click="2" class="arrow"><span class="i-ph-caret-right-bold"></span></div>
 <div v-click="2" class="pn">
 <div class="hd"><span class="i-ph-robot-bold ico"></span> 2. Claude Code builds the slides</div>
-The skill <b>academy-slides</b> is the workflow: one outline section becomes one Slidev slide, in the Dataminded theme. MCP servers bring the sources.
 </div>
 <div v-click="3" class="arrow"><span class="i-ph-caret-right-bold"></span></div>
 <div v-click="3" class="pn">
 <div class="hd"><span class="i-ph-arrows-clockwise-bold ico"></span> 3. We review in a loop</div>
-A script checks slides against the outline, screenshots show broken layouts, we give feedback in chat.
 </div>
 </div>
 
@@ -32,7 +29,7 @@ A script checks slides against the outline, screenshots show broken layouts, we 
 
 <style>
 .pn { padding: 0.5rem 0.8rem; background: var(--dm-card); border: 1px solid var(--dm-card-border); border-radius: 10px; font-size: 0.7rem; line-height: 1.4; }
-.pn .hd { font-weight: 700; display: flex; align-items: center; gap: 0.4rem; margin-bottom: 0.3rem; font-size: 0.74rem; }
+.pn .hd { font-weight: 700; display: flex; align-items: center; gap: 0.4rem; font-size: 0.74rem; }
 .pn .hd .ico { color: var(--dm-purple); font-size: 1.05rem; }
 .tools { display: flex; align-items: center; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.7rem; }
 .tools .tl { font-size: 0.7rem; font-weight: 700; color: var(--dm-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-right: 0.3rem; }

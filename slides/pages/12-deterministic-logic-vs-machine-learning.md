@@ -2,14 +2,14 @@
 tag: History
 outline: 13
 timeline: boom
-source: '<a href="https://www.kaggle.com/c/titanic">Kaggle: Titanic</a>'
+source: '<a href="https://www.kaggle.com/c/titanic">Kaggle: Titanic</a>. Photo: F.G.O. Stuart, 1912 (<a href="https://commons.wikimedia.org/wiki/File:RMS_Titanic_3.jpg">Wikimedia Commons</a>, public domain)'
 concepts: ['Machine learning']
 ---
 
 
 # Deterministic logic vs machine learning
 
-<img src="/img/kaggle-titanic.jpg" class="absolute h-14 rounded shadow" style="top: -1.2rem; right: 0" alt="Kaggle Titanic competition banner">
+<img src="/img/titanic-1912.jpg" class="absolute rounded shadow" style="top: -1.05rem; right: 7rem; height: 3.3rem" alt="Black and white photo of the RMS Titanic at sea, Southampton, April 1912">
 
 <div class="grid gap-2 -mt-1 d12" style="grid-template-columns: minmax(0, 1fr)">
 <Card v-click="1" title="Exact logic: a human writes the rules" class="!h-auto">
@@ -103,5 +103,5 @@ Machine learning flips this: give the algorithm the data and the answers (who su
 When the data changes, retrain the model instead of rewriting the rules.
 The trade-off: a model is probabilistic. It is right most of the time, never all of the time, and it is harder to explain why it made a decision.
 The schematics are redrawn in the deck's own style after GeeksforGeeks (Traditional Programming vs Machine Learning).
-References: Kaggle: Titanic (https://www.kaggle.com/c/titanic). Diagrams after GeeksforGeeks (https://www.geeksforgeeks.org/machine-learning/traditional-programming-vs-machine-learning/)
+References: Kaggle: Titanic (https://www.kaggle.com/c/titanic). Photo of the Titanic leaving Southampton, F.G.O. Stuart, 1912, public domain (https://commons.wikimedia.org/wiki/File:RMS_Titanic_3.jpg). Diagrams after GeeksforGeeks (https://www.geeksforgeeks.org/machine-learning/traditional-programming-vs-machine-learning/)
 -->

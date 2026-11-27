@@ -2,6 +2,7 @@
 tag: The LLM
 outline: 19
 timeline: transformer
+concepts: ['LLM']
 ---
 
 
