@@ -4,7 +4,7 @@ outline: 7
 ---
 
 
-# We built this deck with Claude Code, Slidev and a skill
+# This deck was created with the help of AI
 
 <div class="grid mt-2" style="grid-template-columns: 0.9fr 1.3rem 1.6fr 1.3rem 0.95fr; gap: 0.3rem">
 <div v-click="1" class="pn">

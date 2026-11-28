@@ -9,13 +9,13 @@ concepts: ['Reinforcement learning']
 
 
 <div class="grid grid-cols-2 gap-8 mt-3 items-center">
-<div>
+<div v-click="1">
 <div class="rl">
 <div class="nd a1" style="left: 0; top: 1.8rem"><span class="i-ph-grid-four-bold"></span><span>Board state</span></div>
-<div class="nd ag" style="left: 7.4rem; top: 1.2rem"><span class="i-ph-brain-bold"></span><span>Model</span><small>AlphaGo</small></div>
+<div class="nd ag" style="left: 7.4rem; top: 1.2rem"><span v-if="$clicks < 2" class="i-ph-robot-bold"></span><span v-else class="i-ph-brain-bold"></span><span>{{ $clicks < 2 ? 'Agent' : 'Model' }}</span><small>AlphaGo</small></div>
 <div class="nd a1" style="left: 16.8rem; top: 1.8rem"><span class="i-ph-hand-pointing-bold"></span><span>Next move</span></div>
 <svg viewBox="0 0 24 14" class="rl-svg"><g style="fill:none;stroke:#080635;stroke-width:0.09"><line x1="5.7" y1="3.5" x2="7.3" y2="3.5"/><path d="M7.0 3.25 L7.35 3.5 L7.0 3.75"/><line x1="15.1" y1="3.5" x2="16.7" y2="3.5"/><path d="M16.4 3.25 L16.75 3.5 L16.4 3.75"/></g></svg>
-<div v-click="1" class="rl-loop">
+<div v-click="2" class="rl-loop">
 <svg viewBox="0 0 24 14" class="rl-svg"><g style="fill:none;stroke:#080635;stroke-width:0.09"><path d="M19.6 5.3 L19.6 10.8 L15.3 10.8"/><path d="M15.6 10.55 L15.25 10.8 L15.6 11.05"/><path d="M7.2 10.8 L2.8 10.8 L2.8 5.4"/><path d="M2.55 5.7 L2.8 5.35 L3.05 5.7"/></g>
 </svg>
 <div class="nd a1" style="left: 7.4rem; top: 9rem; width: 7.6rem"><span class="i-ph-game-controller-bold"></span><span>Environment</span><small>the Go game</small></div>
@@ -23,8 +23,8 @@ concepts: ['Reinforcement learning']
 </div>
 </div>
 <div class="flex flex-col gap-3">
-<div><img src="/img/alphago-match.png" class="w-full rounded-lg object-cover" style="height: 7.5rem" alt="AlphaGo against Lee Sedol: the Go board and Lee Sedol during the 2016 Google DeepMind Challenge Match"><div class="text-xs dm-muted text-center mt-1">AlphaGo vs Lee Sedol, March 2016 (DeepMind)</div></div>
-<div v-click="2" class="flex flex-col gap-2">
+<div class="pic" :class="{ big: $clicks === 0 }"><img src="/img/alphago-match.png" class="w-full rounded-lg object-cover" style="height: 7.5rem" alt="AlphaGo against Lee Sedol: the Go board and Lee Sedol during the 2016 Google DeepMind Challenge Match"><div class="text-xs dm-muted text-center mt-1">AlphaGo vs Lee Sedol, March 2016 (DeepMind)</div></div>
+<div v-click="3" class="flex flex-col gap-2">
 <div class="mc"><b>Deep Blue (1997)</b>Search plus rules from experts. Chess.</div>
 <div class="mc"><b>AlphaGo (2016)</b>Learned by playing itself. Go, 4-1 against Lee Sedol. Move 37: a move no human would play.</div>
 <div class="mc"><b>LLMs (2022 and later)</b>Reinforcement learning was applied to train LLMs: human feedback for ChatGPT, checkable answers for reasoning models.</div>
@@ -44,9 +44,13 @@ concepts: ['Reinforcement learning']
 .nd.a1 { position: absolute; width: 5.6rem; height: 3.4rem; }
 .nd.ag { position: absolute; width: 7.6rem; height: 4.6rem; border-color: var(--dm-purple); }
 .nn { width: 3.6rem; height: 2.2rem; }
+/* First state: the match photo large in the middle; on click 1 it slides to its place in the right column. */
+.pic { position: relative; z-index: 5; transition: transform 0.6s ease; transform-origin: center; }
+.pic.big { transform: translate(-13.7rem, 6rem) scale(1.9); }
 </style>
 
 <!--
+First the photo on its own: AlphaGo against Lee Sedol, March 2016. Then the setup: an agent sees the board state and picks the next move. On the next click the agent turns out to be a model, trained in a loop with the environment.
 Deep learning needs labelled examples. Many problems have none: nobody can label the best move in Go. Reinforcement learning (RL) works without labels. An agent acts in an environment, gets a reward when it does well and learns by trial and error which actions pay off.
 Go is the test case. It has more possible positions than atoms in the universe, so the search with expert rules that won chess in 1997 cannot work.
 DeepMind's AlphaGo first learned from human games, then played millions of games against itself and improved from the results. In March 2016 it beat Lee Sedol, one of the best players ever, 4-1. In game 2 it played move 37, a move no human would play and that experts first took for a mistake.

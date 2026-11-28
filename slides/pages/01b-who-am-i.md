@@ -11,8 +11,8 @@ outline: 2
 <div class="name">Stefan Van Raemdonck</div>
 <div class="role">Team lead at Dataminded · since 2024</div>
 <div class="lb">Ask me about</div>
-<div class="chips">
-<span class="hi"><span class="i-ph-star-bold"></span>Data products</span><span>Databricks</span><span>Data strategy</span>
+<div class="chips sm">
+<span>Data products</span><span>Databricks</span><span>Data strategy</span><span>Cars</span><span>Semiconductors</span><span>3D printing</span><span>Airplanes</span>
 </div>
 <div class="lb">AI I use every day</div>
 <div class="chips">
@@ -39,9 +39,12 @@ outline: 2
 .me .fun { display: flex; align-items: center; gap: 0.45rem; font-size: 1.1rem; color: var(--dm-navy); }
 .me .fun [class^="i-ph"] { color: var(--dm-purple); font-size: 1.4rem; }
 .me .chips .lg { width: 1.1rem; height: 1.1rem; }
+.me .chips.sm { gap: 0.35rem; }
+.me .chips.sm > span { padding: 0.15rem 0.6rem; font-size: 0.8rem; gap: 0.25rem; }
+.me .chips.sm [class^="i-ph"] { font-size: 0.95rem; }
 </style>
 
 <!--
 Short intro, one minute, same format as Jonny's intro before the lab (slide 49). Who I am, what to ask me about, the AI tools I use every day and one fun fact.
-Team lead at Dataminded since 2024. Ask me about data products, Databricks and data strategy. Every day I use Claude Code, GitHub Copilot and Hermes. Fun fact: I like LEGO.
+Team lead at Dataminded since 2024. Ask me about data products, Databricks and data strategy, or about cars, semiconductors, 3D printing and airplanes. Every day I use Claude Code, GitHub Copilot and Hermes. Fun fact: I like LEGO.
 -->

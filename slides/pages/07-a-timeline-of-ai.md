@@ -3,7 +3,7 @@ layout: section
 outline: 8
 ---
 
-# A timeline of AI
+# How did we get here?
 
 From the Turing test to agents, one problem and one solution at a time
 

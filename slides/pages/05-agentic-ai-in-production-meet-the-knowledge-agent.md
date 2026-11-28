@@ -11,7 +11,7 @@ outline: 6
 <div class="pill"><span class="i-ph-lock-key-bold ico"></span><div><b>The organisation</b> keeps information as closed as necessary, as open as possible</div></div>
 </div>
 
-<svg class="dg" viewBox="0 0 860 345" style="max-height: 14.5rem; margin: 0 auto; display: block">
+<svg v-click="1" class="dg" viewBox="0 0 860 345" style="max-height: 14.5rem; margin: 0 auto; display: block">
   <defs>
     <marker id="arr-09" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#080635"/></marker>
   </defs>
@@ -101,7 +101,7 @@ outline: 6
 </svg>
 
 <div class="mt-3" style="margin-right: 4.5rem">
-<div v-click="1" class="big">
+<div v-click="2" class="big">
 <div class="num">80%</div>
 <div class="lbl">of the work is engineering: scalable, secure, connected to data, observable</div>
 </div>

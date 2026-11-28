@@ -45,8 +45,8 @@ This is a first version. Every slide below was drafted by Claude from the origin
 - **Title**: Who am I
 - **Narrative**:
   - `[added]` Short intro, one minute, same format as Jonny's intro before the lab (slide 49). Who I am, what to ask me about, the AI tools I use every day and one fun fact.
-- **Visual**: `[added]` Same layout as slide 49. Left: portrait (placeholder circle until the photo is in public/img). Right: "Stefan Van Raemdonck", role line; label "Ask me about" with chips; label "AI I use every day" with chips (Phosphor icon + name); label "Fun fact" and one line. No logos.
-- **TODO**: Stefan to fill in: photo (cut-out PNG like public/img/jonny2.png), role and start year, 3-4 "Ask me about" topics (one highlighted in navy), 3-4 everyday AI tools, fun fact.
+- **Visual**: `[added]` Same layout as slide 49. Left: portrait (placeholder circle until the photo is in public/img). Right: "Stefan Van Raemdonck", role line; label "Ask me about" with smaller chips (Data products, Databricks, Data strategy, Cars, Semiconductors, 3D printing, Airplanes); label "AI I use every day" with chips (Phosphor icon + name); label "Fun fact" and one line. No logos.
+- **TODO**: Stefan to fill in: photo (cut-out PNG like public/img/jonny2.png), role and start year, 3-4 "Ask me about" topics, 3-4 everyday AI tools, fun fact.
 
 ---
 
@@ -104,7 +104,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
   - The solution looks simple on paper. A researcher asks a question in Teams or Copilot. The request passes an API gateway and a firewall and reaches the agent orchestration, which calls the LLM. The agent has one tool, a retrieval API. Before it returns anything, it asks a separate document authorisation service whether the user may see the document. Underneath sits the data layer: state for memory, vectors and raw data for knowledge, and on the side agent tracing for monitoring.
   - The agent orchestration is the dark box, one box in the picture. Later we split the agent into the LLM and the harness around it. Everything around it is engineering: making the system scalable, secure, connected to the data platform, observable and reachable from Microsoft clients. The team's own summary: GenAI is 80% engineering. The full architecture comes back in the session Agents in production.
   - The second half of the work is users. Two test sessions with users shaped the product. After the first session in January we added HR data and improved retrieval and the agent. We tested again in March. A plan for testing and a structured way to collect feedback matter as much as the model.
-- **Visual**: Everything is visible when the slide appears, except the 80% box, which comes in on one click. 1. Two requirement pills side by side: "Users: easily find relevant information" and "Organisation: keep information as closed as necessary, as open as possible". 2. The production architecture diagram from slide 9 of the Agents in production deck: actor and client (Teams / Copilot 365) as entrypoint, ingress (API gateway, firewall), the agent orchestration (dark box) with the LLM endpoints, the retrieval API as the tool with the document authorisation service (access control), and underneath observability (agent tracing) and the data layer (state, vectors, raw data). 3. On one click, a navy bar: a big "80%" with "of the work is engineering: scalable, secure, connected to data, observable". The feedback loop (January session, improve, March session) was removed.
+- **Visual**: The requirement pills are visible when the slide appears; the architecture diagram comes in on the first click and the 80% box on the second. 1. Two requirement pills side by side: "Users: easily find relevant information" and "Organisation: keep information as closed as necessary, as open as possible". 2. The production architecture diagram from slide 9 of the Agents in production deck: actor and client (Teams / Copilot 365) as entrypoint, ingress (API gateway, firewall), the agent orchestration (dark box) with the LLM endpoints, the retrieval API as the tool with the document authorisation service (access control), and underneath observability (agent tracing) and the data layer (state, vectors, raw data). 3. On one click, a navy bar: a big "80%" with "of the work is engineering: scalable, secure, connected to data, observable". The feedback loop (January session, improve, March session) was removed.
 - **Linked content**:
   - Knowledge agent case study, Dataminded Google Slides deck (internal): requirements slide, architecture slide, feedback slides
 - **TODO**: `[verify]` that we may show the architecture in a training. The diagram is taken from slide 9 of the Agents in production deck. `[verify]` with whoever owns the client relationship that the 80% figure may be shown; the Agents in production deck has nothing on it. That deck still calls the example "Atlas" and may be renamed to match.
@@ -114,7 +114,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 ## 7. How this deck is generated
 
 - **Section**: Dataminded examples
-- **Title**: We built this deck with Claude Code, Slidev and a skill
+- **Title**: This deck was created with the help of AI
 - **Narrative**:
   - We built this deck with Claude Code, Slidev and a skill that holds the workflow. The result is the deck you are looking at: the slides at the bottom are a selection of its own pages, rendered by Slidev.
   - Step 1, the outline. For every slide we write a section in outline.md: the title, what we say, what is on the slide, the sources and open questions. A short meta file holds the course goals. The outline is the source of truth. The rule is plain: change the outline first, never edit the slides on their own.
@@ -131,6 +131,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 ## 8. A timeline of AI
 
 - **Section**: Timeline
+- **Title**: How did we get here?
 - **Type**: Section divider
 - **Narrative**:
   - From here to the end of the agents part the story is one timeline. A strip at the top of every slide shows where we are. Each milestone solves a problem that the previous one left open, and creates the next problem.
@@ -287,7 +288,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
   - Go is the test case. It has more possible positions than atoms in the universe, so the search with expert rules that won chess in 1997 cannot work.
   - DeepMind's AlphaGo first learned from human games, then played millions of games against itself and improved from the results. In March 2016 it beat Lee Sedol, one of the best players ever, 4-1. In game 2 it played move 37, a move no human would play and that experts first took for a mistake.
   - Why it matters here: reinforcement learning was applied to train LLMs, and it returns twice in this story. ChatGPT is tuned with human feedback (RLHF), and reasoning models learn to think with RL on problems that have a checkable answer.
-- **Visual**: Left, drawn in HTML/CSS in the schema style: the starting point is the model alone: "Board state" → Model (AlphaGo, with a small neural network icon) → "Next move". Right, also visible from the start: the photo of the match (AlphaGo vs Lee Sedol, DeepMind) with caption. On the first click the reinforcement learning (training) loop appears around the model: the move goes to the Environment (the Go game), which returns the new board and the reward (win or loss) to the model. On the second click three cards appear: Deep Blue 1997, AlphaGo 2016 (with the Move 37 note) and LLMs 2022 and later: "Reinforcement learning was applied to train LLMs: human feedback for ChatGPT, checkable answers for reasoning models."
+- **Visual**: On entry only the photo of the match (AlphaGo vs Lee Sedol, DeepMind) with caption, large in the middle of the slide. Click 1: the photo slides to its place top right, and on the left, drawn in HTML/CSS in the schema style, "Board state" → Agent (AlphaGo, robot icon) → "Next move" appears. Click 2: the agent box becomes Model (brain icon) and the reinforcement learning (training) loop appears around it: the move goes to the Environment (the Go game), which returns the new board and the reward (win or loss) to the model. Click 3: three cards appear under the photo: Deep Blue 1997, AlphaGo 2016 (with the Move 37 note) and LLMs 2022 and later: "Reinforcement learning was applied to train LLMs: human feedback for ChatGPT, checkable answers for reasoning models."
 - **Linked content**:
   - `[added]` Silver et al., [Mastering the game of Go with deep neural networks and tree search](https://www.nature.com/articles/nature16961) (Nature, 2016)
   - `[added]` [AlphaGo, the movie](https://www.youtube.com/watch?v=WXuK6gekU1Y) (DeepMind, free on YouTube)
@@ -383,7 +384,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 ## 20. How an LLM is trained: three steps
 
 - **Section**: The LLM
-- **Timeline**: gpt3
+- **Timeline**: transformer
 - **Title**: Training an LLM in 3 steps
 - **Narrative**:
   - The recipe is the one OpenAI described for InstructGPT in 2022, and the basis for ChatGPT. Each step fixes a problem of the step before.

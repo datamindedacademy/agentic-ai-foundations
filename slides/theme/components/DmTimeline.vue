@@ -12,7 +12,6 @@ const milestones = [
   { key: 'deepblue', year: '1997', label: 'Deep Blue' },
   { key: 'boom', year: '2012', label: 'AI boom' },
   { key: 'transformer', year: '2017', label: 'Transformer' },
-  { key: 'gpt3', year: '2020', label: 'GPT-3' },
   { key: 'chatgpt', year: '2022', label: 'ChatGPT' },
   { key: 'tools', year: '2023', label: 'Tools' },
   { key: 'reasoning', year: '2024', label: 'Reasoning' },

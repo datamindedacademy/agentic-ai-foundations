@@ -1,7 +1,7 @@
 ---
 tag: The LLM
 outline: 20
-timeline: gpt3
+timeline: transformer
 ---
 
 # An LLM has limits
