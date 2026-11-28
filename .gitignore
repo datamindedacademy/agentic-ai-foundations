@@ -7,3 +7,12 @@ dist/
 *.pptx
 .slidev/
 .render-*.md
+
+# Harness lab
+.env
+.j5/
+*.mitm
+flows/
+!slides/ai-foundations.pdf
+.DS_Store
+!slides/ai-foundations-review.pdf

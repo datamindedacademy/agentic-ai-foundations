@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "slidev slides.md --open",
     "build": "slidev build slides.md",
-    "pdf": "slidev export slides.md --output ai-foundations.pdf --timeout 60000",
+    "pdf": "slidev export slides.md --output ai-foundations.pdf --timeout 120000 --wait 30000",
     "pptx": "slidev export slides.md --format pptx --output ai-foundations.pptx --timeout 60000"
   },
   "devDependencies": {

@@ -4,7 +4,24 @@
   "features": {
     "ghcr.io/va-h/devcontainers-features/uv:1": {}
   },
-  "postCreateCommand": "uv sync",
+  // Codespaces asks for this when the codespace is created; same name as in agent-evaluation, so one
+  // secret covers the week. It's optional: skipped, J5 falls back to the key in lab/.env.
+  "secrets": {
+    "LLM_API_KEY": {
+      "description": "Your OpenRouter workshop key (sk-or-v1-...), from the card the trainer hands out."
+    }
+  },
+  // Root project, plus the two environments of the harness lab: J5 (lab/agent) and mitmproxy (lab/proxy).
+  // The Anthropic SDK reads ANTHROPIC_API_KEY: every shell copies LLM_API_KEY into it when the secret is set.
+  "postCreateCommand": "uv sync && uv sync --project lab/agent && uv sync --project lab/proxy && ([ -f lab/.env ] || cp lab/.env.example lab/.env) && echo '[ -n \"$LLM_API_KEY\" ] && export ANTHROPIC_API_KEY=\"$LLM_API_KEY\"' >> ~/.bashrc",
+  // Open VS Code only once setup is done, so the first terminal finds every environment installed.
+  "waitFor": "postCreateCommand",
+  // 8080: the proxy the agent talks to. 8082: the live call viewer.
+  "forwardPorts": [8080, 8082],
+  "portsAttributes": {
+    "8080": { "label": "proxy", "onAutoForward": "silent" },
+    "8082": { "label": "call viewer", "onAutoForward": "openBrowser" }
+  },
   "customizations": {
     "vscode": {
       "extensions": ["ms-python.python", "ms-toolsai.jupyter", "charliermarsh.ruff"]

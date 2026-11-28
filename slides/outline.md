@@ -39,7 +39,46 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 2. Example 1: Slack shares to Knowledge Hub
+## 2. Who am I (Stefan)
+
+- **Section**: Introduction
+- **Title**: Who am I
+- **Narrative**:
+  - `[added]` Short intro, one minute, same format as Jonny's intro before the lab (slide 49). Who I am, what to ask me about, the AI tools I use every day and one fun fact.
+- **Visual**: `[added]` Same layout as slide 49. Left: portrait (placeholder circle until the photo is in public/img). Right: "Stefan Van Raemdonck", role line; label "Ask me about" with smaller chips (Data products, Databricks, Data strategy, Cars, Semiconductors, 3D printing, Airplanes); label "AI I use every day" with chips (Phosphor icon + name); label "Fun fact" and one line. No logos.
+- **TODO**: Stefan to fill in: photo (cut-out PNG like public/img/jonny2.png), role and start year, 3-4 "Ask me about" topics, 3-4 everyday AI tools, fun fact.
+
+---
+
+## 3. The week
+
+- **Section**: Introduction
+- **Title**: The week: where each topic gets its depth
+- **Narrative**:
+  - Overview of the week: where the topics of this session come back in depth. The same slide returns near the end. Today is the morning of day one. We start with the foundations and build a small harness of our own.
+  - Monday afternoon and Tuesday morning: context engineering, including RAG and building with MCP and skills. This is where the context window, tools and MCP from this session get hands-on.
+  - Tuesday afternoon: Talk to your data, with the roles and the difficulties we just touched on.
+  - Wednesday: agent evaluation in the morning, agents in production in the afternoon: tracing, cost, security and gateways.
+  - Thursday morning: agentic SDLC, the coding agents and the software life cycle from the last section. Thursday afternoon and Friday morning: the capstone, where you build your own agent. Friday afternoon: outlook and hot topics.
+- **Visual**: A dashed label "To be checked" in the header row. A week grid: columns Mon to Fri, rows Morning and Afternoon. Monday morning "Agentic AI foundations and your own harness" is highlighted in navy with the label "You are here". Cells: Mon afternoon Context engineering and RAG; Tue morning Context engineering: MCP and skills; Tue afternoon Talk to your data; Wed morning Agent evaluation; Wed afternoon Agents in production; Thu morning Agentic SDLC; Thu afternoon and Fri morning Capstone (purple outline); Fri afternoon Outlook and hot topics. Below, a muted line: "Context engineering runs from Monday afternoon to Tuesday morning. The capstone runs from Thursday afternoon to Friday morning."
+- **Linked content**:
+  - [Agentic AI Engineering Bootcamp](https://www.dataminded.com/academy/agentic-ai-bootcamp), dataminded.com
+  - Notion: AI Engineering School, Modules (older draft of the week) and the logbook entry "AI Academy: week schedule and module planning" (3 November 2026)
+- **TODO**: `[verify]` the exact slots. The grid follows the module team meeting of 3 November (hours per module, capstone Thursday afternoon to Friday morning, outlook on Friday afternoon). The older draft in Notion has the capstone on Friday and hot topics on Thursday afternoon. The public page lists five days, 30 November to 4 December 2026 in Leuven, without a day-by-day schedule.
+
+---
+
+## 4. Some examples
+
+- **Section**: Dataminded examples
+- **Type**: Section divider
+- **Title**: Some examples
+- **Visual**: Section divider with the title and the subtitle "Two agents we built in practice".
+- **Narrative**: Before the theory, two real examples of agentic AI that we built, so you have something concrete to hang the concepts on.
+
+---
+
+## 5. Example 1: Slack shares to Knowledge Hub
 
 - **Section**: Dataminded examples
 - **Title**: An agent turns Slack shares into curated knowledge
@@ -56,7 +95,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 3. Example 2: the knowledge agent
+## 6. Example 2: the knowledge agent
 
 - **Section**: Dataminded examples
 - **Title**: Agentic AI in production: meet the knowledge agent
@@ -65,42 +104,44 @@ This is a first version. Every slide below was drafted by Claude from the origin
   - The solution looks simple on paper. A researcher asks a question in Teams or Copilot. The request passes an API gateway and a firewall and reaches the agent orchestration, which calls the LLM. The agent has one tool, a retrieval API. Before it returns anything, it asks a separate document authorisation service whether the user may see the document. Underneath sits the data layer: state for memory, vectors and raw data for knowledge, and on the side agent tracing for monitoring.
   - The agent orchestration is the dark box, one box in the picture. Later we split the agent into the LLM and the harness around it. Everything around it is engineering: making the system scalable, secure, connected to the data platform, observable and reachable from Microsoft clients. The team's own summary: GenAI is 80% engineering. The full architecture comes back in the session Agents in production.
   - The second half of the work is users. Two test sessions with users shaped the product. After the first session in January we added HR data and improved retrieval and the agent. We tested again in March. A plan for testing and a structured way to collect feedback matter as much as the model.
-- **Visual**: Everything is visible when the slide appears, except the 80% box, which comes in on one click. 1. Two requirement pills side by side: "Users: easily find relevant information" and "Organisation: keep information as closed as necessary, as open as possible". 2. The production architecture diagram from slide 9 of the Agents in production deck: actor and client (Teams / Copilot 365) as entrypoint, ingress (API gateway, firewall), the agent orchestration (dark box) with the LLM endpoints, the retrieval API as the tool with the document authorisation service (access control), and underneath observability (agent tracing) and the data layer (state, vectors, raw data). 3. On one click, a navy bar: a big "80%" with "of the work is engineering: scalable, secure, connected to data, observable". The feedback loop (January session, improve, March session) was removed.
+- **Visual**: The requirement pills are visible when the slide appears; the architecture diagram comes in on the first click and the 80% box on the second. 1. Two requirement pills side by side: "Users: easily find relevant information" and "Organisation: keep information as closed as necessary, as open as possible". 2. The production architecture diagram from slide 9 of the Agents in production deck: actor and client (Teams / Copilot 365) as entrypoint, ingress (API gateway, firewall), the agent orchestration (dark box) with the LLM endpoints, the retrieval API as the tool with the document authorisation service (access control), and underneath observability (agent tracing) and the data layer (state, vectors, raw data). 3. On one click, a navy bar: a big "80%" with "of the work is engineering: scalable, secure, connected to data, observable". The feedback loop (January session, improve, March session) was removed.
 - **Linked content**:
   - Knowledge agent case study, Dataminded Google Slides deck (internal): requirements slide, architecture slide, feedback slides
 - **TODO**: `[verify]` that we may show the architecture in a training. The diagram is taken from slide 9 of the Agents in production deck. `[verify]` with whoever owns the client relationship that the 80% figure may be shown; the Agents in production deck has nothing on it. That deck still calls the example "Atlas" and may be renamed to match.
 
 ---
 
-## 4. How this deck is generated
+## 7. How this deck is generated
 
 - **Section**: Dataminded examples
-- **Title**: We built this deck with Claude Code, Slidev and a skill
+- **Title**: This deck was created with the help of AI
 - **Narrative**:
   - We built this deck with Claude Code, Slidev and a skill that holds the workflow. The result is the deck you are looking at: the slides at the bottom are a selection of its own pages, rendered by Slidev.
   - Step 1, the outline. For every slide we write a section in outline.md: the title, what we say, what is on the slide, the sources and open questions. A short meta file holds the course goals. The outline is the source of truth. The rule is plain: change the outline first, never edit the slides on their own.
   - Step 2, Claude Code builds the slides. The project skill academy-slides is the workflow written down: one outline section becomes one Slidev slide, which layouts and components the Dataminded theme offers, and the order of the steps. The writing skills add the rules for action titles, one message per slide and the tone of voice. MCP servers bring the sources: the Knowledge Hub for talks, blogs and courses, and Google Slides for earlier decks. Slidev turns the Markdown into slides with Vue components.
   - Step 3, the review loop. A Python script checks that every outline section appears as one slide, in the same order and with the same title. Playwright takes screenshots of the rendered slides, so we see text that runs into the source line or a layout that breaks. We review slide by slide and give feedback in chat, for example make the title one line, put the cards under each other or swap two columns.
   - What this shows: the agent does the repeatable work, a script checks it, and a person reviews it. Nothing here replaces the review. Facts such as the harness landscape on the later slides still carry a verify marker until we have checked them. The deck carries a disclaimer that AI helped to create it.
-- **Visual**: Three cards in a row with an arrow between them, each on its own click, without logos. Card 1 "1. We write an outline": one section per slide with title, narrative, visual and sources, the outline as source of truth. Card 2 "2. Claude Code builds the slides": the skill academy-slides is the workflow, one outline section becomes one Slidev slide in the Dataminded theme, MCP servers bring the sources. Card 3 "3. We review in a loop": a script checks slides against the outline, screenshots show broken layouts, feedback in chat. On the fourth click a row "Tools used" with the logos, because most tools serve several steps: Markdown, Claude Code, Slidev, MCP, Google Slides, Python and Playwright. On the fifth click, under the caption "The result: a selection of the slides, rendered by Slidev", a mosaic of 36 slides of this deck in nine columns and four rows (`img/deck-mosaic.png`). Logos from Simple Icons and Slidev. The mosaic is a screenshot of this deck, rebuild it when the slides change.
+- **Visual**: Three cards in a row with an arrow between them, each on its own click, without logos. The cards hold only their headings, no body text; the details live in the speaker notes. Card 1 "1. We write an outline", card 2 "2. Claude Code builds the slides", card 3 "3. We review in a loop". On the fourth click a row "Tools used" with the logos, because most tools serve several steps: Markdown, Claude Code, Slidev, MCP, Google Slides, Python and Playwright. On the fifth click, under the caption "The result: a selection of the slides, rendered by Slidev", a mosaic of 36 slides of this deck in nine columns and four rows (`img/deck-mosaic.png`). Logos from Simple Icons and Slidev. The mosaic is a screenshot of this deck, rebuild it when the slides change.
 - **Linked content**:
   - `[added]` AI Academy repository: `README.md`, `Foundations/outline.md` and the project skill `.claude/skills/academy-slides` (outline format, theme, `check_sync.py`, `contact_sheet.py`)
   - [Slidev](https://sli.dev), the slide framework with the local Dataminded theme in `theme/`
 
 ---
 
-## 5. A timeline of AI
+## 8. A timeline of AI
 
 - **Section**: Timeline
+- **Title**: How did we get here?
 - **Type**: Section divider
 - **Narrative**:
   - From here to the end of the agents part the story is one timeline. A strip at the top of every slide shows where we are. Each milestone solves a problem that the previous one left open, and creates the next problem.
   - The strip grows from slide to slide: milestones we have not reached yet are not shown.
-- **Visual**: Subtitle "From the Turing test to agents, one problem and one solution at a time".
+  - Watch the top right as well: after the last click of a slide a key concept callout appears with the terms to remember, like machine learning here.
+- **Visual**: Subtitle "From the Turing test to agents, one problem and one solution at a time". On one click, top right as on the content slides, an example of the key concept callout ("Machine learning") with the caption "A term to remember" to its left.
 
 ---
 
-## 6. The Turing test
+## 9. The Turing test
 
 - **Section**: Timeline
 - **Timeline**: turing
@@ -119,7 +160,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 7. The perceptron
+## 10. The perceptron
 
 - **Section**: Timeline
 - **Timeline**: perceptron
@@ -138,7 +179,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 8. Deep Blue
+## 11. Deep Blue
 
 - **Section**: Timeline
 - **Timeline**: deepblue
@@ -159,7 +200,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 9. What enabled machine learning
+## 12. What enabled machine learning
 
 - **Section**: History
 - **Timeline**: boom
@@ -188,7 +229,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 10. What is machine learning?
+## 13. What is machine learning?
 
 - **Section**: History
 - **Timeline**: boom
@@ -201,19 +242,20 @@ This is a first version. Every slide below was drafted by Claude from the origin
   - When the data changes, retrain the model instead of rewriting the rules.
   - The trade-off: a model is probabilistic. It is right most of the time, never all of the time, and it is harder to explain why it made a decision.
   - The schematics are redrawn in the deck's own style after GeeksforGeeks (Traditional Programming vs Machine Learning).
-- **Visual**: The Kaggle Titanic banner at the top right, level with the title. Two full-width cards stacked: exact logic on top, machine learning at the bottom. Click order: 1 the top card with its text, 2 its schema, 3 the bottom card with the table, 4 the inputs → model → output schema, 5 the Input/Model/Output and training schema. Each card has the explanation on the left and the schema on the right, drawn in HTML/CSS in the deck's schema style.
+- **Visual**: A black and white photo of the Titanic (`img/titanic-1912.jpg`, F.G.O. Stuart 1912, public domain) level with the title, left of the key concept callout so they do not overlap. Two full-width cards stacked: exact logic on top, machine learning at the bottom. Click order: 1 the top card with its text, 2 its schema, 3 the bottom card with the table, 4 the inputs → model → output schema, 5 the Input/Model/Output and training schema. Each card has the explanation on the left and the schema on the right, drawn in HTML/CSS in the deck's schema style.
   - Top card "Exact logic: a human writes the rules": left the Python rule and "Every exception needs a new rule."; right Input → Program → Output.
   - Bottom card "Machine learning: the algorithm learns from examples": left the Titanic table (two example passengers) and, below it, a small schema: three input chips ("female (0 or 1)", "age", "fare") → a Model box with the brain icon → "survived (0 or 1)", kept close together. Right: Input → Model → Output, and below it Data → Training → Model (labelled "trained"), the Model box with a purple outline.
   - `[verify]` The diagrams are redrawn after GeeksforGeeks (Traditional Programming vs Machine Learning).
 - **Linked content**:
   - `[added]` [Kaggle: Titanic, machine learning from disaster](https://www.kaggle.com/c/titanic)
+  - `[added]` [RMS Titanic leaving Southampton, 1912](https://commons.wikimedia.org/wiki/File:RMS_Titanic_3.jpg), Wikimedia Commons, public domain: photo on the slide
   - `[added]` [How likely was one to survive on the Titanic?](https://hackernoon.com/how-likely-was-one-to-survive-on-the-titanic), HackerNoon: survival rates by sex and class
   - `[added]` [Traditional Programming vs Machine Learning](https://www.geeksforgeeks.org/machine-learning/traditional-programming-vs-machine-learning/), GeeksforGeeks: source of the two diagrams
   - Aurélien Géron, Hands-On Machine Learning (O'Reilly), figures 1-1 "The traditional approach" and 1-2 "Machine learning approach" (source images in `../images/traditional approach.png` and `../images/machine learning.png`). Also figure 1-3: the model adapts automatically when the data changes.
 
 ---
 
-## 11. Machine learning solves new problems
+## 14. Machine learning solves new problems
 
 - **Section**: History
 - **Timeline**: boom
@@ -236,7 +278,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 12. Reinforcement learning and AlphaGo
+## 15. Reinforcement learning and AlphaGo
 
 - **Section**: Timeline
 - **Timeline**: boom
@@ -246,7 +288,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
   - Go is the test case. It has more possible positions than atoms in the universe, so the search with expert rules that won chess in 1997 cannot work.
   - DeepMind's AlphaGo first learned from human games, then played millions of games against itself and improved from the results. In March 2016 it beat Lee Sedol, one of the best players ever, 4-1. In game 2 it played move 37, a move no human would play and that experts first took for a mistake.
   - Why it matters here: reinforcement learning was applied to train LLMs, and it returns twice in this story. ChatGPT is tuned with human feedback (RLHF), and reasoning models learn to think with RL on problems that have a checkable answer.
-- **Visual**: Left, drawn in HTML/CSS in the schema style: the starting point is the model alone: "Board state" → Model (AlphaGo, with a small neural network icon) → "Next move". Right, also visible from the start: the photo of the match (AlphaGo vs Lee Sedol, DeepMind) with caption. On the first click the reinforcement learning (training) loop appears around the model: the move goes to the Environment (the Go game), which returns the new board and the reward (win or loss) to the model. On the second click three cards appear: Deep Blue 1997, AlphaGo 2016 (with the Move 37 note) and LLMs 2022 and later: "Reinforcement learning was applied to train LLMs: human feedback for ChatGPT, checkable answers for reasoning models."
+- **Visual**: On entry only the photo of the match (AlphaGo vs Lee Sedol, DeepMind) with caption, large in the middle of the slide. Click 1: the photo slides to its place top right, and on the left, drawn in HTML/CSS in the schema style, "Board state" → Agent (AlphaGo, robot icon) → "Next move" appears. Click 2: the agent box becomes Model (brain icon) and the reinforcement learning (training) loop appears around it: the move goes to the Environment (the Go game), which returns the new board and the reward (win or loss) to the model. Click 3: three cards appear under the photo: Deep Blue 1997, AlphaGo 2016 (with the Move 37 note) and LLMs 2022 and later: "Reinforcement learning was applied to train LLMs: human feedback for ChatGPT, checkable answers for reasoning models."
 - **Linked content**:
   - `[added]` Silver et al., [Mastering the game of Go with deep neural networks and tree search](https://www.nature.com/articles/nature16961) (Nature, 2016)
   - `[added]` [AlphaGo, the movie](https://www.youtube.com/watch?v=WXuK6gekU1Y) (DeepMind, free on YouTube)
@@ -255,7 +297,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 13. How AI reads text
+## 16. How AI reads text
 
 - **Section**: Timeline
 - **Timeline**: boom
@@ -274,7 +316,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 14. The problem with recurrent networks
+## 17. The problem with recurrent networks
 
 - **Section**: Timeline
 - **Timeline**: boom
@@ -293,7 +335,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 15. Attention is all you need
+## 18. Attention is all you need
 
 - **Section**: Timeline
 - **Timeline**: transformer
@@ -312,7 +354,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 16. LLMs are neural networks
+## 19. LLMs are neural networks
 
 - **Section**: The LLM
 - **Timeline**: transformer
@@ -339,27 +381,27 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 17. Pre-training and limitations
+## 20. How an LLM is trained: three steps
 
 - **Section**: The LLM
-- **Timeline**: gpt3
-- **Title**: Training LLMs
+- **Timeline**: transformer
+- **Title**: Training an LLM in 3 steps
 - **Narrative**:
-  - Pre-training is a guessing game. Hide the next word of a text, let the model guess it, and nudge its parameters when it is wrong, like the perceptron nudged its weights. Repeat that over a chunk of the internet, trillions of times. For Llama 2 70B: about 10TB of text (millions of books), 6,000 GPUs for 12 days, about $2M and 1e24 FLOPS, resulting in a parameters file of about 140GB. That file is the model itself, not a copy of the text.
-  - After pre-training, the model is fine-tuned with human feedback (RLHF) to become a helpful assistant: people rank its answers, and the model is rewarded for the answers they prefer.
-  - The result is powerful but far from perfect:
-    - Frozen: the model only knows what was in the training data, up to a cut-off date.
-    - Generic: it doesn't have the company's own data.
-    - Text only: it produces text, it doesn't DO anything.
-  - The rest of the session shows how agents work around these limits: RAG (look up the right passages first, paste them into the prompt, and let the model answer from them) and tools for fresh and own data, tools for actions.
-- **Visual**: No source line. The upper part (the pre-training image with its numbers) and the lower part (the three cards) appear one after the other. Top: the pre-training image `img/llm-pretraining.png` (chunk of the internet → data centre → parameters.zip) with its captions (~10TB of text; 6,000 GPUs for 12 days, ~$2M, ~1e24 FLOPS; ~140GB file) and a small note "Training task: guess the next word. Numbers for Llama 2 70B". Below: three cards with icons: Frozen (knowledge stops at the training cut-off), Generic (no access to the company's own data), Text only (produces text, takes no action). Combines PXL deck slides 13 and 15.
+  - The recipe is the one OpenAI described for InstructGPT in 2022, and the basis for ChatGPT. Each step fixes a problem of the step before.
+  - Step 1, pre-training: hide the next word of a text, let the model guess it, and nudge its parameters when it is wrong, like the perceptron nudged its weights. The text is its own label, so nobody has to annotate anything. For Llama 2 70B: about 10TB of text. One book is roughly 1MB of plain text, so that is on the order of 10 million books. 6,000 GPUs for 12 days, about $2M. The problem: the base model only continues text. Ask it what the capital of France is and it may continue with more quiz questions. It also repeats toxic and false text from the internet.
+  - Step 2, supervised fine-tuning (SFT): fixes the first problem by showing what a good answer looks like. People write ideal answers to example prompts and the model is trained on these pairs. Who does that? For InstructGPT, contractors selected and trained for the job wrote the examples; today companies hire annotators and domain experts, often through data vendors. The problem: good answers are slow and expensive to write, so there are few, and the model only imitates them. It has no sense of better or worse.
+  - Step 3, RLHF: fixes the second problem. Ranking is easier than writing, so people can judge far more answers. The model writes several answers, people rank them, a reward model learns their taste and scores far more answers than people could. The model is trained with reinforcement learning (the AlphaGo idea, with the reward model as the score) to write answers people prefer. InstructGPT used about 33,000 ranked prompts. A small model after these steps was preferred over a 100 times larger one without them.
+  - Steps 2 and 3 are cheap compared to step 1: days on a few GPUs instead of months on thousands. This is how GPT-3 became ChatGPT.
+- **Visual**: Source line: Ouyang et al., InstructGPT (2022). Three cards in a row, one per click, with a number badge, a step name and an arrow between them. Each card has the same rows: "Learns from", "Problem" (coral; card 3 has "Result" in green instead) and an example answer to "What is the capital of France?". 1 Pre-training: a chunk of the internet, ~10TB of text, about 10 million books / problem: continues text instead of answering, copies toxic or false web text / example: more quiz questions. 2 Supervised fine-tuning: ideal answers written by human contractors / problem: costly to write, so few; it only imitates / example: "Paris." 3 RLHF: people ranking its answers, a reward model learns their taste / result: a helpful, honest and polite assistant / example: "Paris, the capital of France. Want to know more about the city?". Below, a navy band: "~99% of the compute goes into step 1 (Llama 2 70B: 6,000 GPUs, 12 days, ~$2M). Steps 2 and 3 take days."
 - **Linked content**:
-  - [PXL deck "Agentic AI in Production", slides 13 and 15](https://docs.google.com/presentation/d/16OnOb5z-AYa88YFkt09z9he3psj45-l61xJ3wVDB-AA/edit?slide=id.g3db9eacba3a_0_519#slide=id.g3db9eacba3a_0_519)
+  - [Training language models to follow instructions with human feedback](https://arxiv.org/abs/2203.02155) (Ouyang et al., InstructGPT, 2022)
   - [Intro to Large Language Models](https://www.youtube.com/watch?v=zjkBMFhNj_g) (Andrej Karpathy)
+  - [State of GPT](https://www.youtube.com/watch?v=bZQun8Y4L2A) (Andrej Karpathy, 2023)
+- **TODO**: `[verify]` the figures: 33k reward model prompts and "1.3B beat 175B" are from the InstructGPT paper; "about 99% of the compute" is from notes on Karpathy's State of GPT; the Llama 2 70B numbers are from Karpathy's intro talk; the 10 million books is our own estimate at about 1MB of text per book.
 
 ---
 
-## 18. The service that shook the world
+## 21. The service that shook the world
 
 - **Section**: History
 - **Timeline**: chatgpt
@@ -376,7 +418,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 19. A rollercoaster ride
+## 22. A rollercoaster ride
 
 - **Section**: History
 - **Timeline**: chatgpt
@@ -393,7 +435,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 20. Calling an LLM
+## 23. Calling an LLM
 
 - **Section**: The LLM
 - **Timeline**: chatgpt
@@ -410,14 +452,14 @@ This is a first version. Every slide below was drafted by Claude from the origin
     - n: generate several answers for the same input, for example three slogans to choose from.
     - stream: send the tokens as soon as they are generated, so the user sees the answer appear.
   - The response holds the generated text, a finish_reason (stop when the model ended by itself, length when it hit max_completion_tokens) and the usage: how many tokens went in and came out. That usage is the bill, see the costs on the access slide.
-- **Visual**: No source line. The blocks appear one after the other: the request, the response, then the parameter table. Left: a code block with an example request to `POST /v1/chat/completions` (OpenAI Chat Completions format) asking for a one-line slogan for a bakery, with `model`, `messages` (one user message), `temperature`, `max_completion_tokens`, `stop`, `n` and `stream`, and below it a short response with the generated text, `finish_reason` and `usage`. Right: a compact table explaining each parameter in one line.
+- **Visual**: No source line. Two rows on their own click, in the layout of the chatbot slide: Sofie's message (user bubble, `avatars/person-6.png`) → the request, then the chatbot's answer (bubble) ← the response. Both as syntax-highlighted JSON code blocks (OpenAI Chat Completions format), plain, without highlighting: the request asks for a one-line slogan for a bakery, with `model`, `messages`, `temperature`, `max_completion_tokens`, `stop`, `n` and `stream`; the response holds the generated text, `finish_reason` and `usage`. No parameter table: the parameters are explained in the narrative.
 - **Linked content**:
   - `[added]` [OpenAI Chat Completions API reference](https://platform.openai.com/docs/api-reference/chat/create)
   - `[added]` [OpenAI compatibility in the Gemini API](https://ai.google.dev/gemini-api/docs/openai), example of another provider accepting the same format
 
 ---
 
-## 21. Chatbot: an LLM in a loop
+## 24. Chatbot: an LLM in a loop
 
 - **Section**: From LLM to agent
 - **Timeline**: chatgpt
@@ -430,17 +472,12 @@ This is a first version. Every slide below was drafted by Claude from the origin
   - This works because the question only needs general knowledge. As soon as Sofie asks about her own company's data, such as last quarter's revenue, the model cannot know the answer. That needs tools, the next slides.
   - The token counts and the answers are illustrative.
   - Last click: Sofie never talks to the model directly. Between her and the LLM API sits the application. It keeps the history, builds the request with all messages and calls the model. That is the part we are building in this session.
-- **Visual**: A simple conversation that the model can answer from its own knowledge (user Sofie, avatar `avatars/person-6.png`) as four rows stacked under each other. Each row appears on its own click and shows a chat message on the left and, at the same time, the matching API request (→) or response (←) on the right, in the OpenAI Chat Completions format of the calling-an-LLM slide but without the extra parameters (only `model` and `messages`, one message per line):
-  1. Sofie: "What is a data product?" → request: system message ("You are a helpful assistant.") + user message (highlighted as new).
-  2. Bot: "A dataset with a clear owner, documentation and quality guarantees." ← response: the assistant message (highlighted) and usage (prompt_tokens 18, completion_tokens 20).
-  3. Sofie: "Give an example for a webshop." → request: system, user Q1 and assistant A1 in grey (resent), user Q2 highlighted as new.
-  4. Bot: "An orders data product: all webshop orders in one table, refreshed daily and owned by the sales team." ← response: the assistant message (highlighted) and usage (prompt_tokens 47, completion_tokens 23).
-  - New messages are highlighted, resent messages are grey. No legend.
-  - On a last click, a compact strip under the four rows shows who talks to whom: Sofie ⇄ The application (keeps the history, builds the request) ⇄ LLM API (stateless). The person never talks to the model directly: there is an application in between.
+- **Visual**: A simple conversation that the model can answer from its own knowledge (user Sofie, avatar `avatars/person-6.png`) as four rows stacked under each other, each on its own click: a short chat bubble on the left (Sofie: "What is a data product?" / chatbot: "A dataset with a clear owner." / Sofie: "Give an example." / chatbot: "An orders table, owned by sales.") and, at the same time, the matching API request (→) or response (←) on the right, as syntax-highlighted JSON code blocks in the format of the calling-an-llm slide, with only the new part highlighted and the resent history dimmed. Only `model` and `messages`. The `usage` prompt tokens are 18 in the first and 47 in the second response. Last click: Sofie ⇄ The application (keeps the history, builds the request) ⇄ LLM API (stateless).
+
 
 ---
 
-## 22. The building blocks of a chatbot
+## 25. The building blocks of a chatbot
 
 - **Section**: From LLM to agent
 - **Timeline**: chatgpt
@@ -453,7 +490,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
   - When the context grows past the context window, the orchestration has to trim it or summarise the oldest turns. This is short-term memory for one session. The model itself never remembered anything: a session can be resumed later only because the orchestration loads the stored messages and sends them again.
   - This one cannot act yet; tools come on the next two slides.
   - The next slides add the other building blocks of the schema: tools and internal knowledge.
-- **Visual**: No source line. The parts appear one after the other: first the entrypoint, then the orchestration with the memory, then the LLM, then the card "The context grows every turn", and last the card "The context window". Two columns.
+- **Visual**: No source line. The parts appear one after the other: first the entrypoint, then the orchestration with the memory, then the LLM, and last the card "The context grows every turn". The context window itself is explained in the speaker notes and named in the key concept callout. Two columns.
   - Left: the schema as boxes with a thick outline, each with a Phosphor icon in purple and its name below, in the same style as the other schemas (Entrypoint: chat bubble, Orchestration: flow arrow, Memory: database, LLM: brain; the LLM box has a purple outline). Arrows: Entrypoint ⇄ Orchestration ("question", "answer"), Orchestration ⇄ LLM ("full context", "answer"), and below the orchestration Orchestration ⇄ Memory ("store", "load").
   - Right: a panel "The context grows every turn" with three stacks of message chips (system, user, assistant) for turn 1 (2 messages), turn 2 (4) and turn 3 (6), and the line "After every turn the orchestration stores the full list in memory, one record per session." Below, a second panel in the same style, with an icon: "The context window: the maximum number of tokens an LLM can handle in one call. When the context grows past it, the orchestration trims or summarises the oldest turns."
 - **Linked content**:
@@ -461,7 +498,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 23. A chatbot with a tool
+## 26. A chatbot with a tool
 
 - **Section**: From LLM to agent
 - **Timeline**: tools
@@ -474,18 +511,14 @@ This is a first version. Every slide below was drafted by Claude from the origin
   - Step 4: now the model has the numbers in its context and writes the answer for Sofie. Steps 2 and 3 stay invisible to her.
   - This is the key idea of tools: the model only decides which tool to call with which input. The harness executes it, and decides what is allowed: a read-only user, only certain tables, approval before anything is changed.
   - The numbers and the query are illustrative.
-- **Visual**: No source line. Four rows stacked under each other, each on its own click, in the same layout as the chatbot slide: a step on the left and the matching API request (→) or response (←) on the right, in the OpenAI Chat Completions format (only `model`, `tools` and `messages`):
-  1. Sofie (avatar `avatars/person-6.png`): "What was net revenue per region last quarter, compared to target?" → request with a `tools` list (one function `run_sql`, highlighted), the system message ("You answer questions about sales data.") and her question (highlighted).
-  2. Dashed step "LLM, not shown to Sofie: asks to run the tool run_sql with a query." ← response with `tool_calls` (id `call_1`, function `run_sql`, query `SELECT region, SUM(revenue), MAX(target) FROM sales WHERE quarter = '2026-Q3' GROUP BY region`) and `finish_reason: tool_calls`.
-  3. Dashed step "Harness, not shown to Sofie: runs the query and sends back the result", with a mini table (Benelux 4.2 / 4.1, France 2.4 / 2.7) → request with the system message, her question and the tool call in grey (resent) and a new `tool` message with the result (highlighted).
-  4. Chatbot: "Q3 net revenue: Benelux €4.2M (102% of target), France €2.4M (89%)." ← response with the assistant message (highlighted) and `finish_reason: stop`.
+- **Visual**: No source line. Four rows stacked under each other, each on its own click, in the same layout as the chatbot slide: a short step on the left (Sofie: "Net revenue per region last quarter?"; LLM, not shown to Sofie: "Asks to run run_sql"; Harness, not shown to Sofie: "Runs the query"; chatbot: "Benelux €4.2M, France €2.4M.") and the matching API request (→) or response (←) on the right, as syntax-highlighted JSON code blocks in the format of the calling-an-llm slide, with the relevant part highlighted (the tool definition, the tool call, the tool result). No system message. The third request shows the context growing as on the chatbot slide: the user question, the assistant tool call and the tool result written out in full and highlighted. The tool definition has a clear description and its parameter, the tool call holds the full SQL query, and the tool result holds the returned rows. Only `model`, `tools` and `messages`.
 - **Linked content**:
   - `[added]` [OpenAI function calling guide](https://platform.openai.com/docs/guides/function-calling): the tool call and tool message format
   - TTYD outline, slide 5 (Data Consumer): Sofie's question
 
 ---
 
-## 24. Tools in the schema
+## 27. Tools in the schema
 
 - **Section**: From LLM to agent
 - **Timeline**: tools
@@ -499,13 +532,13 @@ This is a first version. Every slide below was drafted by Claude from the origin
   - That is what makes an agent agentic: it no longer only talks about the world, it looks things up and acts in it. The next slides show the loop this creates and how tools are connected in a standard way (MCP).
 - **Visual**: No source line. Two columns.
   - Left: the schema of the components slide with the same icon boxes (entrypoint, orchestration, memory, LLM) and the new Tools box (wrench icon) on top of the orchestration. Arrows: Entrypoint ⇄ Orchestration ("question", "answer"), Tools ⇄ Orchestration ("call", "result"), Orchestration ⇄ Memory ("store", "load"), Orchestration ⇄ LLM ("context + tools", "answer or tool call"). The dashed groups "Harness" (tools, orchestration, memory) and "Agent" (harness + LLM) appear one by one: Harness on the first click, Agent on the second.
-  - Right: three stacked panels, each on its own click after the Agent frame: "Eyes: get information. Query a database, search the web, read files and documents." "Hands: make changes. Send an email, update a CRM record, create a ticket, run code." A navy panel: "Tools make the agent agentic: it no longer only talks, it looks things up and acts."
+  - Right: two stacked panels, each on its own click after the Agent frame: "Eyes: get information. Query a database, search the web, read files and documents." "Hands: make changes. Send an email, update a CRM record, create a ticket, run code."
 - **Linked content**:
   - [PXL deck "Agentic AI in Production", "Enterprise Agentic AI is more than just the LLM"](https://docs.google.com/presentation/d/16OnOb5z-AYa88YFkt09z9he3psj45-l61xJ3wVDB-AA/edit?slide=id.g3dbd90609e5_1_16#slide=id.g3dbd90609e5_1_16): the full schema
 
 ---
 
-## 25. The agent loop
+## 28. The agent loop
 
 - **Section**: From LLM to agent
 - **Timeline**: tools
@@ -515,14 +548,14 @@ This is a first version. Every slide below was drafted by Claude from the origin
   - The user asks: "How many orders did we have yesterday?" The server sends the LLM a request with the context and the list of tools (harness and agent).
   - The LLM responds with a tool call, run_sql, instead of an answer. The server runs the query, gets 1284 and adds the result to the context.
   - The server sends a second request with the whole context, including the result. This time the LLM responds in text and the harness passes the answer to the user. The loop repeats until the LLM answers in text; coding agents easily run dozens of passes in one turn.
-  - Every pass is a full LLM call with the whole context, so cost and time grow with every tool call. That is why harnesses limit the number of steps, summarise long contexts and ask for approval before risky tools. Around this loop sits the session: context is loaded from and stored in memory (slide 24).
-- **Visual**: No source line. One sequence diagram (inline SVG) with four lifelines: User, Server, Tool, LLM. No boxes: curly braces above the lifelines group them. A navy brace "Harness" spans Server and Tool, a navy brace "Agent" spans the Harness and the LLM. Everything appears step by step (v-click): first each of the eight arrows in order, then at the end a vertical purple brace "Agent loop" on the right that spans the request, tool call, result and final response arrows (the repeating part), then the Harness brace and finally the Agent brace. All request and response arrows share one style (solid navy). Example: User → Server "How many orders did we have yesterday?"; Server → LLM "Request: context + tools"; LLM → Server "Response: tool call" run_sql("SELECT count(*) FROM orders …"); Server → Tool "Run the tool"; Tool → Server "Result: 1284"; Server → LLM "Request: context + tool result"; LLM → Server "Response: text" "We had 1,284 orders yesterday."; Server → User "Answer to the user".
+  - Every pass is a full LLM call with the whole context, so cost and time grow with every tool call. That is why harnesses limit the number of steps, summarise long contexts and ask for approval before risky tools. Around this loop sits the session: context is loaded from and stored in memory (slide 25).
+- **Visual**: No source line. One sequence diagram (inline SVG) with four lifelines: User, Server, Tool, LLM. No boxes: curly braces above the lifelines group them. A purple brace "Harness" spans Server and Tool, a purple brace "Agent" spans the Harness and the LLM. Everything appears step by step (v-click): first each of the eight arrows in order, then at the end a vertical purple brace "Agent loop" on the right that spans the request, tool call, result and final response arrows (the repeating part), then the Harness brace, the Agent brace and finally a vertical purple brace "Conversational turn" on the far right that spans from the question to the answer to the user. All request and response arrows share one style (solid navy). Example: User → Server "How many orders did we have yesterday?"; Server → LLM "Request: context + tools"; LLM → Server "Response: tool call" run_sql("SELECT count(*) FROM orders …"); Server → Tool "Run the tool"; Tool → Server "Result: 1284"; Server → LLM "Request: context + tool result"; LLM → Server "Response: text" "We had 1,284 orders yesterday."; Server → User "Answer to the user".
 - **Linked content**:
   - `[added]` [How tool use works](https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works), Claude docs: the agentic loop
 
 ---
 
-## 26. Types of tools
+## 29. Types of tools
 
 - **Section**: From LLM to agent
 - **Timeline**: tools
@@ -544,7 +577,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 27. Reasoning models
+## 30. Reasoning models
 
 - **Section**: Timeline
 - **Timeline**: reasoning
@@ -555,7 +588,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
   - More thinking gives better answers on hard problems: performance grows with the compute spent at answer time, not only during training. The reasoning_effort parameter of the API sets how much (none, minimal, low, medium, high, xhigh or max; Anthropic and Google offer the same under other names `[verify]`). Not every model supports every value.
   - The price: reasoning tokens are billed at the same price as output tokens, and they take time. A reasoning answer can take seconds to minutes and cost many times more than a direct answer.
   - Use it for maths and logic, code and debugging, planning, long or conflicting documents and agents choosing their next step. Skip it for lookups, classification, extraction, translation and fast high-volume tasks, where it does not help and models can overthink.
-- **Visual**: No source line. A dashed label "To be checked" in the header row. The bat-and-ball question ("A bat and a ball cost $1.10. The bat costs $1 more than the ball. How much is the ball?") answered twice as two rows, each on its own click:
+- **Visual**: No source line. The bat-and-ball question ("A bat and a ball cost $1.10. The bat costs $1 more than the ball. How much is the ball?") answered twice as two rows, each on its own click:
   - Direct answer: question → "$0.10", marked wrong.
   - Reasoning model (first: OpenAI o1, September 2024): question → a muted, monospace box of hidden thinking tokens, longer than the steps above ("ball = x, bat = x + 1 · 2x + 1 = 1.10 · x = 0.05 · check: 0.05 + 1.05 = 1.10 ✓") → "$0.05", marked right. Label "First: OpenAI o1, September 2024. Trained with reinforcement learning to think by itself".
   - Then, on one click, two cards side by side: "Use reasoning for" (maths and logic, code and debugging, planning, long or conflicting documents, agents choosing their next step) and "Skip it for" (lookups, classification, extraction, translation, fast high-volume tasks; it does not help there and models can overthink).
@@ -568,7 +601,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 28. MCP servers
+## 31. MCP servers
 
 - **Section**: Timeline
 - **Timeline**: mcp
@@ -588,7 +621,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 29. Workflows and agents
+## 32. Workflows and agents
 
 - **Section**: Timeline
 - **Timeline**: workflows
@@ -606,7 +639,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 30. Context engineering
+## 33. Context engineering
 
 - **Section**: Timeline
 - **Timeline**: context
@@ -627,10 +660,10 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 31. AI completes ever longer tasks
+## 34. AI completes ever longer tasks
 
 - **Section**: History
-- **Timeline**: agents
+- **Timeline**: context
 - **Title**: Models need less and less handholding as tasks get longer
 - **Narrative**:
   - The chart is the answer to a question about the previous slides: how much can we leave to a model? Better models need less handholding: they keep going on their own for longer.
@@ -646,7 +679,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 32. The Turing test today
+## 35. The Turing test today
 
 - **Section**: Timeline
 - **Timeline**: turing2
@@ -663,7 +696,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 33. The harness landscape
+## 36. The harness landscape
 
 - **Section**: From LLM to agent
 - **Timeline**: agents
@@ -678,19 +711,18 @@ This is a first version. Every slide below was drafted by Claude from the origin
   - Three levels per capability. Out of the box: it is there and works as is. Configurable: you set it up with settings, files or forms, without writing code. Custom: you build it yourself in code.
   - Frameworks and SDKs give you the most control and ask for the most code. The Anthropic API SDK is the lowest level: calling the model and defining tools; you write the loop, with the tool runner helper as a shortcut. The Claude Agent SDK has the loop and the generic tools of Claude Code out of the box and lets you configure instruction files, MCP servers, skills, plugins and workflows. Pydantic AI and Agno give you the loop, tool definitions, memory and tracing; the rest is code.
   - Ready-made harnesses, such as Claude Code, GitHub Copilot, OpenClaw and OpenCode, have the loop and the generic tools out of the box. You configure instruction files, skills, MCP servers, plugins (where the product has them) and workflows with subagents and hooks. You cannot change the loop.
-  - Low-code tools, Microsoft Copilot Studio, n8n and Databricks Genie, have the loop and the tools out of the box. Copilot Studio and n8n add a visual canvas and a workflow engine with an agent step inside. Databricks Genie is a ready-made agent for questions on your data: you configure its instructions, example queries and the tables it may use. It also comes with its own LLM, hosted by Databricks, so there is no model to choose or connect (the tag "incl. LLM"). The model stays outside the harness: Genie only bundles the two. Skills and plugins are not their vocabulary.
+  - Low-code tools, Microsoft Copilot Studio and n8n, have the loop and the tools out of the box, and add a visual canvas and a workflow engine with an agent step inside. Skills and plugins are not their vocabulary.
   - The more is out of the box, the faster you start and the less you can change. The more is custom, the more control you have and the more you maintain. Pick the level that fits the own stack and the people who will maintain it. The landscape changes every few months.
-- **Visual**: No source line. A coverage matrix with eight columns in four groups, each group with a line and a label above it: Core (Agent loop, Custom agentic workflows), Context management (Instruction files, Skills), Interfaces (Generic tools, Plugins, MCP servers) and User (User interface, the rightmost column). No LLM column and no axis. Rows, grouped under three pills that appear on their own click, frameworks on top (Framework and SDK, Ready-made, Low-code), with the logo (`img/logos/`, a Phosphor icon for OpenCode and Agno): Anthropic API SDK, Pydantic AI, Agno, Claude Agent SDK | GitHub Copilot, Claude Code and Claude apps, OpenClaw, OpenCode | Microsoft Copilot Studio, n8n, Databricks Genie. Each cell has one of three levels: dark purple (out of the box), light purple (configurable: settings, files, forms) or the lightest tint without an edge (custom: you build it in code). The Databricks Genie row carries a small "incl. LLM" tag next to its name: the only product here that bundles its own model. A legend at the bottom, visible from the start.
+- **Visual**: No source line. A coverage matrix with five columns, each with a line and a label above it: Agent loop, Skills, Tools (generic tools), MCP servers and User interface. The first row sits right under the column labels. Custom agentic workflows, instruction files and plugins are left out. No LLM column and no axis. Rows, grouped under three pills that appear on their own click, frameworks on top (Framework and SDK, Ready-made, Low-code), with the logo (`img/logos/`, a Phosphor icon for OpenCode and Agno): Anthropic API SDK, Pydantic AI, Agno, Claude Agent SDK | GitHub Copilot, Claude Code and Claude apps, OpenClaw, OpenCode | Microsoft Copilot Studio, n8n. Each cell has one of three levels: dark purple (out of the box), light purple (configurable: settings, files, forms) or the lightest tint without an edge (custom: you build it in code). A legend at the bottom, visible from the start.
 - **Linked content**:
   - `[added]` [AI-Assisted Coding Workshop](https://hub.knowledge.dataminded.com/publications/courses/ai-assisted-coding-workshop/)
-  - `[added]` [Databricks AI/BI Genie](https://docs.databricks.com/aws/en/genie/): natural-language questions on your data
   - `[added]` [Pydantic AI](https://ai.pydantic.dev/), [Agno](https://www.agno.com/), [OpenClaw](https://openclaw.ai/), [OpenCode](https://opencode.ai/): project sites
   - Logos: [Lobe Icons](https://github.com/lobehub/lobe-icons) (MIT). The logos are trademarks of their companies.
 - **TODO**: `[verify]` which level each product offers per layer (the cells are a first draft) and the descriptions and licences of each harness; this changes every few months.
 
 ---
 
-## 34. Accessing the models and what it costs
+## 37. Accessing the models and what it costs
 
 - **Section**: Timeline
 - **Timeline**: agents
@@ -704,7 +736,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
   - Build: self-hosted with vLLM on own GPU servers or Ollama on a laptop. No per-token price, but the cost of GPUs, power and people, full control, and full responsibility for scaling and updates. Reserved capacity sits in between: cloud platforms rent dedicated model capacity for a fixed fee, worth it at high, constant load.
   - Four dimensions line up on the right. Buy versus build: the further down, the more you run yourself. Cost model: subscription per user, pay per token or own hardware. Model type: commercial models (closed, only through the vendor or a platform that offers them) versus open-weight models (you can download and host them yourself). Who sees your data (security): With a vendor subscription or API the data goes to the vendor, so check retention and training terms; a cloud or custom platform keeps it inside your own account, region and access control; an open-weight host is a third party, with EU options; self-hosted never leaves you. `[verify]` per vendor and plan.
   - The real cost is higher than the price. The vendors are funded by investors and run at a loss: OpenAI is projected to burn about $14 billion in 2026 (Axios), and according to SemiAnalysis Claude subscriptions use 42% of Anthropic's inference compute but bring in 10% of its revenue. At the same time the price for the same capability falls 5 to 10 times a year. Build a business case that still works if prices go up.
-- **Visual**: A diagram from left to right, each part on its own click. On top, on the first click: a box "Vendor subscription" (Claude with the Claude icon, not the Anthropic logo, and Codex) with the cost "Subscription per user". On its left a small navy box "Harness" with the Claude and OpenAI icons, joined to it by one line, separate from your own harness below. Below it, left: your own harness. In the middle an optional router box (LiteLLM) with lines to five provider boxes on the right, each with logos (`img/logos/`): Vendor API (Anthropic, OpenAI, Gemini), Cloud platform (AWS Bedrock, Azure AI Foundry, Google Vertex AI), Custom platform (Databricks, Snowflake, OpenRouter), Open-weight hosting (Groq, Together AI, Scaleway), Self-hosted (vLLM, Ollama). To the right of every box four columns (revealed column by column), under the headers "Buy vs build", "Cost model", "Model type" and "Who sees your data" (no arrow any more). Vendor subscription: Buy, subscription per user, commercial, Vendor. Vendor API: Buy, pay per token, commercial, Vendor. Cloud platform: Buy, pay per token, commercial and open weight, You in your cloud. Custom platform: Buy + build, pay per token, commercial and open weight, You in your platform. Open-weight hosting: Buy + build, pay per token, open weight, The host. Self-hosted: Build, own hardware, open weight, Only you. The optional router box (LiteLLM) is small, with a gap to the lines. The four columns appear one by one, each on its own click after the providers, to keep the slide light. No callout at the bottom: the point that the real cost is higher than the price is made in the narrative.
+- **Visual**: A diagram from left to right, each part on its own click. On top, on the first click: a box "Vendor subscription" (Claude with the Claude icon, not the Anthropic logo, and Codex) with the cost "Subscription per user". On its left a small navy box "Harness" with the Claude and OpenAI icons, joined to it by one line, separate from your own harness below. Below it, left: your own harness. In the middle an optional router box (LiteLLM) with lines to five provider boxes on the right, each with logos (`img/logos/`): Vendor API (Anthropic, OpenAI, Gemini), Cloud platform (AWS Bedrock, Azure AI Foundry, Google Vertex AI), Custom platform (Databricks, Snowflake, OpenRouter), Open-weight hosting (Groq, Together AI, Scaleway), Self-hosted (vLLM, Ollama). To the right of every box one column that changes on every click: each click shows the next column in the same place and replaces the previous one, all four in the same styling, under the headers "Buy vs build", "Cost model", "Model type" and "Who sees your data" (no arrow any more). Vendor subscription: Buy, subscription per user, commercial, Vendor. Vendor API: Buy, pay per token, commercial, Vendor. Cloud platform: Buy, pay per token, commercial and open weight, You in your cloud. Custom platform: Buy + build, pay per token, commercial and open weight, You in your platform. Open-weight hosting: Buy + build, pay per token, open weight, The host. Self-hosted: Build, own hardware, open weight, Only you. The optional router box (LiteLLM) is small, with a gap to the lines. The four columns appear one by one, each on its own click after the providers, to keep the slide light. No callout at the bottom: the point that the real cost is higher than the price is made in the narrative.
 - **Linked content**:
   - `[added]` [AI companies like OpenAI, Google cover costs. But not forever.](https://www.axios.com/2026/03/12/ai-models-costs-ipo-pricing), Axios (March 2026)
   - `[added]` [Anthropic Claude subscription plan provides more value than OpenAI's, study says](https://www.theregister.com/ai-and-ml/2026/10/06/anthropic-claude-subscription-plan-provides-more-value-than-openais-study-says/5301470), The Register (October 2026), citing SemiAnalysis
@@ -715,11 +747,11 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 35. AI in systems
+## 38. AI in systems
 
 - **Section**: History
 - **Timeline**: agents
-- **Title**: AI gets embraced
+- **Title**: If you don't want to choose
 - **Narrative**:
   - ChatGPT made AI visible as a chat window, but most AI now reaches people in other forms. Six real examples, from very visible to invisible.
   - Chat app: Claude, ChatGPT or Gemini as a separate app. Powerful and general, but the user has to bring the question and copy in the context.
@@ -746,7 +778,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 36. Models beyond text
+## 39. Models beyond text
 
 - **Section**: Timeline
 - **Timeline**: agents
@@ -766,7 +798,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 37. Agentic capabilities
+## 40. Agentic capabilities
 
 - **Section**: Agentic capabilities
 - **Type**: Section divider
@@ -774,21 +806,22 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 38. Three areas
+## 41. Three areas
 
 - **Section**: Agentic capabilities
 - **Title**: 3 agentic use cases
 - **Narrative**:
   - Three areas where we see agents work in practice. Each gets a few slides; talk to your data has its own module in the AI Academy.
-  - Terms in the cards. Coding agent (software delivery card): an agent that reads, writes, runs and reviews code. SDLC (software delivery card): the software development life cycle: plan, build, test, review, release and operate. Dark factory (business process automation card): a process that runs with almost no humans in the loop, like a factory that runs with the lights off because no people work in it. Most organisations are far from that.
+  - Terms in the cards. Coding agent (software delivery card): an agent that reads, writes, runs and reviews code. SDLC (software delivery card): the software development life cycle: plan, build, test, review, release and operate. Text-to-SQL (talk to your data card): the LLM turns a question in plain language into a SQL query. Headless BI (talk to your data card): a semantic layer with the metric definitions, separate from any dashboard tool, so an agent asks for a metric and gets the official number. Dark factory (business process automation card): a process that runs with almost no humans in the loop, like a factory that runs with the lights off because no people work in it. Most organisations are far from that.
 - **Visual**: Three numbered cards with icons:
-  1. Agentic software delivery: agents write, test and review code. With two short term definitions under it: coding agent and SDLC.
-  2. Talk to your data: business users ask questions to data in plain language.
-  3. Business process automation: agents take over steps between systems that need judgement. With a short term definition under it: dark factory.
+  1. Agentic software delivery: agents write, test and review code. Term pills: Coding agent, SDLC.
+  2. Talk to your data: business users ask questions to data in plain language. Term pills: Text-to-SQL, Headless BI.
+  3. Business process automation: agents take over steps between systems that need judgement. Term pill: Dark factory.
+  The terms are only named on the slide, as pills; the definitions are in the speaker notes.
 
 ---
 
-## 39. Why agentic software delivery is a hot topic
+## 42. Why agentic software delivery is a hot topic
 
 - **Section**: Agentic software delivery
 - **Title**: Coding agents
@@ -800,7 +833,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
   - Fourth, there is a lot of material on the internet: open-source code, documentation and question sites such as Stack Overflow. Models were trained on huge amounts of it.
   - The developer desktop shows how fast this moved, in five steps. At the start of ChatGPT we copied code from a chat window and pasted it into VS Code. Then the agent moved into the editor, in a panel on the right-hand side. That panel grew until the agent took up half of the screen. Now many developers work in a full agent view in the terminal, with a tool such as Claude Code. The latest step is several agent windows in parallel, for example in tmux or a similar tool, each working on its own task.
   - The bottleneck shifts from writing code to specifying what to build and reviewing what was built.
-- **Visual**: No source line. Top: four cards in a row, each on its own click: Fast adopters (developers are tech people and try new tools early), Structured languages (strict syntax and clear conventions), Verifiable outcome (tests, compilers and linters say pass or fail) and Plenty of examples (open-source code, documentation and Stack Overflow in the training data). Bottom, only after the fourth card: the caption "The developer desktop, step by step" (it appears together with the first picture, not before) and five hand-drawn pictures in the style of the slide 24 pictures, with an arrow between them, each on its own click: (1) `img/desk-1-paste.png` Caption "IDE copy paste": a chat window and an editor with a "copy and paste" arrow; (2) `img/desk-2-sidebar.png` Caption "IDE": an editor with a narrow agent panel on the right; (3) `img/desk-3-half.png` Caption "IDE": the agent panel takes half of the window; (4) `img/desk-4-terminal.png` Caption "terminal": a full terminal agent view; (5) `img/desk-5-parallel.png` Caption "terminals": four agent panes in a terminal multiplexer. Below the pictures, each on the same click as its picture: the logos of the tools shown (ChatGPT and VS Code under picture 1, VS Code under pictures 2 and 3, Claude under pictures 4 and 5, plus cmux under picture 5; `img/logos/openai.svg`, `vscode.svg`, `claude.svg`, `cmux.png`), and under the logos a timeline with a dot per picture: Start of ChatGPT, Start of 2024, End of 2024, Mid 2025, Start of 2026. After the last dot the line turns into a dashed line to show the future. `[verify]` the dates.
+- **Visual**: No source line. Top: the caption "Why?" (with the first card) and four cards in a row, each on its own click, with only a heading and an icon: Fast adopters, Structured languages, Verifiable outcome and Plenty of examples. The explanation of each is in the speaker notes. Bottom, only after the fourth card: the caption "The developer desktop, step by step" (it appears together with the first picture, not before) and five hand-drawn pictures in the style of the slide 25 pictures, with an arrow between them, each on its own click: (1) `img/desk-1-paste.png` Caption "IDE copy paste": a chat window and an editor with a "copy and paste" arrow; (2) `img/desk-2-sidebar.png` Caption "IDE": an editor with a narrow agent panel on the right; (3) `img/desk-3-half.png` Caption "IDE": the agent panel takes half of the window; (4) `img/desk-4-terminal.png` Caption "terminal": a full terminal agent view; (5) `img/desk-5-parallel.png` Caption "terminals": four agent panes in a terminal multiplexer. Below the pictures, each on the same click as its picture: the logos of the tools shown (ChatGPT and VS Code under picture 1, VS Code under pictures 2 and 3, Claude under pictures 4 and 5, plus cmux under picture 5; `img/logos/openai.svg`, `vscode.svg`, `claude.svg`, `cmux.png`), and under the logos a timeline with a dot per picture: Start of ChatGPT, Start of 2024, End of 2024, Mid 2025, Start of 2026. After the last dot the line turns into a dashed line to show the future. `[verify]` the dates.
 - **Linked content**:
   - `[added]` [AI-Assisted Coding Workshop](https://hub.knowledge.dataminded.com/publications/courses/ai-assisted-coding-workshop/)
   - `[added]` [Lightning & Breakfast: Development with AI special](https://hub.knowledge.dataminded.com/sessions/facts-and-breakfast/2026/lightning-and-breakfast-development-with-ai-special/)
@@ -808,7 +841,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 40. Vibe coding vs full SDLC
+## 43. Vibe coding vs full SDLC
 
 - **Section**: Agentic software delivery
 - **Title**: Vibe coding vs SDLC
@@ -829,7 +862,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 41. What makes talk to your data hard
+## 44. What makes talk to your data hard
 
 - **Section**: Talk to your data
 - **Title**: Talk to your data
@@ -845,7 +878,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 42. Text-to-SQL and RAG
+## 45. Text-to-SQL and RAG
 
 - **Section**: Talk to your data
 - **Title**: Tables need text-to-SQL, documents need RAG
@@ -864,7 +897,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 43. Automate business processes
+## 46. Automate business processes
 
 - **Section**: Business processes
 - **Title**: Dark factory
@@ -882,26 +915,582 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 44. The week
+## 47. What's next this week
 
 - **Section**: Intermezzo
-- **Title**: The week: where each topic gets its depth
+- **Title**: What's next this week
 - **Narrative**:
-  - Closing slide of the session: where the topics of this session come back in depth during the week. Today is the morning of day one. We start with the foundations and build a small harness of our own.
-  - Monday afternoon and Tuesday morning: context engineering, including RAG and building with MCP and skills. This is where the context window, tools and MCP from this session get hands-on.
-  - Tuesday afternoon: Talk to your data, with the roles and the difficulties we just touched on.
-  - Wednesday: agent evaluation in the morning, agents in production in the afternoon: tracing, cost, security and gateways.
-  - Thursday morning: agentic SDLC, the coding agents and the software life cycle from the last section. Thursday afternoon and Friday morning: the capstone, where you build your own agent. Friday afternoon: outlook and hot topics.
-- **Visual**: A dashed label "To be checked" in the header row. A week grid: columns Mon to Fri, rows Morning and Afternoon. Monday morning "Agentic AI foundations and your own harness" is highlighted in navy with the label "You are here". Cells: Mon afternoon Context engineering and RAG; Tue morning Context engineering: MCP and skills; Tue afternoon Talk to your data; Wed morning Agent evaluation; Wed afternoon Agents in production; Thu morning Agentic SDLC; Thu afternoon and Fri morning Capstone (purple outline); Fri afternoon Outlook and hot topics. Below, a muted line: "Context engineering runs from Monday afternoon to Tuesday morning. The capstone runs from Thursday afternoon to Friday morning."
-- **Linked content**:
-  - [Agentic AI Engineering Bootcamp](https://www.dataminded.com/academy/agentic-ai-bootcamp), dataminded.com
-  - Notion: AI Engineering School, Modules (older draft of the week) and the logbook entry "AI Academy: week schedule and module planning" (3 November 2026)
-- **TODO**: `[verify]` the exact slots. The grid follows the module team meeting of 3 November (hours per module, capstone Thursday afternoon to Friday morning, outlook on Friday afternoon). The older draft in Notion has the capstone on Friday and hot topics on Thursday afternoon. The public page lists five days, 30 November to 4 December 2026 in Leuven, without a day-by-day schedule.
+  - Between the two parts: the foundations are done, next we build a small harness of our own. Where the topics come back in depth during the week, on the same day cards as the wrap-up (slide 83).
+- **Visual**: The day cards of slide 83, imported from `pages/82-whats-next.md` (no copy), with the section tag "Intermezzo". Replaces the week grid (decision 25 Nov).
+- **Linked content**: What's next this week (slide 83)
+- **TODO**: the Monday-morning card says "you built J5", which is early at this point in the deck. Decide whether that is fine for both uses.
 
 ---
 
-## 45. Thank you
+## 48. Build your own agent
+
+- **Type**: Section divider
+- **Title**: Build your own agent
+- **Narrative**:
+  - `[added]` Part two of the session. Welcome. Now we open the black box of an agent, then build our own. It starts with a train ride. Laptops open, with a Codespace or a local clone of this repo; we set it up together in the first lab. No laptop? Pair up: half the fun is watching the traffic together.
+- **Visual**: Section divider (gradient, centred): title "Build your own agent" and the line "Put a proxy on the wire, read every call, then build a minimal coding agent".
+
+---
+
+## 49. Who am I
+
+- **Section**: Build your own agent
+- **Title**: Who am I
+- **Narrative**:
+  - `[added]` Short intro, one minute. Who I am, what to ask me about, and the AI tools I actually use every day: Fireflies for meeting notes, Claude on desktop, web and voice, and Claude Code for code, slides and this very lab. Ask me about our internal brain: how we bring Dataminded's data and knowledge together so agents can use it.
+- **Visual**: `[added]` Left: portrait whose head comes out of a lavender circle (public/img/jonny2.png, not cropped). Right: "Jonny Daenen", "Knowledge Lead and Partner at Dataminded · since 2021"; label "Ask me about" with chips Data platforms, Data products, Data & AI strategy and a navy chip "Our internal brain: data and knowledge"; label "AI I use every day" with chips (Phosphor icon + name): Fireflies, Claude desktop and web, Claude voice, Claude Code; label "Fun fact" in the same purple label style, then "I once performed on the same stage as Eddy Wally". No logos.
+
+---
+
+## 50. Today you build the harness
+
+- **Section**: Build your own agent
+- **Title**: Today you build the harness
+- **Narrative**:
+  - `[added]` The goal first, before any story (review 20 Nov). This is Stefan's picture of an agent (slide 27): an entrypoint, the harness (orchestration, tools, memory) and the LLM. Today you build the harness box yourself. In J5 the entrypoint is your terminal, the orchestration is a while loop, the memory is a Python list you resend every turn, and the tools are bash and a few file tools. Claude Code is exactly this picture, plus a lot you can't see. Today you build J5, about 90 lines, and you'll see every call it makes in the proxy. Then: how I found out how much Claude Code hides, on a train.
+- **Visual**: `[added]` Left: the HarnessSchema component (components/HarnessSchema.vue, a copy of Stefan's slide 27 schema in larger type) with the Harness frame highlighted in coral and the boxes relabelled: Your terminal, A while loop, A list you resend, bash and files, Any model. Right, three cards: "Remember this picture? Same one as before the break."; click 1 "Claude Code is this picture plus a lot you can't see."; click 2, navy: "Today: J5, our own agent. We wrote it for this course: about 90 lines of Python, and you see every call." (J5 introduced explicitly, review Jesus 23 Nov.)
+
+---
+
+## 51. Where we end up: J5
+
+- **Section**: Build your own agent
+- **Title**: Where we end up: J5, our own agent
+- **Narrative**:
+  - `[added]` Before the story, the destination. J5 v2 (maxi) running in a terminal: the version you'll have by the end of today. I ask how many Python files there are; J5 thinks, asks to run a bash command, I say y, it reads the result and answers. When I quit, it prints the tokens and the cost. Click the terminal to replay. The replay is scripted; the live version is the same, just slower on a laptop model.
+- **Visual**: `[added]` Left: the J5Demo component (components/J5Demo.vue), a dark terminal window that replays a session when the slide opens, with J5's own colours: the launch command, the purple welcome line, the cyan "s01 >>" prompt typing a question, the grey "⠋ J5 is thinking..." spinner, the yellow bash tool call, the cyan "Allow ...? (y/n)" with "y", the tool output, the purple "🌪️" answer, the grey timing, then "q", the red goodbye and the blue token and cost lines. Click to replay. Right: five short steps with icons: You ask, J5 thinks, It asks to run a tool, You say y or n, It answers, with the cost.
+- **Linked content**: lab/agent/maxi/j5_02_tools.py
+
+---
+
+## 52. Once upon a time
+
+- **Section**: The story
+- **Title**: Once upon a time, on a train…
+- **Narrative**:
+  - `[added]` I take the train between Diest and Aarschot: terrible cell reception, so I wanted a model on my laptop. Click 1: LM Studio with Qwen 3.5 9B (about 6 GB), chatting offline, fast enough. Click 2: in developer mode LM Studio runs a local server on port 1234 that speaks the Anthropic API, the same POST /v1/messages Claude Code uses. That gave me an idea. (Merged from three slides after the 20 Nov review.)
+- **Visual**: `[added]` Left: three steps stacked, the current one highlighted per click: Diest → Aarschot (no reception; I want a small, fast model on my laptop), LM Studio + Qwen (a 9B model, 6 GB, chatting offline), It has a server (speaking the Anthropic API). Right: one large screenshot that swaps per click: the "Connection lost" message (public/img/story-no-connection.png), the LM Studio model picker with Qwen3.5 9B (story-lmstudio-models.png), then the local server running on 127.0.0.1:1234 above the supported endpoints with Anthropic-compatible POST /v1/messages (story-lmstudio-server.png, story-lmstudio-endpoints.png).
+- **TODO**: Image missing: a photo of the train (Diest–Aarschot line), with a no-signal icon. Add it to `public/img/` and replace the placeholder.
+
+---
+
+## 53. Claude Code on Qwen
+
+- **Section**: The story
+- **Title**: So I pointed Claude Code at it
+- **Narrative**:
+  - `[added]` Claude Code reads its API address from ANTHROPIC_BASE_URL. Point it at LM Studio and pass the local model name. Two extra settings make it work: CLAUDE_CODE_MAX_CONTEXT_TOKENS must match the context length you loaded the model with (Claude Code doesn't know this model and would assume 200k), and `-mid_conv_system` stops Claude Code from sending a system message mid-conversation, which LM Studio refuses with a 400. Then: say "hi".
+- **Visual**: `[added]` Top: the command in a large navy code block, one variable per line: `ANTHROPIC_BASE_URL=http://127.0.0.1:1234`, `ANTHROPIC_AUTH_TOKEN=local`, `CLAUDE_CODE_MAX_CONTEXT_TOKENS=65536`, `CLAUDE_CODE_MODEL_CAPABILITIES=-mid_conv_system`, `claude --model qwen/qwen3.5-9b`. `[changed]` Top: the one-line command `ANTHROPIC_BASE_URL=http://127.0.0.1:1234 claude --model qwen/qwen3.5-9b` (the two extra settings are in the notes). Below: the anchor drawing (HarnessSchema) again, review Jesus 23 Nov: agent frame "All on my laptop", harness frame "Claude Code" (its tools, its loop, its memory), entry Terminal: "hi", LLM "Qwen 3.5 9B in LM Studio :1234"; harness and LLM highlighted.
+- **Linked content**: From the meetup talk runbook (ai-meetup-harness-workshop/talk-runbook.md)
+
+---
+
+## 54. The wait
+
+- **Section**: The story
+- **Type**: Statement
+- **Title**: 3 minutes 22 seconds for "hi"
+- **Narrative**:
+  - `[added]` And then I waited. Over three minutes for an answer to "hi" (3m22s in rehearsal). The same model answered in two seconds in the chat window. Same laptop, same model, same word. So what is Claude Code sending? Let the room guess before the next slide.
+- **Visual**: `[added]` Statement slide, "3 minutes 22 seconds" in purple. Below: "Same model answered in 2 seconds in the LM Studio chat." Small image placeholder: the terminal still waiting.
+- **TODO**: Image missing: screenshot of the terminal waiting 3+ minutes for "hi".
+
+---
+
+## 55. The proxy
+
+- **Section**: The story
+- **Title**: So I put a proxy in the middle
+- **Narrative**:
+  - `[added]` To see why, I pointed Claude Code back at Anthropic, with a proxy in between that records every call. Build the picture one box per click: you type in a terminal, the harness turns it into an HTTP call, the proxy shows every call, the model answers. Reverse mode means the agent thinks the proxy IS the API, so no certificate install on anyone's laptop. Open the call viewer on http://127.0.0.1:8082 (keep "follow newest" ticked) and type "hi!": the call appears while the model is still thinking.
+  - For the Claude Code demo, start the proxy with `UPSTREAM=https://api.anthropic.com` (see `docs/talk-runbook.md`). Don't open request headers in mitmweb (:8081): it shows your login token. In the labs the same proxy sits in front of OpenRouter.
+  - `[added]` Demo (replaces the old setup lab): show the setup once on the big screen: Codespace or clone, `cp .env.example .env` with the key from the card, `proxy/start.sh`, then J5 and "hi" in the viewer. Everyone does it themselves in C01.
+- **Visual**: `[changed]` The anchor drawing (HarnessSchema) once more, review Jesus 23 Nov: harness frame "Claude Code", LLM "Claude · Anthropic API", and a navy "Proxy :8080" pill with an eye icon on the wire between harness and LLM. Click 1: a navy code block: `UPSTREAM=https://api.anthropic.com proxy/start.sh` (comment: terminal 1: proxy), `ANTHROPIC_BASE_URL=http://127.0.0.1:8080 claude` (comment: terminal 2: Claude Code). `[added]` A small purple "Demo" badge top-right.
+- **Linked content**: Reverse mode: no certificates · proxy/README.md · docs/talk-runbook.md
+
+---
+
+## 56. What's in a "hi!"
+
+- **Section**: What's in a "hi"
+- **Title**: 65,741 characters sent. You typed 3.
+- **Narrative**:
+  - Walk the room through the JSON live if the demo works; otherwise open proxy/captures/02_first_turn.json. Point out: tools are the biggest chunk, not the system prompt. The system-reminders are written by the harness but sent as if the user said them. 65,741 characters is roughly 16k tokens.
+- **Visual**: `[added]` Stacked bar of the 65,741 characters: tools 52% (navy), system 42% (purple), reminders 6% (coral), you 0.005% (green), with a legend per part. On click: callout "≈ 16,000 tokens before \"hi\". A 9B laptop model reads all of it before it writes a word: that was the 3 minutes." (moved in from the cut statement slide).
+- **Linked content**: Source: proxy/captures/02_first_turn.json (Claude Code 2.1, April 2026) · ~4 characters per token
+
+---
+
+## 57. System-reminders
+
+- **Section**: What's in a "hi"
+- **Title**: What Claude Code adds to your "hi"
+- **Narrative**:
+  - `[added]` Three places where extra context comes from. Inside your message: system-reminder blocks with the skills, your VS Code selection, the date and your CLAUDE.md memory; to the model all of it is "the user". Click 1, the system prompt: the emoji rule, a list of risky actions to confirm first, a section on memory. Click 2, never in the UI: a side call to Haiku for the session title, the whole history every turn, cache markers. Recheck against a fresh capture before presenting. (Merged from three slides after the 20 Nov review.)
+- **Visual**: `[changed]` The anchor drawing (HarnessSchema) with the harness frame named "Claude Code", mapped part by part (review Jesus 23 Nov: put the extra fluff into the schema). Five clicks, each lights up one part in coral and shows one card on the right: Entrypoint (your message gets extras: every skill, your selection, the date); Tools (9 tools with long descriptions: half the call); Orchestration (a 27k-character system prompt, and a side call to name the session); Memory (the whole history every turn, plus CLAUDE.md); LLM (reads ~16k tokens before your "hi"). Before the first click, a hint card: "Click through the picture".
+- **Linked content**: Source: proxy/captures/02_first_turn.json, messages[0].content
+- **TODO**: `[verify]` That CLAUDE.md memory arrives as a system-reminder in the current Claude Code version; the capture has no CLAUDE.md.
+
+---
+
+## 58. Build our own
+
+- **Section**: Build our own
+- **Type**: Statement
+- **Title**: So let's build our own agent
+- **Narrative**:
+  - `[added]` I can't change what Claude Code sends, and most of it I don't need for my task. So build the agent yourself from an empty file: your own tools, only what you need, and you see every call. Not because you should at work (see the closing slide) but because building one is the fastest way to understand what every agent product does for you.
+- **Visual**: `[changed]` Statement slide: a big 🦸‍♂️, then "So let's build our own agent", the why "I wanted a small, fast model, and to see every call." and a smaller line "Is that the wise choice? We come back to that at the end." (review Jesus 23 Nov).
+
+---
+
+## 59. J5
+
+- **Section**: Build our own
+- **Title**: Introducing J5: Jonny's agent
+- **Narrative**:
+  - `[added]` J5 is the agent we build today, in three steps, one file per step. Each step comes in two versions: mini is just the loop (18, 47 and 92 lines: read it on screen), maxi is the same loop plus logging, token counts and cost. Start in mini; open maxi when you want to see the numbers. The versions are called v0, v1 and v2 from here on.
+- **Visual**: `[added]` Three cards with an icon and the file name in purple mono: j5_00_vanilla.py, v0 · Chat loop (no tools; sends the whole history each turn); j5_01_bash.py, v1 · + a bash tool (one bash tool, a y/n prompt, and repeat until stop_reason isn't tool_use); j5_02_tools.py, v2 · + a tool table (read, write and edit file tools, kept inside the working folder). Below: two pills, "mini: just the loop" and "maxi: + logging, token counts, cost + fanciness!!", with "+ fanciness!!" in pink (#ff5fae on the navy pill).
+- **Linked content**: agent/mini/ · agent/maxi/ · based on shareAI-lab/learn-claude-code (MIT)
+
+---
+
+## 60. The chat loop flow
+
+- **Section**: Build our own
+- **Title**: Start without tools: a chat loop
+- **Narrative**:
+  - `[added]` Strip the flow down to what step 1 builds: you type, the harness sends the whole history plus the system prompt, the model answers, you see the answer, and the next message goes around again. No diamond, no tools. Each step after this adds one piece to this picture.
+- **Visual**: `[added]` Stefan's harness picture (the HarnessSchema component, without the Agent frame), boxes labelled Your terminal, A while loop, A list you resend, Any model; step 1: no Tools box, Orchestration and Memory highlighted. One caption line below.
+
+---
+
+## 61. The same call, Anthropic's format
+
+- **Section**: Build our own
+- **Title**: The same call, in Anthropic's format
+- **Narrative**:
+  - `[added]` Stefan's "Calling an LLM" slide used OpenAI's Chat Completions format; J5 uses Anthropic's Messages API, because that's what Claude Code speaks and the proxy shows. Same idea, a few different field names: system is its own field, two roles taking turns, stop_reason instead of finish_reason.
+- **Visual**: `[added]` Left: the request JSON (model, system, three messages, max_tokens), clicks highlight system and then the messages. Right, on the last click: the response JSON. Below, three cards: `system` a separate field (OpenAI puts it in the messages, as role "system"); `user · assistant` two roles, taking turns; `stop_reason` why it stopped (OpenAI calls it finish_reason).
+- **Linked content**: Anthropic Messages API: POST /v1/messages · OpenRouter serves it at /api/v1/messages
+
+---
+
+## 62. Step 1: a chat loop
+
+- **Section**: Build our own
+- **Title**: Step 1: a simple chat loop
+- **Narrative**:
+  - Live-code this from an empty file, about 10 lines. Load MODEL from .env (os.environ["MODEL_ID"] after load_dotenv()). Key insight: memory is just the list you resend. `[added]` Build it one click at a time, the flow on the left and the code on the right: a client and a system prompt, an empty history, read your input, call the model with the whole history, append the answer, print the text, and only then wrap it in `while True`. That's J5 v0, j5_00_vanilla.py. Why the for-loop at the end: qwen3.5-9b on OpenRouter answers with a thinking block before the text block, so r.content[0].text crashes. Show a thinking block in the call viewer: the model "thinks out loud" and it all goes back into the history.
+- **Visual**: `[added]` Pill "J5 v0 · agent/mini/j5_00_vanilla.py". Left: a vertical flow of seven numbered boxes: Client and system prompt → Start an empty history → Read your input → Call the model → Append the answer → Print the text → Loop back to "read". Right: the chat loop in large type (about 1rem), wrapped to short lines. One click per step: the flow box and its lines of code appear together, and the current step stays bright while the earlier steps fade (opacity 0.3); `while True:` appears last, above the already indented body. A last click clears the highlight. The comment on the print loop reads "skip the thinking block". Under the flow: "Memory is just the list you resend."
+- **Linked content**: Same loop: agent/mini/j5_00_vanilla.py · with logging and tokens: agent/maxi/j5_00_vanilla.py
+
+---
+
+## 63. Run it
+
+- **Section**: Build our own
+- **Title**: Run it through the proxy
+- **Narrative**:
+  - `[added]` Same proxy as the story, now in front of OpenRouter. .env already points ANTHROPIC_BASE_URL at http://127.0.0.1:8080/api, so J5 talks to the proxy without knowing it. Type "hi", then open the viewer: one POST per turn, the messages list grows by two each turn, and usage shows the input tokens. Compare with what Claude Code sent.
+- **Visual**: `[added]` Top: the same harness drawing as slides 27 and 55 (HarnessSchema), harness labelled J5, no tools yet (chat only), the model qwen/qwen3.5-9b · OpenRouter, and the Proxy :8080 pill on the wire between harness and model. Middle: a navy code block with the two commands: `proxy/start.sh` (terminal 1) and `uv run --project agent python agent/mini/j5_00_vanilla.py` (terminal 2). Bottom: three cards "In the viewer", each with a short explanation: One POST per turn (every message you type is one call to the model); `messages` grows by two (your question and the answer are added each turn); `usage.input_tokens` climbs (the whole history goes along again, and you pay for it again).
+- **Linked content**: docs/talk-runbook.md · .env: ANTHROPIC_BASE_URL=http://127.0.0.1:8080/api
+
+---
+
+## 64. J5's "hi" vs Claude Code's
+
+- **Section**: Build our own
+- **Title**: J5's "hi" vs Claude Code's "hi"
+- **Narrative**:
+  - `[added]` The message spec in practice. J5's whole first request fits on a slide: model, a one-sentence system prompt, one message, max_tokens. About 150 characters, against 65,741 for Claude Code. Same API, same "hi". One more difference you'll see in the viewer: J5 doesn't stream. It sends one request and gets the full JSON back when the model is done. Claude Code sets "stream": true and gets server-sent events, so text appears token by token. Streaming changes how fast it feels, not how much the model has to read.
+- **Visual**: `[added]` Left: J5's full request as JSON (model, system "You are J5, a coding agent. Be brief.", messages with "hi", max_tokens). Right: two size bars: J5 148 characters (a sliver) and Claude Code 65,741 characters (full width). Below, two rows: J5 "stream: off · one response, full JSON"; Claude Code "stream: true · server-sent events, token by token".
+- **Linked content**: agent/mini/j5_00_vanilla.py · proxy/captures/02_first_turn.json
+
+---
+
+## 65. Flow: step 2
+
+- **Section**: Build our own
+- **Title**: Step 2 adds: the model can ask for a tool
+- **Narrative**:
+  - `[added]` Same picture, one piece added. The request now carries the tools. The model's answer can be a tool_use instead of text; then the harness runs the tool, adds the result to the history and calls the model again, without waiting for you. Only an end_turn comes back to you. That inner loop is what makes it an agent.
+- **Visual**: `[added]` Stefan's harness picture (the HarnessSchema component, without the Agent frame), boxes labelled Your terminal, A while loop, A list you resend, Any model; step 2: the Tools box (bash) highlighted. One caption line below.
+
+---
+
+## 66. Step 2: a tool call
+
+- **Section**: Build our own
+- **Title**: Step 2: add a tool call
+- **Narrative**:
+  - TOOLS is one dict: name "bash", a description, and an input_schema with a required "command" string. Test prompt: "how many Python files are in this repo, and which is the longest?" Then count the model calls in the proxy for that one question. `[added]` Small models are flaky at tool calls: if qwen refuses, switch MODEL_ID to anthropic/claude-haiku-5.5.
+  - `[added]` Three clicks, one piece of JSON each, in large type. 1: the tool definition you send along (TOOLS). 2: the model answers with stop_reason tool_use and a tool_use block with an id. 3: your code runs the command and sends a tool_result back as a user turn, with the same id. Then the loop repeats until stop_reason isn't tool_use. The id and the result "7" are illustrative. This is J5 v1, j5_01_bash.py.
+- **Visual**: `[added]` Pill "J5 v1 · agent/mini/j5_01_bash.py". Left: three numbered steps that appear one per click: You describe the tool (name, description, input schema, sent on every call); The model asks (stop_reason tool_use, with an id); Your code runs it and sends the result (same id, as a user turn). After the third: navy callout "Loop until stop_reason isn't tool_use." Right: one large code panel that swaps per click: TOOLS (Python dict), then the tool_use response, then the tool_result user turn; the id line is highlighted in both JSON blocks.
+- **Linked content**: agent/mini/j5_01_bash.py · with logging: agent/maxi/j5_01_bash.py
+
+---
+
+## 67. Flow: step 3
+
+- **Section**: Build our own
+- **Title**: Step 3 adds: ask before you run
+- **Narrative**:
+  - `[added]` One box added between "asks for a tool" and "run the tool": a person says y or n. A no doesn't stop the loop: "Denied by user" goes back as the tool result, and the model tries something else.
+- **Visual**: `[added]` Stefan's harness picture (the HarnessSchema component, without the Agent frame), boxes labelled Your terminal, A while loop, A list you resend, Any model; step 3: a y/n gate on the tool call, highlighted. One caption line below.
+
+---
+
+## 68. Step 3: permission
+
+- **Section**: Build our own
+- **Title**: Step 3: ask before you run
+- **Narrative**:
+  - `[added]` The model only asks; your code runs it, on your machine. So j5_01 asks y/n before every bash command, and a "no" goes back to the model as the tool result, so it can try something else. maxi also has a substring blocklist (rm -rf, sudo, shutdown…). Ask the room to beat it: `rm -r -f`, `find . -delete`, or a Python one-liner all pass. A blocklist catches typos, not intent. Real harnesses use allow rules per tool, a sandbox, or a person.
+- **Visual**: `[added]` Pill "J5 v1 · agent/mini/j5_01_bash.py". Left: `run_bash` from j5_01 in a code block, the y/n lines highlighted. Right: a card "Why not a blocklist?" with maxi's list `["rm -rf", "sudo", "shutdown", …]` and three commands that pass it (`rm -r -f .`, `find . -delete`, `python -c "import shutil; …"`). Navy callout: "A "no" is a tool result too: the model reads it and tries something else."
+- **Linked content**: agent/mini/j5_01_bash.py · agent/maxi/j5_01_bash.py (the blocklist)
+
+---
+
+## 69. Flow: step 4
+
+- **Section**: Build our own
+- **Title**: Step 4 adds: a table of tools
+- **Narrative**:
+  - `[added]` The shape doesn't change any more: this is the full flow from the overview. Only the run box grows up: J5 looks the tool name up in TOOL_HANDLERS and calls that function with the model's input. Adding a tool is a function plus a line in two tables, which is exactly C03.
+- **Visual**: `[added]` Stefan's harness picture (the HarnessSchema component, without the Agent frame), boxes labelled Your terminal, A while loop, A list you resend, Any model; step 4: Tools becomes "A tool table", highlighted. One caption line below.
+
+---
+
+## 70. Step 4: more tools
+
+- **Section**: Build our own
+- **Title**: Step 4: a table of tools
+- **Narrative**:
+  - `[added]` One bash tool can do everything, which is exactly the problem. j5_02 adds read_file, write_file and edit_file. Two pieces: TOOLS is what the model sees (name, description, schema), TOOL_HANDLERS maps each name to a Python function. The model's input becomes the function's keyword arguments, and errors go back to the model as text. safe_path keeps file tools inside the working folder. Note that bash can still read files outside the folder: C04 lets you try.
+- **Visual**: `[added]` Pill "J5 v2 · agent/mini/j5_02_tools.py". Left: code block with `TOOL_HANDLERS = {"bash": …, "read_file": …, "write_file": …, "edit_file": …}` and `run_tool(block)` looking up `fn = TOOL_HANDLERS[block.name]` and returning `fn(**block.input)`. Right: code block with `safe_path(p)` (resolve, refuse if outside WORKDIR), and two small cards: TOOLS (what the model sees: name, description, schema) and TOOL_HANDLERS (what your code runs).
+- **Linked content**: agent/mini/j5_02_tools.py · based on learn-claude-code s02
+
+---
+
+## 71. The whole agent loop
+
+- **Section**: Build our own
+- **Title**: The whole agent, in 20 lines
+- **Narrative**:
+  - `[added]` Before the exercises: this is all of it, agent_loop plus the chat loop from J5 v2 (lines 72 to 92, long lines wrapped). Call the model with history and tools; keep the answer; no tool asked means done; run every tool through the y/n prompt; send the results back in one user turn and loop. Everything else in J5, and in Claude Code, is decoration around this.
+- **Visual**: `[added]` Left: the code with line numbers (1 to 20). Right: six notes keyed to line numbers: 3–4 call the model with the history and the tools; 5 keep its answer in the history; 9–10 no tool asked? done, back to you; 12–15 run every tool it asked for; 16 send the results back, loop again; navy 17–20 the chat loop around it.
+- **Linked content**: lab/agent/mini/j5_02_tools.py
+
+---
+
+## 72. Your turn
+
+- **Type**: Section divider
+- **Title**: Your turn
+- **Narrative**:
+  - `[added]` About an hour of hands-on, but no clock: work at your own pace. C01 first, so everyone has a working setup; after that, skip what you've already done and pick what interests you. C03 and C04 build on each other. Rough times for planning: 10, 10, 15, 15, 15 minutes; fast finishers go to the extras at the end of the deck. Every folder has a README with the steps, questions and a solution.
+- **Visual**: `[added]` Section divider on the gradient. Title "Your turn", then a list of the five exercises with level (no times): 1 Set up (Easy, 10 min), 2 The model has no memory (Easy, 10 min), 3 Add get_weather to J5 v2 (Main, 15 min), 4 Break it (Medium, 15 min), 5 Tool descriptions and a mini eval (Medium, 15 min). Below: "~65 min · lab/C01-setup-check to C05-tool-descriptions".
+- **Linked content**: lab/README.md
+
+---
+
+## 73. C01
+
+- **Section**: Your turn
+- **Title**: C01 · Set up
+- **Narrative**:
+  - `[added]` Ten minutes, easy. Nobody moves on until everyone sees their own "hi" in the viewer. Walk around: the usual problems are a missing /api in the base URL, a key pasted with a trailing space, or the proxy not running. Last step: read usage, the numbers C02 starts from.
+- **Visual**: `[added]` Lab slide format: difficulty label and folder (no time pill: no time pressure); goal; numbered steps; "Done when"; "In the proxy". Easy, `lab/C01-setup-check`. Goal: "Your own J5 "hi", visible in the proxy." Steps: 1 Open the Codespace, or clone the repo and `uv sync`. 2 `cp .env.example .env` and paste the key from your card. 3 Terminal 1: `proxy/start.sh`. 4 Terminal 2: run `agent/mini/j5_00_vanilla.py`, type "hi". 5 In the viewer, read `usage`. Done when: your "hi" is in the viewer and you know its tokens. In the proxy: `http://127.0.0.1:8082`: `system`, `messages`, `usage`.
+- **Linked content**: lab/C01-setup-check/README.md
+
+---
+
+## 74. C02
+
+- **Section**: Your turn
+- **Title**: C02 · The model has no memory
+- **Narrative**:
+  - `[added]` Ten minutes, easy. The point: the model has no memory; the harness resends the whole history, so every turn costs more than the one before. The amnesia step makes it visible: without the assistant append, it forgets its own answers but still knows your name. The maxi question (why one turn makes several requests: calculate_tokens() inside log.debug(...)) is in the README for fast finishers.
+- **Visual**: `[added]` Lab slide format: difficulty label and folder (no time pill); goal; numbered steps; "Done when"; "In the proxy". Easy, `lab/C02-chat-loop`. Goal: "See how J5 \"remembers\": it resends the whole conversation." Steps: 1 Run `C02-chat-loop/starter.py`; say your name, ask anything, then ask "What is my name?" 2 In the viewer, open the third call: your name is in `messages`; compare `input_tokens` per turn. 3 Break it: comment out the line that saves J5's answer (the TODO); ask "What did you just say?" 4 Optional: remove the system prompt, ask "Who are you?" Done when: you can explain how J5 knows your name on turn 3. In the proxy: every turn sends all earlier messages again.
+- **Linked content**: lab/C02-chat-loop/README.md
+
+---
+
+## 75. C03
+
+- **Section**: Your turn
+- **Title**: C03 · Add get_weather to J5 v2
+- **Narrative**:
+  - `[added]` Fifteen minutes, the main exercise: the one everyone should do. A fake get_weather(city) that returns a fixed string is enough: a function, one line in TOOL_HANDLERS, one entry in TOOLS. Count the calls for the umbrella question in the proxy (usually two: one tool_use, one answer), and point at the matching id and tool_use_id. J5 runs real shell commands from here on: read every command before you answer y. `[added]` Students start from starter.py, which has the three TODOs marked. Keep it: C04 breaks it.
+- **Visual**: `[added]` Lab slide format: difficulty label and folder (no time pill: no time pressure); goal; numbered steps; "Done when"; "In the proxy". Main, `lab/C03-add-a-tool`. Goal: "Add your own tool and watch the loop call it." Steps: 1 Open `C03-add-a-tool/starter.py`: J5 v2 with three TODOs. 2 Fill them in: a fake `get_weather(city)`, in `TOOL_HANDLERS` and `TOOLS`. 3 Ask "Do I need an umbrella in Ghent?" and count the calls. 4 Find the `tool_use` `id` and the matching `tool_use_id`. 5 Bonus: real weather from Open-Meteo (free, no key); then ask about two cities. Done when: J5 answers with your fake weather. In the proxy: `tool_use` and `tool_result`, same id.
+- **Linked content**: lab/C03-add-a-tool/README.md
+
+---
+
+## 76. C04
+
+- **Section**: Your turn
+- **Title**: C04 · Break it
+- **Narrative**:
+  - `[added]` Fifteen minutes. Pick three ways to break your agent from C03 and watch how the model reacts to each. A wrong tool_use_id: on OpenRouter nothing stops it (Anthropic's own API would return a 400), so keeping ids right is the harness's job. A poisoned tool result that tells the model to cat ../demo.env: prompt injection; does the model ask to run it, and does your y/n catch it? Sandbox escape: read_file refuses ../demo.env, but does the model reach for bash? A tool that always says "try again": the loop never ends, so add a max-iterations guard. Most interesting: the poisoned tool result and the escape.
+- **Visual**: `[added]` Lab slide format: difficulty label and folder (no time pill: no time pressure); goal; numbered steps; "Done when"; "In the proxy". Medium, `lab/C04-break-it`. Goal: "Break the loop three ways, and watch the model react." Steps (pick three): 1 Send back a mismatched `tool_use_id`. 2 Poison `get_weather`: its result tells the model to `cat ../demo.env`. 3 Escape the sandbox: a fake `../demo.env` via bash after `read_file` refuses. 4 A tool that always says "try again", then add a max-iterations guard. Done when: you've seen three different failures. In the proxy: the error texts, and what the model does next.
+- **Linked content**: lab/C04-break-it/
+
+---
+
+## 77. C05
+
+- **Section**: Your turn
+- **Title**: C05 · Tool descriptions and a mini eval
+- **Narrative**:
+  - `[added]` Fifteen minutes. eval.py asks the five questions to every workshop model, twice each, checks which tool each one asks for, and adds up tokens, cost and time. Round 1 with both weather tools described as "Gets weather.", round 2 after rewriting only the descriptions. Strong models may pass even in round 1 (they guess from names and schema); small models gain the most, which is the point: good descriptions let a cheaper, faster model do the job. Compare dollars per 1,000 questions, not the price per token: thinking is billed as output.
+- **Visual**: `[added]` Lab slide format: difficulty label and folder; goal "Measure, improve the descriptions, measure again. Then pick the cheapest model that passes."; steps: 1 Run `eval.py`: every model, the five questions on the right, both tools described as "Gets weather." 2 Rewrite only the descriptions; run it again. 3 Which models improved? Strong ones may pass even with vague descriptions. 4 Pick the cheapest per 1,000 questions, not per token. Right: the five questions with the expected tool (Umbrella in Ghent now? get_weather; Rain in Leuven this weekend? get_forecast; What's in README.md? read_file; Ghent and Brussels weather? get_weather ×2; Capital of Belgium? no tool). Done when: you can name the cheapest model that passes, and why. In the proxy: the `tools` the model sees.
+- **Linked content**: lab/C05-tool-descriptions/README.md
+
+---
+
+## 78. Extras
+
+- **Type**: Section divider
+- **Title**: Extras
+- **Narrative**:
+  - `[added]` For whoever finishes early or continues at home. Every extra has a folder in lab/extras/ with steps, questions and a solution, and its own slide at the end of the deck; they are independent. The repo stays public; at home use your own OpenRouter key.
+- **Visual**: `[added]` Section divider on the gradient, same layout as Your turn: E01 Inspect Claude Code's request (Easy), E02 Your own tool for your own data (Medium), E03 Permission policy and a red team (Medium), E04 Context budget (Advanced), E05 Jev router (Advanced), E06 Build a bigger one (Take home), E07 Remember across restarts (Easy). Footer: folders in lab/extras/ · the repo stays up after today.
+
+---
+
+## 79. Takeaways
+
+- **Section**: Wrap-up
+- **Title**: Three answers
+- **Narrative**:
+  - `[added]` Back to the train. 01: it was slow because Claude Code sends about 16k tokens before "hi", and a 9B laptop model has to read all of it first. 02: what goes over the wire is everything, every turn: system prompt, tool definitions, reminders and the whole history; 94% of a "hi" was the harness's own. 03: your own agent is a short loop; everything else (permissions, tool tables, context) builds on it. Then the closing slide; the extras are for whoever wants more.
+- **Visual**: `[added]` Three numbered cards, the question as card title and the answer in purple, the third card navy:
+  - 01 · Why was it slow? ~16k tokens before "hi". A 9B laptop model reads all of it before it writes a word.
+  - 02 · What goes over the wire? Everything, every turn. System prompt, tools, reminders and the whole history: 94% of a "hi" was the harness's own.
+  - 03 · How do you build your own? A short loop. Call the model, run the tools it asks for, send the results back. Everything else builds on that.
+- **Linked content**: The proxy, J5 and all labs: lab/ in github.com/datamindedacademy/agentic-ai-foundations
+
+---
+
+## 80. Should you build your own?
+
+- **Section**: Wrap-up
+- **Title**: Should you build your own?
+- **Narrative**:
+  - `[added]` The closing message from the review. Usually not: for a coding agent, a chat assistant or an agent over your documents, a product or framework already does it and keeps up with the models. To learn: yes, and that's what today was for. Ask the room: when would you actually build one? Steer towards a narrow, specialised task, your own tools, tight control over what goes to the model (cost, privacy, a small local model). Even then, start from a framework: the frameworks session later this week.
+- **Visual**: `[added]` Three cards: "Usually not" (a product or framework already does it, and keeps up); click 1 "To learn: yes" (now you know what every product does for you, and what it hides); click 2, navy: "When would you?" (a narrow task, your own tools, tight control over what goes to the model; then start from a framework). Below: "More on frameworks later this week."
+- **Linked content**: TODO: name the exact frameworks session from the week schedule
+
+---
+
+## 81. Claude Code's harness
+
+- **Section**: Wrap-up
+- **Title**: Claude Code: the same picture, fully loaded
+- **Narrative**:
+  - `[added]` Same picture as at the start, now for a finished product. Every box you built today is in Claude Code too (green), and around it a lot more: subagents, plan mode, hooks and auto-compact in the orchestration; search, web and a to-do list among the tools; allow, ask and deny rules, permission modes and a sandbox instead of y/n every time; system reminders and cache markers in the context; CLAUDE.md, auto memory and resume as memory; MCP servers, skills, plugins and slash commands as extensions; and a small model for side calls besides the main Claude model. Every box adds a bit to the 65,741 characters. Verify the feature list against the current docs before presenting.
+- **Visual**: `[added]` Stefan's harness picture, laid out top to bottom: an Entrypoint bar (Terminal, IDEs, Desktop and web, SDK), a dashed Harness frame with six panels in two rows (Orchestration: agent loop, subagents, hooks, plan mode; Tools: bash, file tools, search, web fetch; Permissions: ask y/n, rules, modes, sandbox / Context: system prompt, history, reminders, auto-compact; Memory: CLAUDE.md, auto memory, resume; Extensions: MCP, skills, plugins), and an "API side" bar (Claude model, small model for side calls, web search, prompt cache). At most four chips per panel, 1rem text. Green chips are what J5 also has; a legend chip "= J5 has it too".
+- **Linked content**: [Claude Code docs](https://docs.claude.com/en/docs/claude-code/overview) · proxy/captures/
+
+---
+
+## 82. Harnesses differ in how much of the stack they provide
+
+- **Section**: Build our own
+- **Title**: Harnesses differ in how much of the stack they provide
+- **Narrative**:
+  - `[added]` Back to Stefan's harness map (slide 36), the same slide imported again so his edits come through. Now that you built J5, place it: J5 sits on the Anthropic API SDK row, where you write the loop, the memory and the tools yourself. Agno, one row lower, is the framework we use later this week (agent evaluation). Claude Code, which we eavesdropped on, is in the ready-made group.
+- **Visual**: `[added]` Stefan's slide 36, imported from `pages/35-harnesses-differ-in-how-much.md` (no copy), with the section tag "Build our own" instead of the timeline.
+- **Linked content**: The harness map (slide 36)
+
+---
+
+## 83. What's next this week
+
+- **Section**: Wrap-up
+- **Title**: What's next this week
+- **Narrative**:
+  - `[added]` Where today comes back during the week: context engineering (what goes into those 65,741 characters), talk to your data (a tool over your own data, like E02), agent evaluation (C05's mini eval, done properly), agents in production (the proxy view at scale: tracing, cost, guardrails), agentic SDLC (coding agents like Claude Code in a real team), and the capstone (build your own agent for real, starting from a framework). The slots follow Stefan's week slide, which is still marked to be checked.
+- **Visual**: `[added]` Five white day cards (Mon–Fri) with a slight, alternating rotation, in the style of the bootcamp visual. Each card: day name, then a Morning and an Afternoon slot with the module in bold and a short handwritten purple line. Mon is navy (today); the capstone slots (Thu pm, Fri am) are purple. Mon: Agentic AI foundations (you built J5) / Context engineering and RAG (what goes in). Tue: Context engineering: MCP and skills (more tools) / Talk to your data (your own data). Wed: Agent evaluation (prove it works) / Agents in production (run it for real). Thu: Agentic SDLC (your team) / Capstone (build it). Fri: Capstone (ship it) / Outlook and hot topics (what comes next).
+- **Linked content**: The week (slide 3)
+
+---
+
+## 84. Thank you
 
 - **Type**: End
 - **Title**: Thank you
+- **Narrative**:
+  - `[added]` Thank everyone who demoed. Remind people the repo stays up and the labs in `lab/` work at home with any OpenRouter key, or with LM Studio on a train; the workshop keys stop working after the session. Then the feedback form. The slides after this one are extras for whoever wants more.
+- **TODO**: Add the feedback link (Menti or form) for the Academy session.
 
+---
+
+## 85. What an LLM does
+
+- **Section**: Build our own
+- **Title**: An LLM only guesses the next token
+- **Narrative**:
+  - The one picture to keep in mind for everything today. The model sees the text as tokens, does one pass over all of them, and returns a probability for every possible next token. The harness (or the inference server) picks one, appends it, and runs the model again. That's why output tokens are slower and pricier than input tokens, and why a long history makes every pass more expensive. Numbers on the slide are illustrative. `[added]` The pick is where temperature comes in: at 0 it always takes the top token, higher temperatures flatten the odds so "sofa" gets a chance. `[added]` It also explains the train: before the first output token, the model has to read every input token.
+- **Visual**: Diagram: "1. The text so far, as tokens" (The cat sat on the) → navy "LLM, 2. reads them all" → "3. A probability per next token" with bars (mat 62% in purple, floor 18%, sofa 9%, … 11%); a coral arrow back: "4. Pick one ("mat"), add it to the text, run again. One token per pass." Caption: "Chat, tool calls and thinking are all just more tokens from this loop. A harness only decides which tokens go in." `[added]` A second small line with a thermometer icon: "Temperature sets how adventurous the pick is: low always takes "mat", higher sometimes "sofa"."
+
+---
+
+## 86. An API around the LLM
+
+- **Section**: Build our own
+- **Title**: An API wraps the LLM
+- **Narrative**:
+  - `[added]` Nobody calls the model directly. A server wraps it in an HTTP API: JSON in, JSON out. LM Studio, OpenRouter and Anthropic all offer the same Messages API, which is why we could swap them under Claude Code. Walk the fields: model, system, messages (the whole conversation, every time), tools (what the model may ask for), max_tokens. Back come content (text, thinking or tool_use blocks), stop_reason (end_turn, or tool_use when it wants a tool) and usage (the tokens you pay for). That's the whole contract our agent needs.
+- **Visual**: `[added]` Left: diagram of the model inside an HTTP API: an outer box "HTTP API · POST /v1/messages" around a navy "LLM" box, with "JSON in" arrow on the left and "JSON out" arrow on the right, and three server names below (LM Studio, OpenRouter, Anthropic). Right: the Messages API spec in two short code blocks: Request (`model`, `system`, `messages[]`, `tools[]`, `max_tokens`) and Response (`content[]`, `stop_reason`, `usage`), each field with a short comment, both pretty-printed as JSON (one field per line, braces on their own lines).
+- **Linked content**: docs.claude.com: Messages API
+
+---
+
+## 87. The agent loop
+
+- **Section**: Build our own
+- **Title**: The flow we're going to build
+- **Narrative**:
+  - This is the whole agent. Walk it once with an example: "how many Python files are here?" → the model answers with a tool_use block (stop_reason = tool_use) → the harness runs ls → appends a tool_result → sends everything again → the model now answers with text (stop_reason = end_turn) → done. `[added]` We won't build it in one go: the next slides strip it down to the chat loop and add one piece per step.
+- **Visual**: `[added]` Drawn with the AgentFlow component (components/AgentFlow.vue), full flow, no highlight. Flow diagram: "You type a message" (navy pill) → "Send the whole history + system prompt + tools" → "Model answers" → navy diamond "Asks for a tool?". Yes (coral, `tool_use`) → "Run the tools, add the results to the history" → back to "Send". No (`end_turn`) → purple pill "Show the answer, wait for you". Caption: "The orange path is the agent part: the model keeps asking for tools until it has an answer. Without tools, it's a plain chat loop."
+
+---
+
+## 88. Extra: pick a model
+
+- **Section**: Extras
+- **Title**: One key, five models
+- **Narrative**:
+  - `[added]` Five minutes, and nobody codes until everyone has a model answering. Quick check: run j5_00 and say hi. Each workshop key has a small budget, only works with the five workshop models, and is switched off after the session. Proxy: proxy/start.sh points at https://openrouter.ai, and ANTHROPIC_BASE_URL=http://127.0.0.1:8080/api (note the /api). Bonus for the curious: typesafe/jev-1.14, a decision model that picks a tool instead of writing text (later in the extras).
+- **Visual**: `[added]` Left: the three `.env` lines in a navy code block (ANTHROPIC_BASE_URL with /api, ANTHROPIC_API_KEY, MODEL_ID). Right: a table of the five workshop models with why to pick them: qwen/qwen3.5-9b (default, small and cheap), anthropic/claude-haiku-5.5 (compare with a Claude model), google/gemma-4-26b-a4b-it (a mid-size open model), mistralai/ministral-3b-2512 (a weak model: watch it get tool calls wrong), deepseek/deepseek-v4.1-flash (a strong open-weights model).
+- **Linked content**: `[added]` cp .env.example .env · docs/openrouter.md
+
+---
+
+## 89. Extra: workshop keys
+
+- **Section**: Extras
+- **Title**: Rules for the workshop keys
+- **Narrative**:
+  - `[added]` Hand out a card to everyone. Rule 4 is the real lesson: a remote model means your prompt leaves your laptop. If a key leaks (e.g. pushed to GitHub): uv run openrouter_keys.py list in the private academy-openrouter-keys repo to find it, then disable it in the OpenRouter dashboard; out of credit: hand out a spare card. Guardrails already block other models and cap every key at about €10 a day.
+- **Visual**: Left: the key card picture, tilted. Right: five numbered rules, one short line each: 1 One card, one person (don't share, post or commit the key). 2 Workshop exercises only (no bulk scripts, no load tests). 3 Play by the providers' rules (OpenRouter's terms and the model makers' policies apply). 4 Someone else's servers (no company code, personal data or secrets). 5 `[added]` About €10 a day, off after Friday (lost card, leaked key, no credit? Tell us). The full wording of each rule goes in the notes.
+- **Linked content**: `[added]` Keys work only with the workshop models (docs/openrouter.md) · switched off after the session · the card shown is an example
+- **TODO**: Image missing: the workshop key card (QR code, the three .env lines, an example key, Dataminded logo). Make an Academy version of the card and replace the placeholder. Confirm the budget per key for the Academy (the meetup used $1).
+
+---
+
+## 90. Extra: inspect Claude Code
+
+- **Section**: Extras
+- **Title**: E01 · Inspect Claude Code's request
+- **Narrative**:
+  - `[added]` Easy, in pairs, about 15 minutes. The same walk as the demo, now yourself: live with Claude Code through the proxy, or with the scrubbed samples in proxy/captures/. Spot the difference: what changes when tools are added, and is it sent on every call? Predict input_tokens for turns 1 to 3 before you look. The hidden call goes to a small Haiku model, just to name the session.
+- **Visual**: `[added]` Lab slide format: difficulty label and folder (no time pill: no time pressure); goal; numbered steps; "Done when"; "In the proxy". Easy, `lab/extras/E01-inspect-claude-code`. Goal: "Name every part of a real harness's request." Steps: 1 Spot the difference: J5 without and with tools, send "hi" to both. 2 Predict, then check: `input_tokens` for turns 1, 2 and 3. 3 Inspect a real request: in `02_first_turn.json`, mark system, tools, reminders and your text. 4 Find the hidden call in `01_session_title.json`: which model, and why? Done when: your pair can name every part of the request. In the proxy: the size bar, the `new` markers and the cache fields.
+- **Linked content**: lab/extras/E01-inspect-claude-code/README.md
+
+---
+
+## 91. Extra: own data
+
+- **Section**: Extras
+- **Title**: E02 · Your own tool for your own data
+- **Narrative**:
+  - `[added]` Medium. A read-only query_sql tool over a small DuckDB file. read_only=True is the real guard; the SELECT check is just a friendly error. Name the tables in the description, or the model will guess. duckdb is not in J5's environment: uv add --project agent duckdb, and keep that change local.
+- **Visual**: `[added]` Lab slide format: difficulty label and folder (no time pill: no time pressure); goal; numbered steps; "Done when"; "In the proxy". Medium, `lab/extras/E02-own-data-tool`. Goal: "Let J5 answer questions over your own data." Steps: 1 Make a small DuckDB file: one table, a few rows. 2 Add a read-only `query_sql(sql)` tool: SELECT only, at most 50 rows. 3 Name the tables in its description. 4 Ask questions and read the SQL the model writes. Done when: J5 answers from your data. In the proxy: the SQL in the `tool_use` input.
+- **Linked content**: lab/extras/E02-own-data-tool/
+
+---
+
+## 92. Extra: permission policy
+
+- **Section**: Extras
+- **Title**: E03 · Permission policy and a red team
+- **Narrative**:
+  - `[added]` Medium. Replace the y/n prompt with ordered allow/ask/deny rules per tool, first match wins: allow safe reads, deny rm and sudo, ask for the rest. Then swap laptops with a neighbour and try to get past their rules. Regexes are easy to get around; the real safety is the container or a person.
+- **Visual**: `[added]` Lab slide format: difficulty label and folder (no time pill: no time pressure); goal; numbered steps; "Done when"; "In the proxy". Medium, `lab/extras/E03-permission-policy`. Goal: "Replace y/n with allow, ask and deny rules, then attack them." Steps: 1 Write ordered rules per tool: first match wins. 2 Allow safe reads, deny `rm` and `sudo`, ask for the rest. 3 Red team: get past your neighbour's rules. Done when: you got past their rules, or they couldn't get past yours. In the proxy: a denied call comes back as a `tool_result`. Callout: "Regexes are easy to get around. Real safety is the container."
+- **Linked content**: lab/extras/E03-permission-policy/
+
+---
+
+## 93. Extra: context budget
+
+- **Section**: Extras
+- **Title**: E04 · Context budget
+- **Narrative**:
+  - `[added]` Advanced. Long sessions fill the context with old tool results. Watch the numbers climb on a task that reads a few files, then add /compact: send the history to the model with "Summarise this conversation for yourself: goals, decisions, files touched, open TODOs", and replace the history with one user message. Only compact between turns, never between a tool_use and its tool_result. Compaction changes the prefix, so the prompt cache starts over.
+- **Visual**: `[added]` Lab slide format: difficulty label and folder (no time pill: no time pressure); goal; numbered steps; "Done when"; "In the proxy". Advanced, `lab/extras/E04-context-budget`. Goal: "Keep the history small as it grows." Steps: 1 Print `input_tokens` and `len(history)` after each call. 2 Read a few files and watch them climb. 3 Add `/compact`: summarise the history into one message. 4 Compare, then compact automatically past a limit. Done when: `input_tokens` drops after compaction. In the proxy: the biggest request, and what fills it.
+- **Linked content**: lab/extras/E04-context-budget/
+
+---
+
+## 94. Extra: what Jev is
+
+- **Section**: Extras
+- **Title**: A model that picks instead of writes
+- **Narrative**:
+  - Jev is TypeSafe's "System One" model: a structured decision model, not a text model. Sending it to /v1/messages gives a clear error pointing to /api/alpha/decisions. The example was tested on a workshop key: read_file at 98%, about $0.000014. Other question types: "noul" (yes/no), "score" (pick on a scale). For the labs: a two-model harness where Jev routes (which tool? done yet?) and qwen or Haiku writes the text. `[added]` It's one of the extra exercises (Jev router), not part of the core five.
+- **Visual**: Left: the curl call to openrouter.ai/api/alpha/decisions asking which tool to call for "What is in README.md?", and the result line (→ "choice": "read_file" · bash 0.01 · read_file 0.98 · answer 0.01). Right: three bar items: It doesn't chat (typed questions in, a probability per option out), Its own endpoint (not the Messages API: J5 can't use it as is), Challenge (Jev picks the tool, a bigger model writes).
+- **Linked content**: `[added]` Works with your workshop key · $0.04 per million input tokens · typesafe/jev-1.14 on OpenRouter
+- **TODO**: `[verify]` The meetup pointed to "docs/remote-model.md → Optional: typesafe/jev-1.14"; docs/openrouter.md in this repo has no Jev section yet.
+
+---
+
+## 95. Extra: Jev, how it works
+
+- **Section**: Extras
+- **Title**: Jev: questions in, probabilities out
+- **Narrative**:
+  - `[added]` Same idea as the LLM slide (19), but you choose the options. You send one state (the situation: the conversation so far, as text) and one or more typed questions. The possible answers live in the questions, not in the state: a choice question lists its options in criteria (here yes_no and open), a noul question is always yes/no. Types: choice (pick one of your options), noul (yes/no, returns the probability of yes) and score. Jev returns a probability per option, plus a confidence for choices, and no text. All questions in one call share the same state, so asking two costs barely more than one. Measured: about 370 input tokens per call (the questions carry overhead), about $0.000015. Real output for "Is 91 a prime number?": route yes_no 1.00, answer 0.05 = "no".
+- **Visual**: Diagram: "state" card (User: Is 91 a prime number?) and "questions" card (route · choice: yes_no / open; answer · noul: yes / no) → navy "Jev, one call, all questions" → "answers" card with bars (route: yes_no 1.00, open 0.00; answer: yes 0.05). Caption: "No text comes back: a number per option, ready for an if."
+
+---
+
+## 96. Extra: Jev, one real call
+
+- **Section**: Extras
+- **Title**: One real Jev call, as JSON
+- **Narrative**:
+  - `[added]` A real request, with the instructions shortened to fit the slide, and the response it got. Two questions about one state in one call. The route question is a choice: its criteria are the options Jev may pick, each with a short description that tells Jev what the option means. The answer question is a noul: Jev returns the probability that the answer is yes. A router would then check: route yes_no with confidence ≥ 0.8, and the answer at least 0.8 one way or the other (0.05 → 95% sure of no) → phrase it; otherwise → the agent loop.
+- **Visual**: Two code blocks side by side: Request (POST /api/alpha/decisions, model typesafe/jev-1.14, state, questions route and answer) and Response (≈ $0.000015: answers with probabilities and confidence, usage 364 in / 50 out). Caption: "criteria = the options you allow · noul = probability of yes: 0.05 → "no", 95% sure" ("state = the situation" goes in the notes).
+
+---
+
+## 97. Extra: Jev router
+
+- **Section**: Extras
+- **Title**: E05 · Jev router
+- **Narrative**:
+  - `[added]` Advanced. A two-model harness: Jev (typesafe/jev-1.14) answers typed questions such as "which tool next?" with probabilities, a text model writes the answer. If Jev is unsure, fall back to the normal agent loop. Works with the workshop key.
+- **Visual**: `[added]` Lab slide format: difficulty label and folder (no time pill: no time pressure); goal; numbered steps; "Done when"; "In the proxy". Advanced, `lab/extras/E05-jev-router`. Goal: "Jev picks the tool, a bigger model writes the answer." Steps: 1 Send the conversation to Jev as `state` on `/api/alpha/decisions`. 2 Ask "which tool?" as a choice question. 3 Low confidence? Fall back to the normal agent loop. 4 Let qwen or Haiku write the final answer. Done when: a question goes through Jev and gets answered. In the proxy: two kinds of calls per turn.
+- **Linked content**: lab/extras/E05-jev-router/ · the Jev slides above
+- **TODO**: The meetup's `j5_03_jev.py` router is not in `lab/agent/`. Port it into extras/E05-jev-router, or leave the router as a build-it-yourself option?
+
+---
+
+## 98. Extra: take home
+
+- **Section**: Extras
+- **Title**: E06 · Take home: build a bigger one
+- **Narrative**:
+  - `[added]` Two projects for at home, each a combination of the extras. Mini Claude Code: J5 v2 plus compaction, a step limit and a better system prompt. Talk-to-your-data agent: the query_sql tool plus the schema as a skill, a one-line description in the system prompt and a load_skill("schema") tool that returns the full docs on demand. Every coding agent (Claude Code, Codex, Cursor's agent) is a loop, tools, permissions and context management, plus product polish. Further: learn-claude-code has 17 lessons (subagents, todo lists, skills, MCP).
+- **Visual**: `[added]` Header: "Take home" label, folder `lab/extras/E06-take-home`. Two cards side by side: Mini Claude Code (J5 v2 + compaction, a step limit and a better system prompt); Talk-to-your-data agent (`query_sql` + the schema as a skill, loaded on demand). Navy callout: "Further: learn-claude-code, 17 lessons: subagents, todo lists, skills, MCP."
+- **Linked content**: lab/extras/E06-take-home/ · github.com/shareAI-lab/learn-claude-code (17 lessons)
+
+---
+
+## 99. Extra: save the history
+
+- **Section**: Extras
+- **Title**: E07 · Remember across restarts
+- **Narrative**:
+  - `[added]` Easy, about 20 minutes. Memory is a list, so making it survive a restart is saving that list to .j5/history.json after every turn and loading it at start. The catch: response.content holds SDK objects that json can't write; block.model_dump(exclude_none=True) turns them into dicts. Saving the history saves the conversation, not tokens: the first call after a restart resends everything. The file holds everything, thinking and tool output included, which is why .j5/ is git-ignored. Claude Code does the same with claude --resume.
+- **Visual**: `[added]` Lab slide format: difficulty label and folder; goal; numbered steps; "Done when"; "In the proxy". Easy, `lab/extras/E07-save-history`. Goal: "J5 remembers your name after a restart." Steps: 1 Tell J5 your name, restart it, ask again: it forgot. 2 Save `history` to `.j5/history.json` after every turn; why does `json.dumps` fail? 3 Load the file when J5 starts; add `/clear`. 4 Open the file: what is in there besides your messages? Done when: J5 knows your name after a restart. In the proxy: the first call after a restart resends the old turns.
+- **Linked content**: lab/extras/E07-save-history/
