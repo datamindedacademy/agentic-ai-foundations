@@ -13,6 +13,25 @@ Work in pairs. Pick one source:
 - **Live:** run Claude Code through the proxy, in a throwaway folder ([docs/claude-code.md](../../docs/claude-code.md)).
 - **Samples:** open the scrubbed captures in [`proxy/captures/`](../../proxy/captures/) in your editor. They are Claude Code requests, captured with this proxy.
 
+**Running it live** (from `lab/`):
+
+1. Install Claude Code if `claude` gives `command not found` (in a Codespace it isn't installed). Then open a new terminal, so `claude` is on your PATH:
+   ```bash
+   curl -fsSL https://claude.ai/install.sh | bash
+   ```
+2. Terminal 1, start the proxy:
+   ```bash
+   proxy/start.sh
+   ```
+3. Terminal 2, start Claude Code in a throwaway folder, on the workshop key and Haiku. In a Codespace the key is already in `$LLM_API_KEY`; locally, paste your `sk-or-v1-...` key instead:
+   ```bash
+   mkdir -p /tmp/e01 && cd /tmp/e01
+   ANTHROPIC_BASE_URL=http://127.0.0.1:8080/api ANTHROPIC_AUTH_TOKEN=$LLM_API_KEY ANTHROPIC_API_KEY= \
+     DISABLE_TELEMETRY=1 DISABLE_ERROR_REPORTING=1 claude --model anthropic/claude-haiku-5.5
+   ```
+   `ANTHROPIC_API_KEY=` (empty) stops Claude Code from preferring another key over the workshop token. On your own Anthropic login instead, see [docs/claude-code.md](../../docs/claude-code.md).
+4. Open the call viewer (port 8082) and tick **show count_tokens & other calls** to see every call.
+
 Then:
 
 1. **Spot the difference (tools).** Compare a request without tools with one that has them:
