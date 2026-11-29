@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // Stefan's "Harness and agent" schema (slide 27), as a component so the lab can reuse
 // the same picture and light up the part a step adds.
-// hl: parts to highlight ('entry' | 'orchestration' | 'memory' | 'tools' | 'llm' | 'harness')
+// hl: parts to highlight ('entry' | 'orchestration' | 'memory' | 'tools' | 'llm' | 'harness' | 'proxy')
 // hide: parts to leave out ('tools' | 'memory'); gate: show a y/n gate on the tool call
 // harnessLabel / agentLabel: rename the dashed groups (e.g. 'Claude Code')
 // proxy: overlay the proxy on the harness-to-LLM arrow (string = its label)
@@ -41,7 +41,7 @@ const shown = (p: string) => !props.hide.includes(p)
               <div class="sn" :class="{ on: on('tools') }"><span class="i-ph-wrench-bold" /><span>{{ tools }}</span></div>
               <div class="varr">
                 <span class="lbl">result</span>
-                <svg viewBox="0 0 30 60"><line x1="9" y1="56" x2="9" y2="4" /><path d="M4 12 L9 3 L14 12" /><line x1="21" y1="4" x2="21" y2="56" /><path d="M16 48 L21 57 L26 48" /></svg>
+                <svg viewBox="0 0 30 60"><line x1="9" y1="4" x2="9" y2="56" /><path d="M4 48 L9 57 L14 48" /><line x1="21" y1="56" x2="21" y2="4" /><path d="M16 12 L21 3 L26 12" /></svg>
                 <span class="lbl">call</span>
                 <span v-if="gate" class="gate" :class="{ on: on('gate') }">y/n?</span>
               </div>
@@ -50,14 +50,14 @@ const shown = (p: string) => !props.hide.includes(p)
             <template v-if="shown('memory')">
               <div class="varr">
                 <span class="lbl">store</span>
-                <svg viewBox="0 0 30 60"><line x1="9" y1="56" x2="9" y2="4" /><path d="M4 12 L9 3 L14 12" /><line x1="21" y1="4" x2="21" y2="56" /><path d="M16 48 L21 57 L26 48" /></svg>
+                <svg viewBox="0 0 30 60"><line x1="9" y1="4" x2="9" y2="56" /><path d="M4 48 L9 57 L14 48" /><line x1="21" y1="56" x2="21" y2="4" /><path d="M16 12 L21 3 L26 12" /></svg>
                 <span class="lbl">load</span>
               </div>
               <div class="sn" :class="{ on: on('memory') }"><span class="i-ph-database-bold" /><span>{{ memory }}</span></div>
             </template>
           </div>
         </div>
-        <div class="arr wire"><div v-if="proxy" class="proxy"><span class="i-ph-eye-bold" />{{ proxy === true ? 'Proxy' : proxy }}</div><div class="lbl" :class="{ under: proxy }">context<template v-if="shown('tools')"><br>+ tools</template></div><svg viewBox="0 0 70 30"><line x1="3" y1="9" x2="65" y2="9" /><path d="M57 4 L66 9 L57 14" /><line x1="5" y1="21" x2="67" y2="21" /><path d="M13 16 L4 21 L13 26" /></svg><div class="lbl">answer<template v-if="shown('tools')"><br>or tool call</template></div></div>
+        <div class="arr wire"><div v-if="proxy" class="proxy" :class="{ on: on('proxy') }"><span class="i-ph-eye-bold" />{{ proxy === true ? 'Proxy' : proxy }}</div><div class="lbl" :class="{ under: proxy }">context<template v-if="shown('tools')"><br>+ tools</template></div><svg viewBox="0 0 70 30"><line x1="3" y1="9" x2="65" y2="9" /><path d="M57 4 L66 9 L57 14" /><line x1="5" y1="21" x2="67" y2="21" /><path d="M13 16 L4 21 L13 26" /></svg><div class="lbl">answer<template v-if="shown('tools')"><br>or tool call</template></div></div>
         <div class="sn llm" :class="{ on: on('llm') }"><span class="i-ph-brain-bold" /><span>{{ llm }}</span></div>
       </div>
     </div>
@@ -77,6 +77,8 @@ const shown = (p: string) => !props.hide.includes(p)
 .arr.wire { position: relative; }
 .proxy { display: flex; align-items: center; gap: 0.35rem; margin-bottom: 0.3rem; padding: 0.3rem 0.7rem; border-radius: 10px; background: var(--dm-navy); color: #fff; font-size: 0.9rem; font-weight: 700; white-space: nowrap; }
 .proxy [class^="i-ph"] { font-size: 1.3rem; color: var(--dm-lavender); }
+.proxy.on { background: #fc6b51; }
+.proxy.on [class^="i-ph"] { color: #fff; }
 .hs.lg .proxy { font-size: 1.1rem; padding: 0.45rem 0.9rem; }
 .varr { position: relative; display: flex; align-items: center; gap: 0.3rem; }
 .varr svg { width: 1.4rem; height: 2.1rem; }

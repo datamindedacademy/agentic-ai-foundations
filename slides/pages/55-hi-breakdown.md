@@ -1,7 +1,7 @@
 ---
 tag: What's in a "hi"
 source: 'proxy/captures/02_first_turn.json (Claude Code 2.1, April 2026) · ~4 characters per token'
-outline: 60
+outline: 61
 ---
 
 # 65,741 characters sent. You typed <span class="dm-accent">3</span>.

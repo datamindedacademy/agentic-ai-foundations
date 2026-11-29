@@ -1,7 +1,7 @@
 ---
 tag: What's in a "hi"
 source: 'proxy/captures/01_session_title.json · 02_first_turn.json · 03_tool_call.json (Claude Code 2.1, April 2026)'
-outline: 61
+outline: 62
 clicks: 5
 ---
 

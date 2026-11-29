@@ -1,5 +1,5 @@
 ---
-outline: 85
+outline: 87
 tag: Wrap-up
 source: 'Claude Code docs: <a href="https://docs.claude.com/en/docs/claude-code/overview">docs.claude.com/en/docs/claude-code</a> · what the proxy shows in proxy/captures/'
 ---

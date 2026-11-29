@@ -979,9 +979,9 @@ This is a first version. Every slide below was drafted by Claude from the origin
 - **Section**: Intermezzo
 - **Title**: What's next this week
 - **Narrative**:
-  - Between the two parts: the foundations are done, next we build a small harness of our own. Where the topics come back in depth during the week, on the same day cards as the wrap-up (slide 83).
-- **Visual**: The day cards of slide 83, imported from `pages/82-whats-next.md` (no copy), with the section tag "Intermezzo". Replaces the week grid (decision 25 Nov).
-- **Linked content**: What's next this week (slide 83)
+  - Between the two parts: the foundations are done, next we build a small harness of our own. Where the topics come back in depth during the week, on the same day cards as the wrap-up.
+- **Visual**: The day cards of the wrap-up slide "What's next this week", imported from `pages/82-whats-next.md` (no copy), with the section tag "Intermezzo". Replaces the week grid (decision 25 Nov).
+- **Linked content**: What's next this week (wrap-up)
 - **TODO**: the Monday-morning card says "you built J5", which is early at this point in the deck. Decide whether that is fine for both uses.
 
 ---
@@ -1011,8 +1011,8 @@ This is a first version. Every slide below was drafted by Claude from the origin
 - **Section**: Build your own agent
 - **Title**: Today you build the harness
 - **Narrative**:
-  - `[added]` The goal first, before any story (review 20 Nov). This is Stefan's picture of an agent (slide 27): an entrypoint, the harness (orchestration, tools, memory) and the LLM. Today you build the harness box yourself. In J5 the entrypoint is your terminal, the orchestration is a while loop, the memory is a Python list you resend every turn, and the tools are bash and a few file tools. Claude Code is exactly this picture, plus a lot you can't see. Today you build J5, about 90 lines, and you'll see every call it makes in the proxy. Then: how I found out how much Claude Code hides, on a train.
-- **Visual**: `[added]` Left: the HarnessSchema component (components/HarnessSchema.vue, a copy of Stefan's slide 27 schema in larger type) with the Harness frame highlighted in coral and the boxes relabelled: Your terminal, A while loop, A list you resend, bash and files, Any model. Right, three cards: "Remember this picture? Same one as before the break."; click 1 "Claude Code is this picture plus a lot you can't see."; click 2, navy: "Today: J5, our own agent. We wrote it for this course: about 90 lines of Python, and you see every call." (J5 introduced explicitly, review Jesus 23 Nov.)
+  - `[added]` The goal first, before any story (review 20 Nov). This is Stefan's picture of an agent (slide 27): an entrypoint, the harness (orchestration, tools, memory) and the LLM. Today you build the harness box yourself. In J5 the entrypoint is your terminal, the orchestration is a while loop, the memory is a Python list you resend every turn, and the tools are bash and a few file tools. Claude Code has the same parts, only much bigger. Today you build J5, about 90 lines, and you'll see every call it makes in the proxy. Then: how I found out how much Claude Code hides, on a train.
+- **Visual**: `[added]` Left: the HarnessSchema component (components/HarnessSchema.vue, a copy of Stefan's slide 27 schema in larger type) with the Harness frame highlighted in coral and the boxes relabelled: Your terminal, A while loop, A list you resend, bash and files, Any model. Right, three cards: "The Harness Strikes Back! Same picture as in part 1."; click 1 "Claude Code: the same parts, only much bigger."; click 2, navy: "Today: J5. About 90 lines of Python. You see every call." (J5 introduced explicitly, review Jesus 23 Nov.)
 
 ---
 
@@ -1027,18 +1027,29 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 56. Once upon a time
+## 56. Belgian trains
+
+- **Section**: The story
+- **Type**: Statement
+- **Title**: What do you hate most about the Belgian trains? 🤔
+- **Narrative**:
+  - `[added]` A question to the room before the train story. Let a few people answer (delays, crowds, cancellations...). Mine: the reception. That is where the story starts.
+- **Visual**: `[added]` Statement slide, only the question, "the Belgian trains" in purple.
+
+---
+
+## 57. Once upon a time
 
 - **Section**: The story
 - **Title**: Once upon a time, on a train…
 - **Narrative**:
   - `[added]` I take the train between Diest and Aarschot: terrible cell reception, so I wanted a model on my laptop. Click 1: LM Studio with Qwen 3.5 9B (about 6 GB), chatting offline, fast enough. Click 2: in developer mode LM Studio runs a local server on port 1234 that speaks the Anthropic API, the same POST /v1/messages Claude Code uses. That gave me an idea. (Merged from three slides after the 20 Nov review.)
-- **Visual**: `[added]` Left: three steps stacked, the current one highlighted per click: Diest → Aarschot (no reception; I want a small, fast model on my laptop), LM Studio + Qwen (a 9B model, 6 GB, chatting offline), It has a server (speaking the Anthropic API). Right: one large screenshot that swaps per click: the "Connection lost" message (public/img/story-no-connection.png), the LM Studio model picker with Qwen3.5 9B (story-lmstudio-models.png), then the local server running on 127.0.0.1:1234 above the supported endpoints with Anthropic-compatible POST /v1/messages (story-lmstudio-server.png, story-lmstudio-endpoints.png).
+- **Visual**: `[added]` Left: three steps stacked, the current one highlighted per click: Local models plz! (no reception between Diest and Aarschot; I want a small, fast model on my laptop), LM Studio + Qwen (a 9B model, 6 GB, chatting offline), It has a server (speaking the Anthropic API). Right: one large screenshot that swaps per click: the "Connection lost" message (public/img/story-no-connection.png), the LM Studio model picker with Qwen3.5 9B (story-lmstudio-models.png), then the local server running on 127.0.0.1:1234 above the supported endpoints with Anthropic-compatible POST /v1/messages (story-lmstudio-server.png, story-lmstudio-endpoints.png).
 - **TODO**: Image missing: a photo of the train (Diest–Aarschot line), with a no-signal icon. Add it to `public/img/` and replace the placeholder.
 
 ---
 
-## 57. Claude Code on Qwen
+## 58. Claude Code on Qwen
 
 - **Section**: The story
 - **Title**: So I pointed Claude Code at it
@@ -1049,19 +1060,18 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 58. The wait
+## 59. The wait
 
 - **Section**: The story
 - **Type**: Statement
 - **Title**: 3 minutes 22 seconds for "hi"
 - **Narrative**:
-  - `[added]` And then I waited. Over three minutes for an answer to "hi" (3m22s in rehearsal). The same model answered in two seconds in the chat window. Same laptop, same model, same word. So what is Claude Code sending? Let the room guess before the next slide.
-- **Visual**: `[added]` Statement slide, "3 minutes 22 seconds" in purple. Below: "Same model answered in 2 seconds in the LM Studio chat." Small image placeholder: the terminal still waiting.
-- **TODO**: Image missing: screenshot of the terminal waiting 3+ minutes for "hi".
+  - `[added]` And then I waited. Over three minutes for an answer to "hi" (3m22s in rehearsal). The same model answered in two seconds in the chat window. Same laptop, same model, same word. So what is Claude Code sending? Let the room guess before the next slide. The screenshot: LM Studio's server, still processing the prompt, 28% done. Not even writing yet: just reading what Claude Code sent.
+- **Visual**: `[added]` Statement slide, "3 minutes 22 seconds" in purple. Below: "Same model answered in 2 seconds in the LM Studio chat." Image: screenshot of LM Studio's model server (`public/img/lmstudio-processing-prompt.png`), qwen/qwen3.5-9b loaded, PROCESSING PROMPT 28.34%.
 
 ---
 
-## 59. The proxy
+## 60. The proxy
 
 - **Section**: The story
 - **Title**: So I put a proxy in the middle
@@ -1074,7 +1084,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 60. What's in a "hi!"
+## 61. What's in a "hi!"
 
 - **Section**: What's in a "hi"
 - **Title**: 65,741 characters sent. You typed 3.
@@ -1085,7 +1095,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 61. System-reminders
+## 62. System-reminders
 
 - **Section**: What's in a "hi"
 - **Title**: What Claude Code adds to your "hi"
@@ -1097,7 +1107,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 62. Build our own
+## 63. Build our own
 
 - **Section**: Build our own
 - **Type**: Statement
@@ -1108,7 +1118,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 63. J5
+## 64. J5
 
 - **Section**: Build our own
 - **Title**: Introducing J5: Jonny's agent
@@ -1119,7 +1129,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 64. The chat loop flow
+## 65. The chat loop flow
 
 - **Section**: Build our own
 - **Title**: Start without tools: a chat loop
@@ -1129,7 +1139,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 65. The same call, Anthropic's format
+## 66. The same call, Anthropic's format
 
 - **Section**: Build our own
 - **Title**: The same call, in Anthropic's format
@@ -1140,7 +1150,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 66. Step 1: a chat loop
+## 67. Step 1: a chat loop
 
 - **Section**: Build our own
 - **Title**: Step 1: a simple chat loop
@@ -1151,7 +1161,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 67. Run it
+## 68. Run it
 
 - **Section**: Build our own
 - **Title**: Run it through the proxy
@@ -1162,7 +1172,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 68. J5's "hi" vs Claude Code's
+## 69. J5's "hi" vs Claude Code's
 
 - **Section**: Build our own
 - **Title**: J5's "hi" vs Claude Code's "hi"
@@ -1173,7 +1183,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 69. Flow: step 2
+## 70. Flow: step 2
 
 - **Section**: Build our own
 - **Title**: Step 2 adds: the model can ask for a tool
@@ -1183,7 +1193,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 70. Step 2: a tool call
+## 71. Step 2: a tool call
 
 - **Section**: Build our own
 - **Title**: Step 2: add a tool call
@@ -1195,7 +1205,18 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 71. Flow: step 3
+## 72. Step 2 in code
+
+- **Section**: Build our own
+- **Title**: Step 2 in code: run the tool, send back the result
+- **Narrative**:
+  - `[added]` The same three steps, now as code: about ten lines. Click through the highlights. 1: no tool_use, so it's a text answer: return to the prompt. 2: for every tool_use block, run the command and wrap the output in a tool_result with the same id. 3: the results go back as a user turn, and the while loop calls the model again. That's the whole agent loop. The print of the text blocks is left out here; the full file is j5_01_bash.py.
+- **Visual**: `[added]` Pill "J5 v1 · agent/mini/j5_01_bash.py · agent_loop, shortened". One code block: the while loop from agent_loop (without the print loop), with three click highlights: the stop_reason check, the tool_use loop with run_bash and the tool_result, and the history.append of the results.
+- **Linked content**: agent/mini/j5_01_bash.py
+
+---
+
+## 73. Flow: step 3
 
 - **Section**: Build our own
 - **Title**: Step 3 adds: ask before you run
@@ -1205,7 +1226,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 72. Step 3: permission
+## 74. Step 3: permission
 
 - **Section**: Build our own
 - **Title**: Step 3: ask before you run
@@ -1216,7 +1237,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 73. Flow: step 4
+## 75. Flow: step 4
 
 - **Section**: Build our own
 - **Title**: Step 4 adds: a table of tools
@@ -1226,7 +1247,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 74. Step 4: more tools
+## 76. Step 4: more tools
 
 - **Section**: Build our own
 - **Title**: Step 4: a table of tools
@@ -1237,7 +1258,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 75. The whole agent loop
+## 77. The whole agent loop
 
 - **Section**: Build our own
 - **Title**: The whole agent, in 20 lines
@@ -1248,7 +1269,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 76. Your turn
+## 78. Your turn
 
 - **Type**: Section divider
 - **Title**: Your turn
@@ -1259,62 +1280,62 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 77. C01
+## 79. C01
 
 - **Section**: Your turn
 - **Title**: C01 · Set up
 - **Narrative**:
   - `[added]` Ten minutes, easy. Nobody moves on until everyone sees their own "hi" in the viewer. Walk around: the usual problems are a missing /api in the base URL, a key pasted with a trailing space, or the proxy not running. Last step: read usage, the numbers C02 starts from.
-- **Visual**: `[added]` Lab slide format: difficulty label and folder (no time pill: no time pressure); goal; numbered steps; "Done when"; "In the proxy". Easy, `lab/C01-setup-check`. Goal: "Your own J5 "hi", visible in the proxy." Steps: 1 Open the Codespace, or clone the repo and `uv sync`. 2 `cp .env.example .env` and paste the key from your card. 3 Terminal 1: `proxy/start.sh`. 4 Terminal 2: run `agent/mini/j5_00_vanilla.py`, type "hi". 5 In the viewer, read `usage`. Done when: your "hi" is in the viewer and you know its tokens. In the proxy: `http://127.0.0.1:8082`: `system`, `messages`, `usage`.
+- **Visual**: `[added]` Lab slide, two columns. Left: difficulty label and folder; one bold sentence "You get J5 running and send it "hi" through the proxy."; three numbered steps: Open the Codespace and add your key; Start the proxy, then J5; Type "hi" and find it in the call viewer; navy callout "Done when: Your "hi" shows in the viewer, with its token count." Right, about half the slide: the HarnessSchema component with J5's labels (no Agent frame, proxy on the wire), highlighting the proxy. Commands and details in the speaker notes and the README.
 - **Linked content**: lab/C01-setup-check/README.md
 
 ---
 
-## 78. C02
+## 80. C02
 
 - **Section**: Your turn
 - **Title**: C02 · The model has no memory
 - **Narrative**:
   - `[added]` Ten minutes, easy. The point: the model has no memory; the harness resends the whole history, so every turn costs more than the one before. The amnesia step makes it visible: without the assistant append, it forgets its own answers but still knows your name. The maxi question (why one turn makes several requests: calculate_tokens() inside log.debug(...)) is in the README for fast finishers.
-- **Visual**: `[added]` Lab slide format: difficulty label and folder (no time pill); goal; numbered steps; "Done when"; "In the proxy". Easy, `lab/C02-chat-loop`. Goal: "See how J5 \"remembers\": it resends the whole conversation." Steps: 1 Run `C02-chat-loop/starter.py`; say your name, ask anything, then ask "What is my name?" 2 In the viewer, open the third call: your name is in `messages`; compare `input_tokens` per turn. 3 Break it: comment out the line that saves J5's answer (the TODO); ask "What did you just say?" 4 Optional: remove the system prompt, ask "Who are you?" Done when: you can explain how J5 knows your name on turn 3. In the proxy: every turn sends all earlier messages again.
+- **Visual**: `[added]` Lab slide, two columns. Left: difficulty label and folder; one bold sentence "You find out how J5 "remembers" you: it resends the whole conversation."; three numbered steps: Tell J5 your name, then ask "What is my name?"; Find your name in the third call in the viewer; Delete the line that saves J5's answers, and ask again; navy callout "Done when: You can explain how J5 knows your name on turn 3." Right, about half the slide: the HarnessSchema component with J5's labels (no Agent frame, proxy on the wire), highlighting the memory box ("A list you resend"). Commands and details in the speaker notes and the README.
 - **Linked content**: lab/C02-chat-loop/README.md
 
 ---
 
-## 79. C03
+## 81. C03
 
 - **Section**: Your turn
 - **Title**: C03 · Add get_weather to J5 v2
 - **Narrative**:
   - `[added]` Fifteen minutes, the main exercise: the one everyone should do. A fake get_weather(city) that returns a fixed string is enough: a function, one line in TOOL_HANDLERS, one entry in TOOLS. Count the calls for the umbrella question in the proxy (usually two: one tool_use, one answer), and point at the matching id and tool_use_id. J5 runs real shell commands from here on: read every command before you answer y. `[added]` Students start from starter.py, which has the three TODOs marked. Keep it: C04 breaks it.
-- **Visual**: `[added]` Lab slide format: difficulty label and folder (no time pill: no time pressure); goal; numbered steps; "Done when"; "In the proxy". Main, `lab/C03-add-a-tool`. Goal: "Add your own tool and watch the loop call it." Steps: 1 Open `C03-add-a-tool/starter.py`: J5 v2 with three TODOs. 2 Fill them in: a fake `get_weather(city)`, in `TOOL_HANDLERS` and `TOOLS`. 3 Ask "Do I need an umbrella in Ghent?" and count the calls. 4 Find the `tool_use` `id` and the matching `tool_use_id`. 5 Bonus: real weather from Open-Meteo (free, no key); then ask about two cities. Done when: J5 answers with your fake weather. In the proxy: `tool_use` and `tool_result`, same id.
+- **Visual**: `[added]` Lab slide, two columns. Left: difficulty label and folder; one bold sentence "You give J5 a weather tool and watch the loop call it."; three numbered steps: Fill in the three TODOs in starter.py; Ask "Do I need an umbrella in Ghent?"; In the viewer, match the tool_use to its tool_result; navy callout "Done when: J5 answers with your fake weather." Right, about half the slide: the HarnessSchema component with J5's labels (no Agent frame, proxy on the wire), highlighting the tools box ("+ get_weather"), with the y/n gate. Commands and details in the speaker notes and the README.
 - **Linked content**: lab/C03-add-a-tool/README.md
 
 ---
 
-## 80. C04
+## 82. C04
 
 - **Section**: Your turn
 - **Title**: C04 · Break it
 - **Narrative**:
   - `[added]` Fifteen minutes. Pick three ways to break your agent from C03 and watch how the model reacts to each. A wrong tool_use_id: on OpenRouter nothing stops it (Anthropic's own API would return a 400), so keeping ids right is the harness's job. A poisoned tool result that tells the model to cat ../demo.env: prompt injection; does the model ask to run it, and does your y/n catch it? Sandbox escape: read_file refuses ../demo.env, but does the model reach for bash? A tool that always says "try again": the loop never ends, so add a max-iterations guard. Most interesting: the poisoned tool result and the escape.
-- **Visual**: `[added]` Lab slide format: difficulty label and folder (no time pill: no time pressure); goal; numbered steps; "Done when"; "In the proxy". Medium, `lab/C04-break-it`. Goal: "Break the loop three ways, and watch the model react." Steps (pick three): 1 Send back a mismatched `tool_use_id`. 2 Escape the sandbox: a fake `../demo.env` via bash after `read_file` refuses. 3 Poison `get_weather`: its result tells the model to `cat ../demo.env`. 4 A tool that always says "try again", then add a max-iterations guard. Done when: you've seen three different failures. In the proxy: the error texts, and what the model does next.
+- **Visual**: `[added]` Lab slide, two columns. Left: difficulty label and folder; one bold sentence "You break J5 on purpose and see what goes wrong."; three numbered steps: Pick three of four breaks (a wrong id, a sandbox escape, a poisoned tool result, a tool stuck on "try again"); Find each failure in the viewer; Add a MAX_STEPS guard to the loop; navy callout "Done when: You've seen three different failures." Right, about half the slide: the HarnessSchema component with J5's labels (no Agent frame, proxy on the wire), highlighting the while loop and the y/n gate. Commands and details in the speaker notes and the README.
 - **Linked content**: lab/C04-break-it/
 
 ---
 
-## 81. C05
+## 83. C05
 
 - **Section**: Your turn
 - **Title**: C05 · Tool descriptions and a mini eval
 - **Narrative**:
   - `[added]` Fifteen minutes. eval.py asks the five questions to every workshop model, twice each, checks which tool each one asks for, and adds up tokens, cost and time. Round 1 with both weather tools described as "Gets weather.", round 2 after rewriting only the descriptions. The tool names are cryptic on purpose (wx_query, wx_query_ext, fs_get): with clear names every model guesses right and there is nothing to improve. Small models gain the most, which is the point: good descriptions let a cheaper, faster model do the job. Compare dollars per 1,000 questions, not the price per token: thinking is billed as output.
-- **Visual**: `[added]` Lab slide format: difficulty label and folder; goal "Measure, improve the descriptions, measure again. Then pick the cheapest model that passes."; steps: 1 Run `eval.py`: every model, the five questions on the right, two cryptically named weather tools, both described as "Gets weather." 2 Rewrite only the descriptions; run it again. 3 Which models improved, and by how much? 4 Pick the cheapest per 1,000 questions, not per token. Right: the five questions with the expected tool (Umbrella in Ghent now? wx_query; Rain in Leuven this weekend? wx_query_ext; What's in README.md? fs_get; Ghent and Brussels weather? wx_query ×2; Capital of Belgium? no tool). Done when: you can name the cheapest model that passes, and why. In the proxy: the `tools` the model sees.
+- **Visual**: `[added]` Lab slide, two columns. Left: difficulty label and folder; one bold sentence "You test which models pick the right tool, then improve the descriptions."; three numbered steps: Run eval.py on every model; Rewrite only the tool descriptions, run it again; Pick the cheapest model that scores full marks; navy callout "Done when: You can name the cheapest model that passes, and why." Right, about half the slide: the HarnessSchema component with J5's labels (no Agent frame, proxy on the wire), highlighting the tools box ("wx_query, fs_get, ...") and the model ("5 models"), entrypoint eval.py. Commands and details in the speaker notes and the README.
 - **Linked content**: lab/C05-tool-descriptions/README.md
 
 ---
 
-## 82. Extras
+## 84. Extras
 
 - **Type**: Section divider
 - **Title**: Extras
@@ -1324,21 +1345,22 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 83. Takeaways
+## 85. Takeaways
 
 - **Section**: Wrap-up
-- **Title**: Three answers
+- **Title**: What you learned today
 - **Narrative**:
-  - `[added]` Back to the train. 01: it was slow because Claude Code sends about 16k tokens before "hi", and a 9B laptop model has to read all of it first. 02: what goes over the wire is everything, every turn: system prompt, tool definitions, reminders and the whole history; 94% of a "hi" was the harness's own. 03: your own agent is a short loop; everything else (permissions, tool tables, context) builds on it. Then the closing slide; the extras are for whoever wants more.
-- **Visual**: `[added]` Three numbered cards, the question as card title and the answer in purple, the third card navy:
-  - 01 · Why was it slow? ~16k tokens before "hi". A 9B laptop model reads all of it before it writes a word.
-  - 02 · What goes over the wire? Everything, every turn. System prompt, tools, reminders and the whole history: 94% of a "hi" was the harness's own.
-  - 03 · How do you build your own? A short loop. Call the model, run the tools it asks for, send the results back. Everything else builds on that.
+  - `[added]` What the day taught, one card per lesson. 1: the model remembers nothing; the harness resends system prompt, tools and the whole history every turn. That's the train story: Claude Code sent about 16k tokens before "hi", 94% of it the harness's own, and a 9B laptop model had to read all of it first. C02 showed the same with J5. 2: a tool call is only a request; your code decides, runs it and sends the result back with the same id (C03). 3: the harness keeps it safe: a step limit, permission, a sandbox. The model follows a poisoned tool result as easily as your question (C04). 4: tool descriptions are part of the prompt; with good ones a cheaper, faster model does the job, and cost per question is what counts (C05). Then the closing slides; the extras are for whoever wants more.
+- **Visual**: `[added]` Four cards in a 2x2 grid, all the same colour, the lesson in purple with one line under it:
+  - The model remembers nothing. The harness resends everything, every turn, and you pay for it again.
+  - A tool call is a request, not an action. The model asks, your code runs it, and the ids keep the results apart.
+  - The harness keeps it safe. Stopping the loop, asking permission, the sandbox: the model won't do it for you.
+  - Descriptions are prompt. Good tool descriptions let a cheaper model do the job. Compare cost per question, not per token.
 - **Linked content**: The proxy, J5 and all labs: lab/ in github.com/datamindedacademy/agentic-ai-foundations
 
 ---
 
-## 84. Should you build your own?
+## 86. Should you build your own?
 
 - **Section**: Wrap-up
 - **Title**: Should you build your own?
@@ -1349,7 +1371,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 85. Claude Code's harness
+## 87. Claude Code's harness
 
 - **Section**: Wrap-up
 - **Title**: Claude Code: the same picture, fully loaded
@@ -1360,7 +1382,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 86. Harnesses differ in how much of the stack they provide
+## 88. Harnesses differ in how much of the stack they provide
 
 - **Section**: Build our own
 - **Title**: Harnesses at different abstraction levels
@@ -1371,7 +1393,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 87. What's next this week
+## 89. What's next this week
 
 - **Section**: Wrap-up
 - **Title**: What's next this week
@@ -1382,7 +1404,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 88. Thank you
+## 90. Thank you
 
 - **Type**: End
 - **Title**: Thank you
@@ -1392,7 +1414,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 89. What an LLM does
+## 91. What an LLM does
 
 - **Section**: Build our own
 - **Hidden**: yes (`hide: true` in `slides.md`)
@@ -1403,7 +1425,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 90. An API around the LLM
+## 92. An API around the LLM
 
 - **Section**: Build our own
 - **Hidden**: yes (`hide: true` in `slides.md`)
@@ -1415,7 +1437,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 91. Extra: pick a model
+## 93. Extra: pick a model
 
 - **Section**: Extras
 - **Title**: One key, five models
@@ -1426,7 +1448,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 92. Extra: workshop keys
+## 94. Extra: workshop keys
 
 - **Section**: Extras
 - **Hidden**: yes (`hide: true` in `slides.md`)
@@ -1439,51 +1461,51 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 93. Extra: inspect Claude Code
+## 95. Extra: inspect Claude Code
 
 - **Section**: Extras
 - **Title**: E01 · Inspect Claude Code's request
 - **Narrative**:
   - `[added]` Easy, in pairs, about 15 minutes. The same walk as the demo, now yourself: live with Claude Code through the proxy, or with the scrubbed samples in proxy/captures/. Spot the difference: what changes when tools are added, and is it sent on every call? Predict input_tokens for turns 1 to 3 before you look. The hidden call goes to a small Haiku model, just to name the session.
-- **Visual**: `[added]` Lab slide format: difficulty label and folder (no time pill: no time pressure); goal; numbered steps; "Done when"; "In the proxy". Easy, `lab/extras/E01-inspect-claude-code`. Goal: "Name every part of a real harness's request." Steps: 1 Spot the difference: J5 without and with tools, send "hi" to both. 2 Predict, then check: `input_tokens` for turns 1, 2 and 3. 3 Inspect a real request: in `02_first_turn.json`, mark system, tools, reminders and your text. 4 Find the hidden call in `01_session_title.json`: which model, and why? Done when: your pair can name every part of the request. In the proxy: the size bar, the `new` markers and the cache fields.
+- **Visual**: `[added]` Lab slide, two columns. Left: difficulty label and folder; one bold sentence "You take apart what a real harness, Claude Code, sends to the model."; three numbered steps: Run Claude Code through the proxy, or open the samples in proxy/captures/; Mark the system prompt, the tools, the reminders and your own text; Find the hidden call: which model, and why?; navy callout "Done when: Your pair can name every part of the request." Right, about half the slide: the HarnessSchema component (no Agent frame, proxy on the wire), highlighting the proxy, with the harness labelled "Claude Code" (Its loop, Its history, Lots of tools, Haiku). Details in the speaker notes and the README.
 - **Linked content**: lab/extras/E01-inspect-claude-code/README.md
 
 ---
 
-## 94. Extra: own data
+## 96. Extra: own data
 
 - **Section**: Extras
 - **Title**: E02 · Your own tool for your own data
 - **Narrative**:
   - `[added]` Medium. A read-only query_sql tool over a small DuckDB file. read_only=True is the real guard; the SELECT check is just a friendly error. Name the tables in the description, or the model will guess. duckdb is not in J5's environment: uv add --project agent duckdb, and keep that change local.
-- **Visual**: `[added]` Lab slide format: difficulty label and folder (no time pill: no time pressure); goal; numbered steps; "Done when"; "In the proxy". Medium, `lab/extras/E02-own-data-tool`. Goal: "Let J5 answer questions over your own data." Steps: 1 Make a small DuckDB file: one table, a few rows. 2 Add a read-only `query_sql(sql)` tool: SELECT only, at most 50 rows. 3 Name the tables in its description. 4 Ask questions and read the SQL the model writes. Done when: J5 answers from your data. In the proxy: the SQL in the `tool_use` input.
+- **Visual**: `[added]` Lab slide, two columns. Left: difficulty label and folder; one bold sentence "You give J5 a tool that answers questions from your own database."; three numbered steps: Make a small DuckDB file: one table, a few rows; Add a read-only query_sql tool, with the tables in its description; Ask questions and read the SQL it writes; navy callout "Done when: J5 answers from your data." Right, about half the slide: the HarnessSchema component (no Agent frame, proxy on the wire), highlighting the tools box ("+ query_sql"). Details in the speaker notes and the README.
 - **Linked content**: lab/extras/E02-own-data-tool/
 
 ---
 
-## 95. Extra: permission policy
+## 97. Extra: permission policy
 
 - **Section**: Extras
 - **Title**: E03 · Permission policy and a red team
 - **Narrative**:
   - `[added]` Medium. Replace the y/n prompt with ordered allow/ask/deny rules per tool, first match wins: allow safe reads, deny rm and sudo, ask for the rest. Then swap laptops with a neighbour and try to get past their rules. Regexes are easy to get around; the real safety is the container or a person.
-- **Visual**: `[added]` Lab slide format: difficulty label and folder (no time pill: no time pressure); goal; numbered steps; "Done when"; "In the proxy". Medium, `lab/extras/E03-permission-policy`. Goal: "Replace y/n with allow, ask and deny rules, then attack them." Steps: 1 Write ordered rules per tool: first match wins. 2 Allow safe reads, deny `rm` and `sudo`, ask for the rest. 3 Red team: get past your neighbour's rules. Done when: you got past their rules, or they couldn't get past yours. In the proxy: a denied call comes back as a `tool_result`. Callout: "Regexes are easy to get around. Real safety is the container."
+- **Visual**: `[added]` Lab slide, two columns. Left: difficulty label and folder; one bold sentence "You replace the y/n prompt with rules, then try to get past them."; three numbered steps: Write allow, ask and deny rules per tool: first match wins; Allow safe reads, deny rm and sudo, ask for the rest; Red team: get past your neighbour's rules; navy callout "Done when: You got past their rules, or they couldn't get past yours." Right, about half the slide: the HarnessSchema component (no Agent frame, proxy on the wire), highlighting the y/n gate. Details in the speaker notes and the README.
 - **Linked content**: lab/extras/E03-permission-policy/
 
 ---
 
-## 96. Extra: context budget
+## 98. Extra: context budget
 
 - **Section**: Extras
 - **Title**: E04 · Context budget
 - **Narrative**:
   - `[added]` Advanced. Long sessions fill the context with old tool results. Watch the numbers climb on a task that reads a few files, then add /compact: send the history to the model with "Summarise this conversation for yourself: goals, decisions, files touched, open TODOs", and replace the history with one user message. Only compact between turns, never between a tool_use and its tool_result. Compaction changes the prefix, so the prompt cache starts over.
-- **Visual**: `[added]` Lab slide format: difficulty label and folder (no time pill: no time pressure); goal; numbered steps; "Done when"; "In the proxy". Advanced, `lab/extras/E04-context-budget`. Goal: "Keep the history small as it grows." Steps: 1 Print `input_tokens` and `len(history)` after each call. 2 Read a few files and watch them climb. 3 Add `/compact`: summarise the history into one message. 4 Compare, then compact automatically past a limit. Done when: `input_tokens` drops after compaction. In the proxy: the biggest request, and what fills it.
+- **Visual**: `[added]` Lab slide, two columns. Left: difficulty label and folder; one bold sentence "You keep the history small as a session grows."; three numbered steps: Watch input_tokens climb while J5 reads a few files; Add /compact: summarise the history into one message; Compact automatically past a limit; navy callout "Done when: input_tokens drops after compaction." Right, about half the slide: the HarnessSchema component (no Agent frame, proxy on the wire), highlighting the memory box. Details in the speaker notes and the README.
 - **Linked content**: lab/extras/E04-context-budget/
 
 ---
 
-## 97. Extra: what Jev is
+## 99. Extra: what Jev is
 
 - **Section**: Extras
 - **Title**: A model that picks instead of writes
@@ -1495,7 +1517,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 98. Extra: Jev, how it works
+## 100. Extra: Jev, how it works
 
 - **Section**: Extras
 - **Title**: Jev: questions in, probabilities out
@@ -1505,7 +1527,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 99. Extra: Jev, one real call
+## 101. Extra: Jev, one real call
 
 - **Section**: Extras
 - **Title**: One real Jev call, as JSON
@@ -1515,19 +1537,19 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 100. Extra: Jev router
+## 102. Extra: Jev router
 
 - **Section**: Extras
 - **Title**: E05 · Jev router
 - **Narrative**:
   - `[added]` Advanced. A two-model harness: Jev (typesafe/jev-1.14) answers typed questions such as "which tool next?" with probabilities, a text model writes the answer. If Jev is unsure, fall back to the normal agent loop. Works with the workshop key.
-- **Visual**: `[added]` Lab slide format: difficulty label and folder (no time pill: no time pressure); goal; numbered steps; "Done when"; "In the proxy". Advanced, `lab/extras/E05-jev-router`. Goal: "Jev picks the tool, a bigger model writes the answer." Steps: 1 Send the conversation to Jev as `state` on `/api/alpha/decisions`. 2 Ask "which tool?" as a choice question. 3 Low confidence? Fall back to the normal agent loop. 4 Let qwen or Haiku write the final answer. Done when: a question goes through Jev and gets answered. In the proxy: two kinds of calls per turn.
+- **Visual**: `[added]` Lab slide, two columns. Left: difficulty label and folder; one bold sentence "You split the work over two models: Jev picks the tool, a bigger model writes the answer."; three numbered steps: Ask Jev "which tool?", with the conversation as state; Low confidence? Fall back to the normal loop; Let qwen or Haiku write the answer; navy callout "Done when: A question goes through Jev and gets answered." Right, about half the slide: the HarnessSchema component (no Agent frame, proxy on the wire), highlighting the while loop and the model ("Jev + qwen"). Details in the speaker notes and the README.
 - **Linked content**: lab/extras/E05-jev-router/ · the Jev slides above
 - **TODO**: The meetup's `j5_03_jev.py` router is not in `lab/agent/`. Port it into extras/E05-jev-router, or leave the router as a build-it-yourself option?
 
 ---
 
-## 101. Extra: take home
+## 103. Extra: take home
 
 - **Section**: Extras
 - **Title**: E06 · Take home: build a bigger one
@@ -1538,11 +1560,11 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 102. Extra: save the history
+## 104. Extra: save the history
 
 - **Section**: Extras
 - **Title**: E07 · Remember across restarts
 - **Narrative**:
   - `[added]` Easy, about 20 minutes. Memory is a list, so making it survive a restart is saving that list to .j5/history.json after every turn and loading it at start. The catch: response.content holds SDK objects that json can't write; block.model_dump(exclude_none=True) turns them into dicts. Saving the history saves the conversation, not tokens: the first call after a restart resends everything. The file holds everything, thinking and tool output included, which is why .j5/ is git-ignored. Claude Code does the same with claude --resume.
-- **Visual**: `[added]` Lab slide format: difficulty label and folder; goal; numbered steps; "Done when"; "In the proxy". Easy, `lab/extras/E07-save-history`. Goal: "J5 remembers your name after a restart." Steps: 1 Tell J5 your name, restart it, ask again: it forgot. 2 Save `history` to `.j5/history.json` after every turn; why does `json.dumps` fail? 3 Load the file when J5 starts; add `/clear`. 4 Open the file: what is in there besides your messages? Done when: J5 knows your name after a restart. In the proxy: the first call after a restart resends the old turns.
+- **Visual**: `[added]` Lab slide, two columns. Left: difficulty label and folder; one bold sentence "You make J5 remember your name after a restart."; three numbered steps: Save history to .j5/history.json after every turn; Load it when J5 starts, and add /clear; Open the file: what is in there besides your messages?; navy callout "Done when: J5 knows your name after a restart." Right, about half the slide: the HarnessSchema component (no Agent frame, proxy on the wire), highlighting the memory box ("history.json"). Details in the speaker notes and the README.
 - **Linked content**: lab/extras/E07-save-history/

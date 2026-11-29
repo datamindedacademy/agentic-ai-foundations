@@ -1,31 +1,29 @@
 ---
 tag: Your turn
 source: 'lab/C04-break-it/'
-outline: 80
+outline: 82
 ---
 
 # C04 · Break it
 
 <div class="lab-meta"><span class="lvl medium">Medium</span><code>lab/C04-break-it</code></div>
 
-<div class="lab-grid">
+<div class="ex grid" style="grid-template-columns: minmax(0, 1fr) auto; gap: 1.6rem; align-items: center">
 <div>
-<div class="lab-goal"><span>Goal</span>Break the loop three ways, and watch the model react.</div>
-<p class="pick">Pick three:</p>
+<p class="what">You break J5 on purpose and see what goes wrong.</p>
 <ol class="lab-steps">
-<li>Send back a mismatched <code>tool_use_id</code>.</li>
-<li>Escape the sandbox: a fake <code>../demo.env</code> via bash after <code>read_file</code> refuses.</li>
-<li>Poison <code>get_weather</code>: its result tells the model to <code>cat ../demo.env</code>.</li>
-<li>A tool that always says "try again", then add a max-iterations guard.</li>
+<li>Pick three of four breaks: a wrong id, a sandbox escape, a poisoned tool result, a tool stuck on "try again"</li>
+<li>Find each failure in the viewer</li>
+<li>Add a <code>MAX_STEPS</code> guard to the loop</li>
 </ol>
+<div class="callout mt-3"><div class="lbl">Done when</div>You've seen three different failures.</div>
 </div>
-<div class="lab-side">
-<div class="callout"><div class="lbl">Done when</div>You've seen three different failures.</div>
-<div class="lab-proxy"><div class="lbl"><span class="i-ph-eye-bold"></span> In the proxy</div>The error texts, and what the model does next.</div>
+<HarnessSchema :hl="['orchestration', 'gate']" gate harness-label="J5" :agent-frame="false" orchestration="A while loop" memory="A list you resend" llm="Any model" tools="bash, files, get_weather" entry="Terminal" proxy="Proxy" />
 </div>
-</div>
+
 <style>
-.pick { margin: -0.2rem 0 0.4rem !important; font-size: 1rem; color: var(--dm-muted); }
+.ex .hs { zoom: 0.78; }
+.ex .what { font-size: 1.3rem; font-weight: 700; line-height: 1.3; color: var(--dm-navy); margin: 0 0 0.6rem !important; }
 </style>
 
 <!--

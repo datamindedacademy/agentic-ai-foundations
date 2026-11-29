@@ -1,7 +1,7 @@
 ---
 tag: Extras
 source: 'Keys work only with the workshop models (docs/openrouter.md) · switched off after the session · the card shown is an example'
-outline: 92
+outline: 94
 ---
 
 # Rules for the workshop keys
