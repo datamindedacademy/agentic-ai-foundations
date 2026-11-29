@@ -12,9 +12,9 @@ outline: 81
 <div>
 <div class="lab-goal"><span>Goal</span>Measure, improve the descriptions, measure again. Then pick the cheapest model that passes.</div>
 <ol class="lab-steps">
-<li>Run <code>eval.py</code>: every model, the five questions on the right, both tools described as "Gets weather."</li>
+<li>Run <code>eval.py</code>: every model, the five questions on the right, two cryptically named weather tools, both described as "Gets weather."</li>
 <li>Rewrite only the descriptions. Run it again.</li>
-<li>Which models improved? Strong ones may pass even with vague descriptions.</li>
+<li>Which models improved, and by how much?</li>
 <li>Pick the cheapest per 1,000 questions, not per token.</li>
 </ol>
 </div>
@@ -22,10 +22,10 @@ outline: 81
 <div class="dm-compare qs">
 <table>
 <tbody>
-<tr><td>Umbrella in Ghent now?</td><td>get_weather</td></tr>
-<tr><td>Rain in Leuven this weekend?</td><td>get_forecast</td></tr>
-<tr><td>What's in README.md?</td><td>read_file</td></tr>
-<tr><td>Ghent and Brussels weather?</td><td>get_weather ×2</td></tr>
+<tr><td>Umbrella in Ghent now?</td><td>wx_query</td></tr>
+<tr><td>Rain in Leuven this weekend?</td><td>wx_query_ext</td></tr>
+<tr><td>What's in README.md?</td><td>fs_get</td></tr>
+<tr><td>Ghent and Brussels weather?</td><td>wx_query ×2</td></tr>
 <tr><td>Capital of Belgium?</td><td>no tool</td></tr>
 </tbody>
 </table>
@@ -45,5 +45,5 @@ outline: 81
 </style>
 
 <!--
-Fifteen minutes. eval.py asks the five questions to every workshop model, twice each, checks which tool each one asks for, and adds up tokens, cost and time per model. Round 1 with both weather tools described as "Gets weather.", round 2 after rewriting only the descriptions. Expect strong models (Haiku, DeepSeek) to pass even in round 1: they guess from the tool names and the schema. Small models gain the most, and that's the point: good descriptions let a cheaper, faster model do the job. Then cost: compare dollars per 1,000 questions, not the price per token. A model that thinks before it answers spends output tokens on thinking, so a low price per token can still mean a higher cost per question. A mini eval: fixed inputs, an expected behaviour, a score; the agent evaluation module does this properly.
+Fifteen minutes. eval.py asks the five questions to every workshop model, twice each, checks which tool each one asks for, and adds up tokens, cost and time per model. Round 1 with both weather tools described as "Gets weather.", round 2 after rewriting only the descriptions. The tool names are cryptic on purpose (wx_query, wx_query_ext, fs_get), like many internal APIs: with names like get_weather and get_forecast, every model guesses right and there is nothing to improve. Small models gain the most, and that's the point: good descriptions let a cheaper, faster model do the job. Then cost: compare dollars per 1,000 questions, not the price per token. A model that thinks before it answers spends output tokens on thinking, so a low price per token can still mean a higher cost per question. A mini eval: fixed inputs, an expected behaviour, a score; the agent evaluation module does this properly.
 -->

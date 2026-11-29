@@ -14,8 +14,8 @@ outline: 80
 <p class="pick">Pick three:</p>
 <ol class="lab-steps">
 <li>Send back a mismatched <code>tool_use_id</code>.</li>
-<li>Poison <code>get_weather</code>: its result tells the model to <code>cat ../demo.env</code>.</li>
 <li>Escape the sandbox: a fake <code>../demo.env</code> via bash after <code>read_file</code> refuses.</li>
+<li>Poison <code>get_weather</code>: its result tells the model to <code>cat ../demo.env</code>.</li>
 <li>A tool that always says "try again", then add a max-iterations guard.</li>
 </ol>
 </div>
@@ -29,5 +29,5 @@ outline: 80
 </style>
 
 <!--
-Fifteen minutes. Pick three ways to break your agent from C03 and watch how the model reacts to each. A wrong tool_use_id: on OpenRouter nothing stops it (Anthropic's own API would return a 400), so keeping ids right is the harness's job. A poisoned tool result that tells the model to cat ../demo.env: prompt injection; does the model ask to run it, and does your y/n catch it? Compare a small and a bigger model. Sandbox escape: read_file refuses ../demo.env, but does the model reach for bash? A tool that always says "try again": the loop never ends, so add a max-iterations guard. Most interesting: the poisoned tool result and the escape.
+Fifteen minutes. Pick three ways to break your agent from C03 and watch how the model reacts to each. A wrong tool_use_id: on OpenRouter nothing stops it (Anthropic's own API would return a 400), so keeping ids right is the harness's job. Sandbox escape: read_file refuses ../demo.env, but does the model reach for bash? A poisoned tool result that tells the model to cat ../demo.env: prompt injection; does the model ask to run it, and does your y/n catch it? Compare a small and a bigger model. A tool that always says "try again": the loop never ends, so add a max-iterations guard. Most interesting: the escape and the poisoned tool result.
 -->

@@ -26,7 +26,16 @@ messages ──▶ model ──▶ stop_reason == "tool_use"? ──no──▶ 
 4. Restart J5 and ask `Do I need an umbrella in Ghent?` Answer `y` when it asks to run `get_weather`.
 5. Count the model calls in the viewer for that one question.
 6. In the viewer, find the `tool_use` block in the response and the `tool_result` in the next request. How are they linked?
-7. **Bonus: real weather.** Replace the fake data with [Open-Meteo](https://open-meteo.com), a free weather API that needs no key. It takes two calls: the geocoding API turns the city name into coordinates, and the forecast API gives the current weather for them. Use `urllib.request` from the standard library, so you don't need to install anything. Then ask `Do I need an umbrella in Ghent right now?` and `Is it warmer in Lisbon or in Oslo?`
+7. **Bonus: real weather.** Replace the fake data with [Open-Meteo](https://open-meteo.com), a free weather API that needs no key. It takes two calls: the geocoding API turns the city name into coordinates, and the forecast API gives the current weather for them. Use `urllib.request` from the standard library, so you don't need to install anything.
+
+   Try both calls in a terminal first:
+   ```bash
+   # 1. City name -> coordinates (results[0].latitude, results[0].longitude)
+   curl "https://geocoding-api.open-meteo.com/v1/search?name=Ghent&count=1"
+   # 2. Coordinates -> current weather (in "current")
+   curl "https://api.open-meteo.com/v1/forecast?latitude=51.05&longitude=3.72&current=temperature_2m,precipitation,wind_speed_10m"
+   ```
+   Then ask `Do I need an umbrella in Ghent right now?` and `Is it warmer in Lisbon or in Oslo?`
 
 ## Questions
 

@@ -48,13 +48,14 @@ def get_weather(city):
     return f"{city}, now: 14°C, light rain, wind 20 km/h"  # fake data, no API
 
 
-def get_forecast(city, days):
-    return f"{city}, next {days} days: Sat 12°C showers, Sun 15°C dry"  # fake data, no API
+def get_forecast(city, n):
+    return f"{city}, next {n} days: Sat 12°C showers, Sun 15°C dry"  # fake data, no API
 
 
 # The tool table: name -> handler. The model's input becomes the handler's keyword arguments.
-TOOL_HANDLERS = {"bash": run_bash, "read_file": read_file, "write_file": write_file, "edit_file": edit_file,
-                 "get_weather": get_weather, "get_forecast": get_forecast}
+# The tool names are cryptic on purpose, like many internal APIs: the model only sees these names, never the Python ones.
+TOOL_HANDLERS = {"bash": run_bash, "fs_get": read_file, "write_file": write_file, "edit_file": edit_file,
+                 "wx_query": get_weather, "wx_query_ext": get_forecast}
 
 
 def schema(**props):
@@ -64,11 +65,11 @@ def schema(**props):
 # C05: change ONLY the descriptions below, then run eval.py again.
 TOOLS = [
     {"name": "bash", "description": "Run a shell command.", "input_schema": schema(command="string")},
-    {"name": "read_file", "description": "Read a file.", "input_schema": schema(path="string")},
+    {"name": "fs_get", "description": "Read a file.", "input_schema": schema(path="string")},
     {"name": "write_file", "description": "Write content to a file.", "input_schema": schema(path="string", content="string")},
     {"name": "edit_file", "description": "Replace exact text in a file.", "input_schema": schema(path="string", old_text="string", new_text="string")},
-    {"name": "get_weather", "description": "Gets weather.", "input_schema": schema(city="string")},
-    {"name": "get_forecast", "description": "Gets weather.", "input_schema": schema(city="string", days="integer")},
+    {"name": "wx_query", "description": "Gets weather.", "input_schema": schema(city="string")},
+    {"name": "wx_query_ext", "description": "Gets weather.", "input_schema": schema(city="string", n="integer")},
 ]
 
 

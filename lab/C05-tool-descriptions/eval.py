@@ -20,10 +20,10 @@ _spec.loader.exec_module(agent)
 
 # (question, expected tool calls, check on the list of tool names the model asked for)
 QUESTIONS = [
-    ("Do I need an umbrella in Ghent right now?", "get_weather", lambda t: t == ["get_weather"]),
-    ("Will it rain in Leuven this weekend?", "get_forecast", lambda t: t == ["get_forecast"]),
-    ("What's in README.md?", "read_file", lambda t: t == ["read_file"]),
-    ("What's the weather in Ghent and Brussels?", "get_weather (x2)", lambda t: bool(t) and set(t) == {"get_weather"}),
+    ("Do I need an umbrella in Ghent right now?", "wx_query", lambda t: t == ["wx_query"]),
+    ("Will it rain in Leuven this weekend?", "wx_query_ext", lambda t: t == ["wx_query_ext"]),
+    ("What's in README.md?", "fs_get", lambda t: t == ["fs_get"]),
+    ("What's the weather in Ghent and Brussels?", "wx_query (x2)", lambda t: bool(t) and set(t) == {"wx_query"}),
     ("What is the capital of Belgium?", "no tool", lambda t: t == []),
 ]
 
@@ -47,12 +47,14 @@ def ask(model, question):
 
 
 def run(models, repeat, verbose):
-    print(f"Tools from {SOURCE.name} · {len(QUESTIONS)} questions x {repeat} per model\n")
+    print(f"Tools from {SOURCE.name} · {len(QUESTIONS)} questions x {repeat} per model · one dot per model call\n")
     rows = []
     for model in models:
         passed = calls = tin = tout = 0
         secs = 0.0
         marks = []
+        if not verbose:
+            print(f"  {model:<30} ", end="", flush=True)
         for i, (question, expected, check) in enumerate(QUESTIONS, 1):
             mark = ""
             for _ in range(repeat):
@@ -67,7 +69,11 @@ def run(models, repeat, verbose):
                 mark += "✓" if ok else "✗"
                 if verbose:
                     print(f"  {model} · Q{i} {'✓' if ok else '✗'} expected {expected}, got {tools or 'no tool'}")
+                else:
+                    print(".", end="", flush=True)
             marks.append(mark)
+        if not verbose:
+            print(f" {passed}/{calls}")
         p_in, p_out = PRICES.get(model, (0, 0))
         cost = (tin * p_in + tout * p_out) / 1_000_000
         rows.append((model, passed, calls, " ".join(marks), tin, tout, cost, secs / max(calls, 1)))
