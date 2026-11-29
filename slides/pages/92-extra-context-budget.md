@@ -1,7 +1,7 @@
 ---
 tag: Extras
 source: 'lab/extras/E04-context-budget/'
-outline: 93
+outline: 96
 ---
 
 # E04 · Context budget

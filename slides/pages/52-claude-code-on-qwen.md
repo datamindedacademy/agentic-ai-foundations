@@ -1,6 +1,6 @@
 ---
 tag: The story
-outline: 53
+outline: 57
 ---
 
 # So I pointed Claude Code at it

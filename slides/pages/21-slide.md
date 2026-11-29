@@ -1,6 +1,6 @@
 ---
 tag: History
-outline: 22
+outline: 24
 timeline: chatgpt
 source: 'Photo: <a href="https://www.aceonline.org/resource/resmgr/ace360/2022/inversions-03.jpg">ACE, American Coaster Enthusiasts</a>'
 ---

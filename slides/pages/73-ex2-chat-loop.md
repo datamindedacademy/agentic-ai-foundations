@@ -1,7 +1,7 @@
 ---
 tag: Your turn
 source: 'lab/C02-chat-loop/README.md'
-outline: 74
+outline: 78
 ---
 
 # C02 · The model has no memory

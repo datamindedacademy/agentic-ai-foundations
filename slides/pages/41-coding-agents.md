@@ -1,6 +1,6 @@
 ---
 tag: Agentic software delivery
-outline: 42
+outline: 46
 ---
 
 

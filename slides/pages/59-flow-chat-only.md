@@ -1,6 +1,6 @@
 ---
 tag: Build our own
-outline: 60
+outline: 64
 ---
 
 # Start without tools: a chat loop

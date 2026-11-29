@@ -1,7 +1,7 @@
 ---
 tag: Extras
 source: 'lab/extras/E03-permission-policy/'
-outline: 92
+outline: 95
 ---
 
 # E03 · Permission policy and a red team

@@ -1,6 +1,6 @@
 ---
 tag: From LLM to agent
-outline: 26
+outline: 28
 timeline: chatgpt
 ---
 

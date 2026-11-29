@@ -1,7 +1,7 @@
 ---
 tag: Build our own
 source: 'docs/talk-runbook.md · .env: ANTHROPIC_BASE_URL=http://127.0.0.1:8080/api'
-outline: 63
+outline: 67
 ---
 
 # Run it through the proxy

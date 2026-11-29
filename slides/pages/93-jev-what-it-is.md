@@ -1,7 +1,7 @@
 ---
 tag: Extras
 source: 'Works with your workshop key · $0.04 per million input tokens · typesafe/jev-1.14 on OpenRouter'
-outline: 94
+outline: 97
 ---
 
 # A model that picks instead of writes

@@ -1,7 +1,7 @@
 ---
 tag: Build our own
 source: 'Same loop: agent/mini/j5_00_vanilla.py · with logging and tokens: agent/maxi/j5_00_vanilla.py'
-outline: 62
+outline: 66
 ---
 
 # Step 1: a simple chat loop

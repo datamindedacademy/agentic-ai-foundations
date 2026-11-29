@@ -1,6 +1,6 @@
 ---
 tag: Timeline
-outline: 16
+outline: 17
 timeline: boom
 source: 'Tokenizer to try: <a href="https://platform.openai.com/tokenizer">OpenAI Tokenizer</a>'
 concepts: ['Token', 'Embedding']

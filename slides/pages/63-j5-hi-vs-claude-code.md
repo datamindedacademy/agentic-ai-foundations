@@ -1,7 +1,7 @@
 ---
 tag: Build our own
 source: 'agent/mini/j5_00_vanilla.py · proxy/captures/02_first_turn.json'
-outline: 64
+outline: 68
 ---
 
 # J5's "hi" vs Claude Code's "hi"

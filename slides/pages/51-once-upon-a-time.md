@@ -1,7 +1,7 @@
 ---
 tag: The story
 source: '<a href="https://lmstudio.ai">lmstudio.ai</a> · screenshots: LM Studio 0.4, November 2026'
-outline: 52
+outline: 56
 ---
 
 # Once upon a time, on a train…

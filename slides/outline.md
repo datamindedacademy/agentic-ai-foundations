@@ -20,6 +20,7 @@ Fields per slide:
 - **Visual**: what appears on the slide (layout, cards, chat, image, table). Only what is listed here goes on the slide.
 - **Linked content**: decks, slides, articles, talks and docs to draw from. The strongest 1-3 also go into the source line on the slide.
 - **TODO**: open questions and gaps. Go into the speaker notes.
+- **Hidden**: `yes` when the slide stays in the deck but is skipped in the presentation and the PDF (`hide: true` in `slides.md`).
 
 Images live in `public/img/`, avatars in `public/avatars/`. Course context lives in `meta.md`.
 
@@ -255,7 +256,22 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 14. Machine learning solves new problems
+## 14. A neural network
+
+- **Section**: History
+- **Timeline**: boom
+- **Title**: A neural network is many perceptrons in layers
+- **Narrative**:
+  - The model box from the previous slide, opened up. Same Titanic passenger: female, age and fare go in, a chance of survival comes out.
+  - Every circle is one neuron, and each neuron is the perceptron from 1958: inputs times weights, summed, then an activation function (sigmoid on the slide, ReLU in most hidden layers today).
+  - One perceptron draws one straight line (no XOR). Layers of them, each feeding the next, learn far more complex patterns.
+  - Training: compare the output with the real answer and nudge every weight a little (backpropagation, 1986). Repeat for thousands of examples.
+  - At scale: many layers, millions to billions of weights. From here on a brain icon stands for such a network.
+- **Visual**: SVG network: three inputs (female, age, fare) → hidden layer → output "survived 0.87". Click 1 zooms into one neuron (w1, w2, w3 → Σ → sigmoid). Click 2 swaps in the deep version ("the same perceptrons, many layers: millions to billions of weights") collapsing into a Model box. Three numbered callouts: Layers, Training, Deep learning. Key concept: Neural network.
+
+---
+
+## 15. Machine learning solves new problems
 
 - **Section**: History
 - **Timeline**: boom
@@ -278,7 +294,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 15. Reinforcement learning and AlphaGo
+## 16. Reinforcement learning and AlphaGo
 
 - **Section**: Timeline
 - **Timeline**: boom
@@ -297,7 +313,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 16. How AI reads text
+## 17. How AI reads text
 
 - **Section**: Timeline
 - **Timeline**: boom
@@ -316,7 +332,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 17. The problem with recurrent networks
+## 18. The problem with recurrent networks
 
 - **Section**: Timeline
 - **Timeline**: boom
@@ -335,7 +351,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 18. Attention is all you need
+## 19. Attention is all you need
 
 - **Section**: Timeline
 - **Timeline**: transformer
@@ -354,11 +370,11 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 19. LLMs are neural networks
+## 20. LLMs are neural networks
 
 - **Section**: The LLM
 - **Timeline**: transformer
-- **Title**: LLM architecture
+- **Title**: From transformer to large language model
 - **Narrative**:
   - The transformer is the engine, but an LLM is more than the engine. This slide shows the whole path from text to the next token.
   - A neural network only works with numbers, so the text goes through a few steps before the model can predict anything.
@@ -381,7 +397,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 20. How an LLM is trained: three steps
+## 21. How an LLM is trained: three steps
 
 - **Section**: The LLM
 - **Timeline**: transformer
@@ -401,7 +417,23 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 21. The service that shook the world
+## 22. The limits of a trained LLM
+
+- **Section**: The LLM
+- **Timeline**: transformer
+- **Title**: An LLM has limits
+- **Narrative**:
+  - Training gives a capable assistant, with three limits that matter at work.
+  - Limited attention: the longer the input, the worse the answers, even when the right information is in there (13.9% to 85% drop as context grows, Du et al.).
+  - Frozen training data: the weights stop changing at the cut-off. Anything later does not exist for the model.
+  - Only generic data: public internet, books and code, never your sales, contracts or tickets, so it may make up an answer.
+  - Retraining for every fact or company is too expensive. The fix comes from the context we send: tools, retrieval and context engineering.
+- **Visual**: Three cards: Limited attention (chart after Du et al.), Frozen training data (timeline with the cut-off: "the model stops learning here" vs today), Only generic data (public internet, books, code vs your sales, contracts, tickets).
+- **Linked content**: `[verify]` Du et al., arXiv:2510.05381, source of the chart
+
+---
+
+## 23. The service that shook the world
 
 - **Section**: History
 - **Timeline**: chatgpt
@@ -418,7 +450,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 22. A rollercoaster ride
+## 24. A rollercoaster ride
 
 - **Section**: History
 - **Timeline**: chatgpt
@@ -435,7 +467,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 23. Calling an LLM
+## 25. Calling an LLM
 
 - **Section**: The LLM
 - **Timeline**: chatgpt
@@ -459,7 +491,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 24. Chatbot: an LLM in a loop
+## 26. Chatbot: an LLM in a loop
 
 - **Section**: From LLM to agent
 - **Timeline**: chatgpt
@@ -477,7 +509,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 25. The building blocks of a chatbot
+## 27. The building blocks of a chatbot
 
 - **Section**: From LLM to agent
 - **Timeline**: chatgpt
@@ -498,7 +530,20 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 26. A chatbot with a tool
+## 28. Why agentic
+
+- **Section**: From LLM to agent
+- **Timeline**: chatgpt
+- **Title**: A bare LLM cannot see your data
+- **Narrative**:
+  - The chatbot from the previous slide. Sofie asks for net revenue per region last quarter; it can't answer, or worse, makes up a number.
+  - The answer sits in the sales database, but the LLM only knows its training data and the context the orchestration sends. Sofie's figures are in neither.
+  - Copying the whole database into the prompt doesn't fit and is stale tomorrow. The LLM needs a way to ask for exactly the data it needs: tools, on the next slide.
+- **Visual**: Chat: Sofie asks "Net revenue per region last quarter?", the chatbot answers "Sorry, I have no access to your sales data." Beside it a sales database (Benelux 4.2, France 2.4) with a question mark: "how does the LLM get this?". Below, the chatbot schema: Entrypoint → Orchestration (with Memory) → LLM. Numbers are illustrative.
+
+---
+
+## 29. A chatbot with a tool
 
 - **Section**: From LLM to agent
 - **Timeline**: tools
@@ -518,7 +563,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 27. Tools in the schema
+## 30. Tools in the schema
 
 - **Section**: From LLM to agent
 - **Timeline**: tools
@@ -538,7 +583,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 28. The agent loop
+## 31. The agent loop
 
 - **Section**: From LLM to agent
 - **Timeline**: tools
@@ -555,7 +600,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 29. Types of tools
+## 32. Types of tools
 
 - **Section**: From LLM to agent
 - **Timeline**: tools
@@ -577,11 +622,11 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 30. Reasoning models
+## 33. Reasoning models
 
 - **Section**: Timeline
 - **Timeline**: reasoning
-- **Title**: Reasoning models think before they answer
+- **Title**: Reasoning models predict the next thinking step
 - **Narrative**:
   - A classic test: a bat and a ball cost $1.10 together, and the bat costs $1 more than the ball. How much is the ball? The intuitive answer, 10 cents, is wrong: then the total would be $1.20. The right answer is 5 cents. A model that answers straight away makes the same mistake as many people.
   - Reasoning models. OpenAI's o1 (September 2024) was the first; DeepSeek's R1 followed in January 2025. They are trained to think by themselves. After pre-training, the model gets reinforcement learning on problems with a checkable answer, such as maths and code (the same idea as AlphaGo, earlier on the timeline). When the final answer is right, the way of thinking that led to it is rewarded. The model learns to break problems down, check its work and backtrack. It writes a long stretch of hidden thinking tokens before the answer. The user sees a summary or nothing.
@@ -601,7 +646,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 31. MCP servers
+## 34. MCP servers
 
 - **Section**: Timeline
 - **Timeline**: mcp
@@ -621,7 +666,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 32. Workflows and agents
+## 35. Workflows and agents
 
 - **Section**: Timeline
 - **Timeline**: workflows
@@ -639,7 +684,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 33. Context engineering
+## 36. Context engineering
 
 - **Section**: Timeline
 - **Timeline**: context
@@ -660,7 +705,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 34. AI completes ever longer tasks
+## 37. AI completes ever longer tasks
 
 - **Section**: History
 - **Timeline**: context
@@ -679,7 +724,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 35. The Turing test today
+## 38. The Turing test today
 
 - **Section**: Timeline
 - **Timeline**: turing2
@@ -696,11 +741,11 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 36. The harness landscape
+## 39. The harness landscape
 
 - **Section**: From LLM to agent
 - **Timeline**: agents
-- **Title**: Harnesses differ in how much of the stack they provide
+- **Title**: Harnesses at different abstraction levels
 - **Narrative**:
   - Every agent product is a harness around a model, but they do not all cover the same parts. This map shows eight capabilities in four groups. The model itself is not on the map: the LLM is never part of the harness.
   - Core: the agent loop (call the model, run tools, repeat) and custom agentic workflows (fixed steps, subagents, hooks around the loop). This is the engine.
@@ -722,11 +767,11 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 37. Accessing the models and what it costs
+## 40. Accessing the models and what it costs
 
 - **Section**: Timeline
 - **Timeline**: agents
-- **Title**: Choose the right setup
+- **Title**: Pick and choose your setup
 - **Narrative**:
   - An application can reach a model in several ways, and every route comes with its own cost model. The routes line up on a build versus buy spectrum, from software as a service to infrastructure you run yourself.
   - Buy: a subscription with a vendor, such as Claude or Codex. The user works in the vendor's own app and reaches the vendor's models directly, with no application of your own in between (Claude Pro and ChatGPT Plus about $20 a month; GitHub Copilot and Cursor work the same way). Fixed price per seat with usage limits. It is the simplest and the most bought option, but flat-rate subscriptions are the most subsidised.
@@ -747,7 +792,21 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 38. AI in systems
+## 41. Cost and privacy
+
+- **Section**: Timeline
+- **Timeline**: agents
+- **Title**: Before you choose...
+- **Narrative**:
+  - The route you pick decides how you pay and who sees your data.
+  - Subscription: fixed price per user per month with usage limits (Claude Pro about $20, Max $100 or $200), in the vendor's apps. Not the real price: subsidised by investors.
+  - Per token: every API. Claude Sonnet $3 per million input tokens, $15 per million output, reasoning billed as output. Every call resends the whole conversation, so agents get expensive fast.
+  - Privacy, from least to most control: the vendor, a third-party host (EU options), your own cloud or data platform, self-hosted.
+- **Visual**: Two halves. Cost: two ways to pay, Subscription vs Per token, with the Claude prices (Input $3, Output $15, Reasoning $15 per million tokens). Privacy: who sees your data, four steps from The vendor to Only you.
+
+---
+
+## 42. AI in systems
 
 - **Section**: History
 - **Timeline**: agents
@@ -778,7 +837,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 39. Models beyond text
+## 43. Models beyond text
 
 - **Section**: Timeline
 - **Timeline**: agents
@@ -798,7 +857,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 40. Agentic capabilities
+## 44. Agentic capabilities
 
 - **Section**: Agentic capabilities
 - **Type**: Section divider
@@ -806,7 +865,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 41. Three areas
+## 45. Three areas
 
 - **Section**: Agentic capabilities
 - **Title**: 3 agentic use cases
@@ -821,7 +880,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 42. Why agentic software delivery is a hot topic
+## 46. Why agentic software delivery is a hot topic
 
 - **Section**: Agentic software delivery
 - **Title**: Coding agents
@@ -841,7 +900,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 43. Vibe coding vs full SDLC
+## 47. Vibe coding vs full SDLC
 
 - **Section**: Agentic software delivery
 - **Title**: Vibe coding vs SDLC
@@ -862,7 +921,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 44. What makes talk to your data hard
+## 48. What makes talk to your data hard
 
 - **Section**: Talk to your data
 - **Title**: Talk to your data
@@ -878,10 +937,10 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 45. Text-to-SQL and RAG
+## 49. Text-to-SQL and RAG
 
 - **Section**: Talk to your data
-- **Title**: Tables need text-to-SQL, documents need RAG
+- **Title**: Data platforms ship talk to your data out of the box
 - **Narrative**:
   - Two kinds of data need two different approaches. Tables are structured: the LLM does not get the data, it gets tools. It writes SQL, the data warehouse runs it, and the rows come back, in as many rounds of tool calls as it needs. Then the LLM gives the answer. There is one right answer, so the quality of the context matters: the schema, a semantic layer with metrics defined once, and verified queries. The Talk to your data module goes deep into this.
   - Documents are unstructured: PDFs, wiki pages, tickets, emails. Here we use retrieval augmented generation. A retriever finds the passages that match the question, and the LLM answers from those passages. In parallel, and in advance, an embedding model turns the documents into vectors that the retriever searches. The core idea is easy, but making a useful implementation is hard: how we split documents into chunks, which embeddings we use, how we rank and how we check the answer. The RAG diagram follows the one in the PXL deck, slide 17.
@@ -897,7 +956,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 46. Automate business processes
+## 50. Automate business processes
 
 - **Section**: Business processes
 - **Title**: Dark factory
@@ -915,7 +974,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 47. What's next this week
+## 51. What's next this week
 
 - **Section**: Intermezzo
 - **Title**: What's next this week
@@ -927,7 +986,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 48. Build your own agent
+## 52. Build your own agent
 
 - **Type**: Section divider
 - **Title**: Build your own agent
@@ -937,7 +996,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 49. Who am I
+## 53. Who am I
 
 - **Section**: Build your own agent
 - **Title**: Who am I
@@ -947,7 +1006,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 50. Today you build the harness
+## 54. Today you build the harness
 
 - **Section**: Build your own agent
 - **Title**: Today you build the harness
@@ -957,7 +1016,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 51. Where we end up: J5
+## 55. Where we end up: J5
 
 - **Section**: Build your own agent
 - **Title**: Where we end up: J5, our own agent
@@ -968,7 +1027,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 52. Once upon a time
+## 56. Once upon a time
 
 - **Section**: The story
 - **Title**: Once upon a time, on a train…
@@ -979,7 +1038,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 53. Claude Code on Qwen
+## 57. Claude Code on Qwen
 
 - **Section**: The story
 - **Title**: So I pointed Claude Code at it
@@ -990,7 +1049,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 54. The wait
+## 58. The wait
 
 - **Section**: The story
 - **Type**: Statement
@@ -1002,7 +1061,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 55. The proxy
+## 59. The proxy
 
 - **Section**: The story
 - **Title**: So I put a proxy in the middle
@@ -1015,7 +1074,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 56. What's in a "hi!"
+## 60. What's in a "hi!"
 
 - **Section**: What's in a "hi"
 - **Title**: 65,741 characters sent. You typed 3.
@@ -1026,7 +1085,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 57. System-reminders
+## 61. System-reminders
 
 - **Section**: What's in a "hi"
 - **Title**: What Claude Code adds to your "hi"
@@ -1038,7 +1097,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 58. Build our own
+## 62. Build our own
 
 - **Section**: Build our own
 - **Type**: Statement
@@ -1049,7 +1108,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 59. J5
+## 63. J5
 
 - **Section**: Build our own
 - **Title**: Introducing J5: Jonny's agent
@@ -1060,7 +1119,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 60. The chat loop flow
+## 64. The chat loop flow
 
 - **Section**: Build our own
 - **Title**: Start without tools: a chat loop
@@ -1070,7 +1129,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 61. The same call, Anthropic's format
+## 65. The same call, Anthropic's format
 
 - **Section**: Build our own
 - **Title**: The same call, in Anthropic's format
@@ -1081,7 +1140,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 62. Step 1: a chat loop
+## 66. Step 1: a chat loop
 
 - **Section**: Build our own
 - **Title**: Step 1: a simple chat loop
@@ -1092,7 +1151,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 63. Run it
+## 67. Run it
 
 - **Section**: Build our own
 - **Title**: Run it through the proxy
@@ -1103,7 +1162,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 64. J5's "hi" vs Claude Code's
+## 68. J5's "hi" vs Claude Code's
 
 - **Section**: Build our own
 - **Title**: J5's "hi" vs Claude Code's "hi"
@@ -1114,7 +1173,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 65. Flow: step 2
+## 69. Flow: step 2
 
 - **Section**: Build our own
 - **Title**: Step 2 adds: the model can ask for a tool
@@ -1124,7 +1183,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 66. Step 2: a tool call
+## 70. Step 2: a tool call
 
 - **Section**: Build our own
 - **Title**: Step 2: add a tool call
@@ -1136,7 +1195,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 67. Flow: step 3
+## 71. Flow: step 3
 
 - **Section**: Build our own
 - **Title**: Step 3 adds: ask before you run
@@ -1146,7 +1205,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 68. Step 3: permission
+## 72. Step 3: permission
 
 - **Section**: Build our own
 - **Title**: Step 3: ask before you run
@@ -1157,7 +1216,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 69. Flow: step 4
+## 73. Flow: step 4
 
 - **Section**: Build our own
 - **Title**: Step 4 adds: a table of tools
@@ -1167,7 +1226,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 70. Step 4: more tools
+## 74. Step 4: more tools
 
 - **Section**: Build our own
 - **Title**: Step 4: a table of tools
@@ -1178,7 +1237,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 71. The whole agent loop
+## 75. The whole agent loop
 
 - **Section**: Build our own
 - **Title**: The whole agent, in 20 lines
@@ -1189,7 +1248,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 72. Your turn
+## 76. Your turn
 
 - **Type**: Section divider
 - **Title**: Your turn
@@ -1200,7 +1259,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 73. C01
+## 77. C01
 
 - **Section**: Your turn
 - **Title**: C01 · Set up
@@ -1211,7 +1270,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 74. C02
+## 78. C02
 
 - **Section**: Your turn
 - **Title**: C02 · The model has no memory
@@ -1222,7 +1281,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 75. C03
+## 79. C03
 
 - **Section**: Your turn
 - **Title**: C03 · Add get_weather to J5 v2
@@ -1233,7 +1292,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 76. C04
+## 80. C04
 
 - **Section**: Your turn
 - **Title**: C04 · Break it
@@ -1244,7 +1303,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 77. C05
+## 81. C05
 
 - **Section**: Your turn
 - **Title**: C05 · Tool descriptions and a mini eval
@@ -1255,7 +1314,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 78. Extras
+## 82. Extras
 
 - **Type**: Section divider
 - **Title**: Extras
@@ -1265,7 +1324,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 79. Takeaways
+## 83. Takeaways
 
 - **Section**: Wrap-up
 - **Title**: Three answers
@@ -1279,7 +1338,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 80. Should you build your own?
+## 84. Should you build your own?
 
 - **Section**: Wrap-up
 - **Title**: Should you build your own?
@@ -1290,7 +1349,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 81. Claude Code's harness
+## 85. Claude Code's harness
 
 - **Section**: Wrap-up
 - **Title**: Claude Code: the same picture, fully loaded
@@ -1301,10 +1360,10 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 82. Harnesses differ in how much of the stack they provide
+## 86. Harnesses differ in how much of the stack they provide
 
 - **Section**: Build our own
-- **Title**: Harnesses differ in how much of the stack they provide
+- **Title**: Harnesses at different abstraction levels
 - **Narrative**:
   - `[added]` Back to Stefan's harness map (slide 36), the same slide imported again so his edits come through. Now that you built J5, place it: J5 sits on the Anthropic API SDK row, where you write the loop, the memory and the tools yourself. Agno, one row lower, is the framework we use later this week (agent evaluation). Claude Code, which we eavesdropped on, is in the ready-made group.
 - **Visual**: `[added]` Stefan's slide 36, imported from `pages/35-harnesses-differ-in-how-much.md` (no copy), with the section tag "Build our own" instead of the timeline.
@@ -1312,7 +1371,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 83. What's next this week
+## 87. What's next this week
 
 - **Section**: Wrap-up
 - **Title**: What's next this week
@@ -1323,7 +1382,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 84. Thank you
+## 88. Thank you
 
 - **Type**: End
 - **Title**: Thank you
@@ -1333,9 +1392,10 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 85. What an LLM does
+## 89. What an LLM does
 
 - **Section**: Build our own
+- **Hidden**: yes (`hide: true` in `slides.md`)
 - **Title**: An LLM only guesses the next token
 - **Narrative**:
   - The one picture to keep in mind for everything today. The model sees the text as tokens, does one pass over all of them, and returns a probability for every possible next token. The harness (or the inference server) picks one, appends it, and runs the model again. That's why output tokens are slower and pricier than input tokens, and why a long history makes every pass more expensive. Numbers on the slide are illustrative. `[added]` The pick is where temperature comes in: at 0 it always takes the top token, higher temperatures flatten the odds so "sofa" gets a chance. `[added]` It also explains the train: before the first output token, the model has to read every input token.
@@ -1343,9 +1403,10 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 86. An API around the LLM
+## 90. An API around the LLM
 
 - **Section**: Build our own
+- **Hidden**: yes (`hide: true` in `slides.md`)
 - **Title**: An API wraps the LLM
 - **Narrative**:
   - `[added]` Nobody calls the model directly. A server wraps it in an HTTP API: JSON in, JSON out. LM Studio, OpenRouter and Anthropic all offer the same Messages API, which is why we could swap them under Claude Code. Walk the fields: model, system, messages (the whole conversation, every time), tools (what the model may ask for), max_tokens. Back come content (text, thinking or tool_use blocks), stop_reason (end_turn, or tool_use when it wants a tool) and usage (the tokens you pay for). That's the whole contract our agent needs.
@@ -1354,17 +1415,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 87. The agent loop
-
-- **Section**: Build our own
-- **Title**: The flow we're going to build
-- **Narrative**:
-  - This is the whole agent. Walk it once with an example: "how many Python files are here?" → the model answers with a tool_use block (stop_reason = tool_use) → the harness runs ls → appends a tool_result → sends everything again → the model now answers with text (stop_reason = end_turn) → done. `[added]` We won't build it in one go: the next slides strip it down to the chat loop and add one piece per step.
-- **Visual**: `[added]` Drawn with the AgentFlow component (components/AgentFlow.vue), full flow, no highlight. Flow diagram: "You type a message" (navy pill) → "Send the whole history + system prompt + tools" → "Model answers" → navy diamond "Asks for a tool?". Yes (coral, `tool_use`) → "Run the tools, add the results to the history" → back to "Send". No (`end_turn`) → purple pill "Show the answer, wait for you". Caption: "The orange path is the agent part: the model keeps asking for tools until it has an answer. Without tools, it's a plain chat loop."
-
----
-
-## 88. Extra: pick a model
+## 91. Extra: pick a model
 
 - **Section**: Extras
 - **Title**: One key, five models
@@ -1375,9 +1426,10 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 89. Extra: workshop keys
+## 92. Extra: workshop keys
 
 - **Section**: Extras
+- **Hidden**: yes (`hide: true` in `slides.md`)
 - **Title**: Rules for the workshop keys
 - **Narrative**:
   - `[added]` Hand out a card to everyone. Rule 4 is the real lesson: a remote model means your prompt leaves your laptop. If a key leaks (e.g. pushed to GitHub): uv run openrouter_keys.py list in the private academy-openrouter-keys repo to find it, then disable it in the OpenRouter dashboard; out of credit: hand out a spare card. Guardrails already block other models and cap every key at about €10 a day.
@@ -1387,7 +1439,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 90. Extra: inspect Claude Code
+## 93. Extra: inspect Claude Code
 
 - **Section**: Extras
 - **Title**: E01 · Inspect Claude Code's request
@@ -1398,7 +1450,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 91. Extra: own data
+## 94. Extra: own data
 
 - **Section**: Extras
 - **Title**: E02 · Your own tool for your own data
@@ -1409,7 +1461,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 92. Extra: permission policy
+## 95. Extra: permission policy
 
 - **Section**: Extras
 - **Title**: E03 · Permission policy and a red team
@@ -1420,7 +1472,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 93. Extra: context budget
+## 96. Extra: context budget
 
 - **Section**: Extras
 - **Title**: E04 · Context budget
@@ -1431,7 +1483,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 94. Extra: what Jev is
+## 97. Extra: what Jev is
 
 - **Section**: Extras
 - **Title**: A model that picks instead of writes
@@ -1443,7 +1495,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 95. Extra: Jev, how it works
+## 98. Extra: Jev, how it works
 
 - **Section**: Extras
 - **Title**: Jev: questions in, probabilities out
@@ -1453,7 +1505,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 96. Extra: Jev, one real call
+## 99. Extra: Jev, one real call
 
 - **Section**: Extras
 - **Title**: One real Jev call, as JSON
@@ -1463,7 +1515,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 97. Extra: Jev router
+## 100. Extra: Jev router
 
 - **Section**: Extras
 - **Title**: E05 · Jev router
@@ -1475,7 +1527,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 98. Extra: take home
+## 101. Extra: take home
 
 - **Section**: Extras
 - **Title**: E06 · Take home: build a bigger one
@@ -1486,7 +1538,7 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 99. Extra: save the history
+## 102. Extra: save the history
 
 - **Section**: Extras
 - **Title**: E07 · Remember across restarts
