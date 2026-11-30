@@ -1027,14 +1027,14 @@ This is a first version. Every slide below was drafted by Claude from the origin
 
 ---
 
-## 56. Belgian trains
+## 56. Why I built this
 
 - **Section**: The story
 - **Type**: Statement
-- **Title**: What do you hate most about the Belgian trains? 🤔
+- **Title**: Why did I build this? 🤔
 - **Narrative**:
-  - `[added]` A question to the room before the train story. Let a few people answer (delays, crowds, cancellations...). Mine: the reception. That is where the story starts.
-- **Visual**: `[added]` Statement slide, only the question, "the Belgian trains" in purple.
+  - `[added]` A question to the room before the story: why would anyone build their own agent when Claude Code exists? Let a few people guess. The answer starts on a train.
+- **Visual**: `[added]` Statement slide, only the question, "build this" in purple.
 
 ---
 
